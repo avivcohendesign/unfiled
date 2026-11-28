@@ -155,12 +155,8 @@ const T=[{"id": 0, "name": "Heart attack", "g": 2, "p": ["heart attack", "chest 
 const $=s=>document.querySelector(s);
 const RX=T.map(t=>t.p.map(p=>({re:new RegExp('(^|[^a-z])'+p+'(?=$|[^a-z])','i'),w:p.split(/\s+/).length})));
 function match(q){q=q.toLowerCase().replace(/[’`]/g,"'");let best=-1,bs=0;RX.forEach((rs,i)=>{const sc=rs.reduce((a,r)=>a+(r.re.test(q)?r.w:0),0);if(sc>bs){bs=sc;best=i}});return best}
-$('#pn').textContent=T.length;$('#pnl').textContent='topics in the archive';
-const CHIPS=[22,52,57,16,10,-1],FREE='How do I bake sourdough bread?';
-$('#chips').innerHTML=CHIPS.map(i=>`<button class="chip">${i<0?FREE:T[i].state==='gap'?T[i].q:T[i].ask||''}</button>`).join('');
-const ASK={10:'Who invented the game Monopoly?'};CHIPS.forEach((i,k)=>{if(i>=0&&T[i].state==='ok')$$('.chip')[k].textContent=ASK[i]});
+$('#chips')?.remove();$('#pn').textContent=T.length;$('#pnl').textContent='topics in the archive';
 function $$(s){return [...document.querySelectorAll(s)]}
-$$('.chip').forEach(c=>c.onclick=()=>{$('#inp').value=c.textContent;send()});
 $('#form').onsubmit=e=>{e.preventDefault();send()};
 $('#ext').onclick=e=>{e.stopPropagation();$('#pop').classList.toggle('on')};document.addEventListener('click',e=>{if(!e.target.closest('#pop'))$('#pop').classList.remove('on')});
 function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2600)}
@@ -173,7 +169,7 @@ async function send(){const q=$('#inp').value.trim();if(!q||busy)return;busy=tru
   const qd=document.createElement('div');qd.className='q';qd.innerHTML='<span></span>';qd.firstChild.textContent=q;col.appendChild(qd);
   const ad=document.createElement('div');ad.className='a';ad.innerHTML='<div class="star"></div><div class="txt"><span class="body"></span><span class="cursor"></span></div>';col.appendChild(ad);
   const wrap=document.createElement('div');col.appendChild(wrap);scroll();
-  const body=t?t.ans:'In this demo, Gemini’s answers come from the checks in the archive. Try one of the suggested questions, or ask about a topic from the archive.';
+  const body=t?t.ans:'In this demo, Gemini’s answers come from the checks in the archive, and this question isn’t one of them yet.';
   if(!t)ad.classList.add('demo');
   await wait(450);const bd=ad.querySelector('.body');const words=body.split(' ');
   for(let k=0;k<words.length;k++){bd.textContent=words.slice(0,k+1).join(' ');scroll();await wait(38)}
