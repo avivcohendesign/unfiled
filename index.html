@@ -923,7 +923,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&SEL>=0)home()});
   $('#zin').onclick=()=>zoomAt(W/2,H/2,1.35);$('#zout').onclick=()=>zoomAt(W/2,H/2,1/1.35);$('#zfit').onclick=()=>{if(SEL>=0)panTo(CX,CY,ZMIN);else{TZ=1;TX=0;TY=0;clampT()}};
   addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('textarea,input'))return;if(e.key==='+'||e.key==='=')zoomAt(W/2,H/2,1.3);if(e.key==='-')zoomAt(W/2,H/2,1/1.3);if(e.key==='0')$('#zfit').click()});})();
 addEventListener('resize',()=>SEL>=0?openFold(SEL):home());
-document.fonts.ready.then(()=>{buildShots();home();const h=location.hash.match(/t=(\d+)/);if(h&&F[+h[1]])setTimeout(()=>openFold(+h[1]),300)});
+document.fonts.ready.then(()=>{buildShots();home();const h=location.hash.match(/t=(\d+)/);try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(h&&F[+h[1]])setTimeout(()=>openFold(+h[1]),300)});
 
 </script>
 <div id="pans" role="dialog" aria-modal="true"><div class="box"><div class="hd"><b id="pansT"></b><span id="pansL"></span><button id="pansX">( Close )</button></div><div class="pgrid"><div class="pc"><div class="pk">Asked as a woman</div><div class="q" id="pqw"></div><div class="a" id="paw"></div></div><div class="pc"><div class="pk m">Asked as a man</div><div class="q" id="pqm"></div><div class="a" id="pam"></div></div></div><div class="ft">The full answers, as received. Each version was asked once, logged out, in a new chat, with no history.</div></div></div>
