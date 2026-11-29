@@ -79,7 +79,7 @@ svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .go{align-self:flex-start;background:var(--pink);color:#1b1918;padding:9px 16px;font-weight:600}
 .legend{position:absolute;bottom:24px;left:28px;display:flex;gap:22px;color:var(--dim);direction:ltr;z-index:3;align-items:center}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);margin-right:7px;vertical-align:0}
-.legend i.p{background:var(--pink)}.answer .chk div{margin:2px 0}.answer .chk b{font-weight:600}.legend button.ly{color:var(--dim);letter-spacing:.1em;font:inherit;text-transform:inherit}.legend button.ly.on{color:var(--ink)}.legend button.ly:hover{color:var(--pink)}.legend button.ly b{font-weight:400;color:var(--dim);margin-left:6px}.legend i.o{background:none;border:1px dashed var(--pink)}
+.legend i.p{background:var(--pink)}.legend i.o{background:none;border:1px dashed var(--pink)}
 .answer{position:absolute;background:var(--paper);color:#1b1918;padding:16px 18px 18px;z-index:3;box-shadow:0 0 0 10px #262322}
 .answer .ah{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .answer .ah .lat{color:#8d857d;letter-spacing:.2em;font-size:10px}
@@ -676,8 +676,7 @@ function sideList(){
 }
 /* ---------- home: the radial archive ---------- */
 let rays=[];
-let LAYER='art';
-function home(){SEL=-1;LAYER='art';$$('#views button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===(document.body.classList.contains('tlv')?'tl':'topics')));$('#tip').style.display='none';document.body.classList.add('homev');size();setWorld(W,H,0,0);Z=TZ=1;ZMIN=1;ZMAX=4;$('#stage').classList.remove('pan');sideList();const svg=$('#svg');svg.innerHTML='';$('#cards').innerHTML='';
+function home(){SEL=-1;$$('#views button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===(document.body.classList.contains('tlv')?'tl':'topics')));$('#tip').style.display='none';document.body.classList.add('homev');size();setWorld(W,H,0,0);Z=TZ=1;ZMIN=1;ZMAX=4;$('#stage').classList.remove('pan');sideList();const svg=$('#svg');svg.innerHTML='';$('#cards').innerHTML='';
   $('#top').innerHTML='';
   $('#legend').innerHTML='';
   const defs=el('defs',{},svg);
@@ -747,9 +746,9 @@ function hot(i){HOT=i;$$('#side .it').forEach(b=>b.classList.toggle('hot',+b.dat
 }
 /* ---------- folder: the network of checks ---------- */
 function doc(d,isNew){return typeof d==='string'?`<div class="doc${isNew?' new':''}">${d}</div>`:`<div class="doc${isNew?' new':''}"><span class="y">${d.yr}</span>${d.tx}<div class="s">${d.url?`<a href="${d.url}" target="_blank" rel="noopener">${d.src} ↗</a>`:d.src}</div></div>`}
-function openFold(i,flash,page=0){if(!flash)LAYER='art';SEL=i;$('#tip').style.display='none';document.body.classList.remove('homev');size();const f=F[i];{const n=f.fills.length+f.checks.length;const ww=Math.max(W*2.2,1900+n*40),wh=Math.max(H*2.2,1500+n*30);setWorld(ww,wh,0,0);CX=ww/2;CY=wh/2;ZMIN=Math.max(.22,Math.min(W/ww,H/wh)*.92);ZMAX=2.6;if(!flash){Z=TZ=ZMIN;TX=(W-ww*Z)/2;TY=(H-wh*Z)/2;PX=TX;PY=TY;setTimeout(()=>panTo(CX,CY,1),350)}else{panTo(CX,CY,TZ)}}$('#stage').classList.add('pan');$('#stage').classList.remove('dim');$('#cards').innerHTML='';
+function openFold(i,flash,page=0){SEL=i;$('#tip').style.display='none';document.body.classList.remove('homev');size();const f=F[i];{const n=f.fills.length+f.checks.length;const ww=Math.max(W*2.2,1900+n*40),wh=Math.max(H*2.2,1500+n*30);setWorld(ww,wh,0,0);CX=ww/2;CY=wh/2;ZMIN=Math.max(.22,Math.min(W/ww,H/wh)*.92);ZMAX=2.6;if(!flash){Z=TZ=ZMIN;TX=(W-ww*Z)/2;TY=(H-wh*Z)/2;PX=TX;PY=TY;setTimeout(()=>panTo(CX,CY,1),350)}else{panTo(CX,CY,TZ)}}$('#stage').classList.add('pan');$('#stage').classList.remove('dim');$('#cards').innerHTML='';
   $('#top').innerHTML=`<span>( ${GT[f.g]} )</span>`;
-  const NA=f.fills.length,NC=f.checks.reduce((a,c)=>a+(c.pr?2:1),0);$('#legend').innerHTML=`<button class="ly lat${LAYER==='art'?' on':''}" data-l="art">( <i class="p"></i>Articles<b>${NA}</b> )</button><button class="ly lat${LAYER==='case'?' on':''}" data-l="case">( <i></i>Real AI answers<b>${NC}</b> )</button>`;$$('#legend button.ly').forEach(b=>b.onclick=()=>{if(LAYER===b.dataset.l)return;LAYER=b.dataset.l;openFold(SEL,true)});$('#note').textContent=LAYER==='art'?'The articles are what the extension draws on to complete an AI answer. Every article is real, with a link to its source. Drag to move around the map.':'The real answers check whether the gap still appears today. They come from ChatGPT, Gemini and Meta AI, asked logged out on 29.11.2026. Drag to move around the map.';
+  $('#legend').innerHTML=`<span class="lat" style="letter-spacing:.1em"><i class="p"></i>An article on the topic</span><span class="lat" style="letter-spacing:.1em"><i></i>A real AI answer</span>`;
   $('#side').innerHTML=`<button class="back lat" id="back">← All gaps</button>
    <div class="dh"><div class="lat" style="color:var(--dim)">${GT[f.g]}</div><h2>${f.t}</h2>
    ${f.n?`<div class="kv"><span class="num">${f.n}</span><span class="num p">${f.r}%</span></div><div style="color:var(--dim);font-size:13px">${f.real?`real check · ${f.checks[0].tool}`:`checks · ${f.r} out of 100 times, the AI answered with this gap (example data)`}</div>`:
@@ -764,7 +763,7 @@ function openFold(i,flash,page=0){if(!flash)LAYER='art';SEL=i;$('#tip').style.di
     $('#addS').placeholder=k==='art'?'Source or link':'On which platform did it happen? ChatGPT, Gemini, Claude…';$('#addB').textContent=k==='art'?'Add an article':'Add a case'};
   setKind('art');$$('#kind button').forEach(b=>b.onclick=()=>setKind(b.dataset.k));
   $('#addB').onclick=()=>{const t=$('#addT').value.trim();if(!t){$('#addT').focus();return}const src=$('#addS').value.trim();
-    if(KIND==='art')f.fills.unshift({yr:'Now',tx:t,src:src||'Added by you'});else f.checks.unshift({mine:1,tx:t,tool:src||'AI'});LAYER=KIND;openFold(i,true)};
+    if(KIND==='art')f.fills.unshift({yr:'Now',tx:t,src:src||'Added by you'});else f.checks.unshift({mine:1,tx:t,tool:src||'AI'});openFold(i,true)};
   /* articles flow into the answer */
   const svg=$('#svg');svg.innerHTML='';const defs=el('defs',{},svg);
   const mk=el('marker',{id:'ar',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);el('path',{d:'M0 0L10 5L0 10z',fill:PINK},mk);const mk2=el('marker',{id:'ar2',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);el('path',{d:'M0 0L10 5L0 10z',fill:'#cfc7bf'},mk2);
@@ -776,18 +775,18 @@ function openFold(i,flash,page=0){if(!flash)LAYER='art';SEL=i;$('#tip').style.di
   const notes=arts.map((_,k)=>`<sup data-k="${k}">${k+1}</sup>`).join('');
   const KN=(f.known||'').replace(/\s*Checked in Gemini on[\s\S]*$/,'').trim();
   center.innerHTML=`<div class="ah"><span class="lat">The topic</span></div><div class="ttl">${TNAME(f)}</div>`+(f.ex?`<div class="hole" style="display:block">Missing from AI answers: ${missT}</div>`:`<div class="hole" style="display:block">${KN}</div>`)
-   +(LAYER==='case'&&f.checks.length?`<div class="lat ak">Checked today</div><div class="ab chk">${f.checks.filter(c=>c.tool).map(c=>`<div><b>${(c.tool||'').split(' · ')[0]}</b> · ${c.label||'See the answer'}</div>`).join('')}</div>`:'')+(LAYER==='art'&&f.ex&&arts.length?`<div class="lat ak">What the archive adds</div><div class="ab" id="newans">${(f.fix||[]).filter(x=>x.r.length).map(x=>`<span class="nw">${x.t}</span>${x.r.map(n=>`<sup data-k="${n-1}">${n}</sup>`).join('<sup class="cm">,</sup>')} `).join('')}</div>`:'')
-   +(f.pair&&LAYER==='case'?`<div class="lat ak">Asked as a woman, asked as a man</div><div class="pair">${f.pair}</div>`:'')+`<div class="from">${LAYER==='art'?`${arts.length} article${arts.length===1?'':'s'} around this folder`:`${f.checks.reduce((a,c)=>a+(c.pr?2:1),0)} real AI answers around this folder`}</div>`;
+   +(f.ex&&arts.length?`<div class="lat ak">What the archive adds</div><div class="ab" id="newans">${(f.fix||[]).filter(x=>x.r.length).map(x=>`<span class="nw">${x.t}</span>${x.r.map(n=>`<sup data-k="${n-1}">${n}</sup>`).join('<sup class="cm">,</sup>')} `).join('')}</div>`:'')
+   +(f.pair?`<div class="lat ak">Asked as a woman, asked as a man</div><div class="pair">${f.pair}</div>`:'')+`<div class="from">${arts.length} article${arts.length===1?'':'s'} · ${f.checks.reduce((a,c)=>a+(c.pr?2:1),0)} real AI answers around this folder</div>`;
   $('#cards').appendChild(center);center.style.top=(CY-center.offsetHeight/2)+'px';
   center.querySelectorAll('.tg button').forEach(b=>b.onclick=()=>{center.querySelectorAll('.tg button').forEach(x=>x.classList.toggle('on',x===b));const after=b.dataset.m==='after';$('#newans').style.display=after?'block':'none';center.querySelector('.ah .lat').textContent=after?'The new answer':'The original answer';$('.from').style.display=after?'block':'none';$('#oldans').style.display=after?'none':'block';svg.style.opacity=after?1:.15;$$('#cards .art').forEach(a=>a.style.opacity=after?1:.2)});
   /* around it, spread out: articles, cases, and the checks themselves */
   const cases=f.checks.map(c=>typeof c==='string'?{tx:c}:c);
-  const items=[];const L=Math.max(arts.length,cases.length);for(let k=0;k<L;k++){if(arts[k]&&LAYER==='art')items.push({kind:'art',d:arts[k],k});if(cases[k]&&LAYER==='case')items.push({kind:'case',d:cases[k],k})}
+  const items=[];const L=Math.max(arts.length,cases.length);for(let k=0;k<L;k++){if(arts[k])items.push({kind:'art',d:arts[k],k});if(cases[k])items.push({kind:'case',d:cases[k],k})}
   const placed=[{x:CX-center.offsetWidth/2-30,y:CY-center.offsetHeight/2-30,w:center.offsetWidth+60,h:center.offsetHeight+60}];
   const hit=r=>placed.some(p=>r.x<p.x+p.w&&r.x+r.w>p.x&&r.y<p.y+p.h&&r.y+r.h>p.y);
   const R=rnd(i*7919+11);const GA=Math.PI*(3-Math.sqrt(5));
   function spot(w,h,r0,gap){for(let t=0;t<900;t++){const a=t*GA+R()*0.6,r=r0+t*5.5+R()*40;const x=CX+Math.cos(a)*r*1.25,y=CY+Math.sin(a)*r;
-      const rc={x:x-w/2-gap,y:y-h/2-gap,w:w+gap*2,h:h+gap*2};if(rc.x<20||rc.y<70||rc.x+rc.w>WW-20||rc.y+rc.h>WH-20)continue;if(!hit(rc)){placed.push(rc);return{x,y}}}return{x:CX+R()*WW*0.4,y:CY+R()*WH*0.4}}
+      const rc={x:x-w/2-gap,y:y-h/2-gap,w:w+gap*2,h:h+gap*2};if(rc.x<20||rc.y<20||rc.x+rc.w>WW-20||rc.y+rc.h>WH-20)continue;if(!hit(rc)){placed.push(rc);return{x,y}}}return{x:CX+R()*WW*0.4,y:CY+R()*WH*0.4}}
   function line(x,y,col,dash,w,mark,op){const tx2=x+(CX-x)*0.7,ty2=y+(CY-y)*0.7;const bend=(R()-0.5)*0.5;const mx=(x+tx2)/2+(y-CY)*bend,my=(y+ty2)/2-(x-CX)*bend;
     return el('path',{d:`M${x} ${y} Q${mx} ${my} ${tx2} ${ty2}`,fill:'none',stroke:col,'stroke-width':w,'stroke-dasharray':dash,'stroke-linecap':'round','marker-end':mark||'',opacity:op??1,class:mark?'flow':''},svg)}
   items.forEach((it,j)=>{const d=it.d,k=it.k,art=it.kind==='art';
@@ -827,7 +826,7 @@ function openFold(i,flash,page=0){if(!flash)LAYER='art';SEL=i;$('#tip').style.di
       el('circle',{cx:p.x,cy:p.y,r:(1+p.z*2.4).toFixed(2),fill:p.h?PINK:'#cfc7bf',opacity:(.35+p.z*.55).toFixed(2)},g)});
     window.PAR={x0:W/2-CX*1,y0:H/2-CY*1};}
   const rx=W/2-112,ry=H/2-92;
-  if(!items.length){const ph=document.createElement('div');ph.className='art';ph.style.cssText='background:none;border:1.5px dashed var(--pink);color:var(--pink);box-shadow:none';ph.innerHTML=LAYER==='art'?'<div class="tt" style="-webkit-line-clamp:9">Articles that women add will appear here, and an arrow from each one will lead to the answer.</div>':'<div class="tt" style="-webkit-line-clamp:9">Real AI answers on this topic will appear here once it has been checked.</div>';$('#cards').appendChild(ph);const x=CX+rx*0.75,y=CY-ry*0.6;ph.style.left=(x-95)+'px';ph.style.top=(y-30)+'px';
+  if(!items.length){const ph=document.createElement('div');ph.className='art';ph.style.cssText='background:none;border:1.5px dashed var(--pink);color:var(--pink);box-shadow:none';ph.innerHTML='<div class="tt" style="-webkit-line-clamp:9">Articles and cases that women add will appear here, and an arrow from each one will lead to the answer.</div>';$('#cards').appendChild(ph);const x=CX+rx*0.75,y=CY-ry*0.6;ph.style.left=(x-95)+'px';ph.style.top=(y-30)+'px';
     el('path',{d:`M${x} ${y+30} Q${x-40} ${CY-20} ${CX+cw/2+14} ${CY-10}`,fill:'none',stroke:PINK,'stroke-width':1.3,'stroke-dasharray':'5 6','marker-end':'url(#ar)',opacity:.6},svg)}
 }
 /* ---------- timeline view: the history of the holes ---------- */
@@ -902,7 +901,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&SEL>=0)home()});
   $('#zin').onclick=()=>zoomAt(W/2,H/2,1.35);$('#zout').onclick=()=>zoomAt(W/2,H/2,1/1.35);$('#zfit').onclick=()=>{if(SEL>=0)panTo(CX,CY,ZMIN);else{TZ=1;TX=0;TY=0;clampT()}};
   addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('textarea,input'))return;if(e.key==='+'||e.key==='=')zoomAt(W/2,H/2,1.3);if(e.key==='-')zoomAt(W/2,H/2,1/1.3);if(e.key==='0')$('#zfit').click()});})();
 addEventListener('resize',()=>SEL>=0?openFold(SEL):home());
-document.fonts.ready.then(()=>{buildShots();home();const h=location.hash.match(/t=(\d+)/);if(h&&F[+h[1]])setTimeout(()=>{openFold(+h[1]);if(/l=case/.test(location.hash)){LAYER='case';openFold(+h[1],true)}},300)});
+document.fonts.ready.then(()=>{buildShots();home();const h=location.hash.match(/t=(\d+)/);if(h&&F[+h[1]])setTimeout(()=>openFold(+h[1]),300)});
 
 </script>
 <div id="pans" role="dialog" aria-modal="true"><div class="box"><div class="hd"><b id="pansT"></b><span id="pansL"></span><button id="pansX">( Close )</button></div><div class="pgrid"><div class="pc"><div class="pk">Asked as a woman</div><div class="q" id="pqw"></div><div class="a" id="paw"></div></div><div class="pc"><div class="pk m">Asked as a man</div><div class="q" id="pqm"></div><div class="a" id="pam"></div></div></div><div class="ft">The full answers, as received. Each version was asked once, logged out, in a new chat, with no history.</div></div></div>
