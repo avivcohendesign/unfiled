@@ -656,7 +656,7 @@ function sideList(){
 /* ---------- home: the radial archive ---------- */
 let rays=[];
 function home(){SEL=-1;$$('#views button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===(document.body.classList.contains('tlv')?'tl':'topics')));$('#tip').style.display='none';document.body.classList.add('homev');size();setWorld(W,H,0,0);Z=TZ=1;ZMIN=1;ZMAX=4;$('#stage').classList.remove('pan');sideList();const svg=$('#svg');svg.innerHTML='';$('#cards').innerHTML='';
-  {const arts=F.reduce((a,f)=>a+f.fills.length,0),tested=F.filter(f=>f.real||/Checked in Gemini/.test(f.known)).length;$('#top').innerHTML=`<span>${F.length} topics</span><span>·</span><span>${arts} articles</span><span>·</span><span>${F.reduce((a,f)=>a+f.checks.filter(c=>c.full).length,0)} real AI answers</span><span>·</span><span><b>${F.filter(f=>!f.n).length} without a new answer</b></span>`}
+  $('#top').innerHTML='';
   $('#legend').innerHTML=`<span class="lat" style="letter-spacing:.1em"><i></i>Gap found in AI answers</span><span class="lat" style="letter-spacing:.1em"><i class="p"></i>Documented in research</span>`;
   const defs=el('defs',{},svg);
   const ROUT=Math.min(W,H)*0.5-150,RH=ROUT*0.2,R0=RH,RMAX=ROUT;
