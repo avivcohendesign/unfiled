@@ -251,7 +251,7 @@ body.gtvon .gtv .gpic .q{transform:none}
 #ans .q{margin:16px 20px 0;align-self:flex-start;background:#d9d2ca;border-radius:16px;padding:8px 14px;font:400 14px Heebo,sans-serif}
 #ans .a{padding:14px 20px 22px;overflow:auto;font:300 15px/1.7 Heebo,sans-serif;white-space:pre-wrap}
 #ans .ft{padding:10px 20px 12px;border-top:1px dotted #8d857d;font:400 11px Heebo,sans-serif;color:#6f6862}
-.views a.xlink{color:var(--ink);text-decoration:none;text-transform:none;letter-spacing:normal;font:inherit;font-family:inherit}.views a.xlink:hover{color:var(--pink)}body:not(.homev) .views a.xlink{display:none}</style>
+.answer .ttl{font:400 26px/1.15 "Frank Ruhl Libre",serif;color:#1b1918;margin:6px 0 14px}.answer .ak{display:block;margin:16px 0 6px;color:#6f6862}.views a.xlink{color:var(--ink);text-decoration:none;text-transform:none;letter-spacing:normal;font:inherit;font-family:inherit}.views a.xlink:hover{color:var(--pink)}body:not(.homev) .views a.xlink{display:none}</style>
 </head>
 <body>
 <aside class="side" id="side"></aside>
@@ -752,12 +752,10 @@ function openFold(i,flash,page=0){SEL=i;$('#tip').style.display='none';document.
   const cw=Math.min(340,W*0.36);const center=document.createElement('div');center.className='answer';
   center.style.cssText=`left:${CX-cw/2}px;width:${cw}px`;
   const notes=arts.map((_,k)=>`<sup data-k="${k}">${k+1}</sup>`).join('');
-  center.innerHTML=f.ex&&!arts.length?`<div class="ah"><span class="lat">No full answer yet</span></div><div class="aq">${f.ex.q}</div><div class="ab">${body}</div><div class="hole" style="display:block">Missing here: ${missT}<br>No articles fill the gap yet. You can add the first one from the form on the side.</div>`:f.ex?`<div class="ah"><span class="lat">The new answer</span><span class="tg"><button class="on" data-m="after">After</button><button data-m="before">Before</button></span></div>
-     <div class="aq">${f.ex.q}</div>
-     <div class="ab" id="newans">${(f.fix||[{t:body,r:[]}]).map(x=>x.r.length?`<span class="nw">${x.t}</span>${x.r.map(n=>`<sup data-k="${n-1}">${n}</sup>`).join('<sup class="cm">,</sup>')} `:`${x.t} `).join('')}</div>
-     <div class="from">Built from ${arts.length} articles · compared with ${f.checks.length} real AI answers</div>
-     <div id="oldans" style="display:none"><div class="ab">${body}</div><div class="hole" style="display:block">Missing here: ${missT}</div></div>`
-   :`<div class="ah"><span class="lat">The question</span></div><div class="aq">${f.ask.replace(/"/g,'')}</div><div class="hole" style="display:block">The real answers from ChatGPT and Gemini are around this folder, next to the articles that show what they leave out.</div>`;
+  const KN=(f.known||'').replace(/\s*Checked in Gemini on[\s\S]*$/,'').trim();
+  center.innerHTML=`<div class="ah"><span class="lat">The topic</span></div><div class="ttl">${TNAME(f)}</div>`+(f.ex?`<div class="hole" style="display:block">Missing from AI answers: ${missT}</div>`:`<div class="hole" style="display:block">${KN}</div>`)
+   +(f.ex&&arts.length?`<div class="lat ak">What the archive adds</div><div class="ab" id="newans">${(f.fix||[]).filter(x=>x.r.length).map(x=>`<span class="nw">${x.t}</span>${x.r.map(n=>`<sup data-k="${n-1}">${n}</sup>`).join('<sup class="cm">,</sup>')} `).join('')}</div>`:'')
+   +`<div class="from">${arts.length} article${arts.length===1?'':'s'} · ${f.checks.length} real AI answers around this folder</div>`;
   $('#cards').appendChild(center);center.style.top=(CY-center.offsetHeight/2)+'px';
   center.querySelectorAll('.tg button').forEach(b=>b.onclick=()=>{center.querySelectorAll('.tg button').forEach(x=>x.classList.toggle('on',x===b));const after=b.dataset.m==='after';$('#newans').style.display=after?'block':'none';center.querySelector('.ah .lat').textContent=after?'The new answer':'The original answer';$('.from').style.display=after?'block':'none';$('#oldans').style.display=after?'none':'block';svg.style.opacity=after?1:.15;$$('#cards .art').forEach(a=>a.style.opacity=after?1:.2)});
   /* around it, spread out: articles, cases, and the checks themselves */
