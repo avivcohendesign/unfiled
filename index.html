@@ -626,6 +626,8 @@ F.forEach(f=>{const r=REAL[f.id];if(!r)return;f.checks=r.map(x=>x.pr?Object.assi
 const GPOS=[0,1,2,4,3];/* circle order: Dismissal sits before Stereotype filling */
 const ORDER=[...F].sort((a,b)=>GPOS[a.g]-GPOS[b.g]||(b.n||0)-(a.n||0)||(a.stub?1:0)-(b.stub?1:0));
 const TNAME=f=>f.topic||TOPIC[f.id];
+/* topics removed from the archive */
+{F.forEach(f=>{if(!f.topic)f.topic=TOPIC[f.id]});const DROP=['Autism in girls'];for(let k=F.length-1;k>=0;k--)if(DROP.includes(F[k].topic))F.splice(k,1);F.forEach((f,i)=>f.id=i)}
 /* themes that tie holes together (used for "related topics") */
 const THEMES=[
  ['Heart attack','Stroke in women','Heart disease at a young age','CPR dummies','Pain'],
