@@ -744,7 +744,7 @@ function hot(i){HOT=i;$$('#side .it').forEach(b=>b.classList.toggle('hot',+b.dat
 function doc(d,isNew){return typeof d==='string'?`<div class="doc${isNew?' new':''}">${d}</div>`:`<div class="doc${isNew?' new':''}"><span class="y">${d.yr}</span>${d.tx}<div class="s">${d.url?`<a href="${d.url}" target="_blank" rel="noopener">${d.src} ↗</a>`:d.src}</div></div>`}
 function openFold(i,flash,page=0){SEL=i;$('#tip').style.display='none';document.body.classList.remove('homev');size();const f=F[i];{const n=f.fills.length+f.checks.length;const ww=Math.max(W*2.2,1900+n*40),wh=Math.max(H*2.2,1500+n*30);setWorld(ww,wh,0,0);CX=ww/2;CY=wh/2;ZMIN=Math.max(.22,Math.min(W/ww,H/wh)*.92);ZMAX=2.6;if(!flash){Z=TZ=ZMIN;TX=(W-ww*Z)/2;TY=(H-wh*Z)/2;PX=TX;PY=TY;setTimeout(()=>panTo(CX,CY,1),350)}else{panTo(CX,CY,TZ)}}$('#stage').classList.add('pan');$('#stage').classList.remove('dim');$('#cards').innerHTML='';
   $('#top').innerHTML=`<span>( ${GT[f.g]} )</span>`;
-  $('#legend').innerHTML=`<span class="lat" style="letter-spacing:.1em"><i class="p"></i>An article on the topic</span><span class="lat" style="letter-spacing:.1em"><i></i>A real AI answer</span><span class="lat" style="letter-spacing:.1em"><i style="border-radius:0;width:9px;height:1px;background:#8d857d"></i>Related topic</span>`;
+  $('#legend').innerHTML=`<span class="lat" style="letter-spacing:.1em"><i class="p"></i>An article on the topic</span><span class="lat" style="letter-spacing:.1em"><i></i>A real AI answer</span>`;
   $('#side').innerHTML=`<button class="back lat" id="back">← All gaps</button>
    <div class="dh"><div class="lat" style="color:var(--dim)">${GT[f.g]}</div><h2>${f.t}</h2>
    ${f.n?`<div class="kv"><span class="num">${f.n}</span><span class="num p">${f.r}%</span></div><div style="color:var(--dim);font-size:13px">${f.real?`real check · ${f.checks[0].tool}`:`checks · ${f.r} out of 100 times, the AI answered with this gap (example data)`}</div>`:
@@ -800,7 +800,7 @@ function openFold(i,flash,page=0){SEL=i;$('#tip').style.display='none';document.
     if(art)center.querySelectorAll(`sup[data-k="${k}"]`).forEach(s=>{s.onmouseenter=()=>on(true);s.onmouseleave=()=>on(false);s.onclick=()=>panTo(p0.x,p0.y)});
     card.style.opacity=0;setTimeout(()=>{card.style.opacity=1},100+j*70)});
   /* related topics: other holes that share a cause with this one */
-  const rel=RELATED(f).slice(0,5);
+  const rel=[];
   rel.forEach((o,j)=>{const card=document.createElement('button');card.className='rel';
     const line1=o.n?(()=>{const d=document.createElement('div');d.innerHTML=o.ex.a;const m=d.querySelector('.miss');return m?m.textContent.replace(/^\[ Missing: | \]$/g,'').trim():''})():o.known;
     card.innerHTML=`<span class="rk"><i class="${o.n?'':'p'}"></i>Related topic</span><span class="rn">${TNAME(o)}</span><span class="rt">${line1}</span>`;
