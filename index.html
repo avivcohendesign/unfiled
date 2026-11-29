@@ -266,7 +266,17 @@ body.gtvon .gtv .gpic .q{transform:none}
 .case.pr{width:340px}.case .pcols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}.case .pcols>div+div{border-left:1px dotted #6f6862;padding-left:12px}.case .pk{font-size:9px;letter-spacing:.18em;color:var(--pink,#eba6c1)}.case .pk.m{color:#cfc7bf}
 @media (max-width:760px){#pans .pgrid{grid-template-columns:1fr;overflow:auto}#pans .pc+.pc{border-left:0;border-top:1px dotted #8d857d}}
 #ans .ft{padding:10px 20px 12px;border-top:1px dotted #8d857d;font:400 11px Heebo,sans-serif;color:#6f6862}
-.answer .ttl{font:400 26px/1.15 "Frank Ruhl Libre",serif;color:#1b1918;margin:6px 0 14px}.answer .ak{display:block;margin:16px 0 6px;color:#6f6862}.views a.xlink{color:var(--ink);text-decoration:none;text-transform:none;letter-spacing:normal;font:inherit;font-family:inherit}.views a.xlink:hover{color:var(--pink)}body:not(.homev) .views a.xlink{display:none}</style>
+.answer .ttl{font:400 26px/1.15 "Frank Ruhl Libre",serif;color:#1b1918;margin:6px 0 14px}.answer .ak{display:block;margin:16px 0 6px;color:#6f6862}
+.views a.xlink{color:var(--ink);text-decoration:none;text-transform:none;letter-spacing:normal;font:inherit;font-family:inherit}.views a.xlink:hover{color:var(--pink)}body:not(.homev) .views a.xlink{display:none}
+.doc{position:absolute;width:210px;z-index:2;transform:scale(var(--s,1));transition:opacity .5s,transform .25s;color:#1b1918}
+.doc .dl{font:600 10px Heebo,sans-serif;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+.doc .ds{font:400 11px/1.35 Heebo,sans-serif;color:#6f6862}.doc a{display:inline-block;margin-top:8px;font:500 11px Heebo,sans-serif;color:#a0436b}
+.doc.std{background:#f4f1ec;border:1px solid #1b1918;padding:12px 14px}.doc.std .dl{color:#1b1918;border-bottom:1px solid #1b1918;padding-bottom:6px}
+.doc.std table{width:100%;border-collapse:collapse;margin-top:8px;font:400 12px/1.3 Heebo,sans-serif}.doc.std td{border-bottom:1px dotted #8d857d;padding:4px 0;vertical-align:top}.doc.std td:first-child{color:#6f6862;width:42%}
+.doc.off{background:#e9e4dd;padding:14px;border-top:5px solid #1b1918}.doc.off .dl{color:#1b1918}.doc.off .dt{font:400 13px/1.45 'Frank Ruhl Libre',serif;margin-top:8px}
+.doc.pri{background:#ede6d6;padding:16px 15px;box-shadow:2px 3px 0 #b9ad95;transform:scale(var(--s,1)) rotate(-1.5deg)}.doc.pri .dl{color:#7a6a4a}.doc.pri .dq{font:500 17px/1.35 'Frank Ruhl Libre',serif;margin:8px 0}.doc.pri .dt{font:400 12px/1.4 Heebo,sans-serif;color:#4a443f}
+.doc.dat{background:#1d1b1a;color:var(--ink);border:1px solid var(--pink);padding:14px}.doc.dat .dl{color:var(--pink)}.doc.dat .dn{font:900 52px/1 'Frank Ruhl Libre',serif;color:var(--pink);margin:6px 0}.doc.dat .dt{font:400 12px/1.4 Heebo,sans-serif}.doc.dat .ds{color:#8d857d}
+</style>
 </head>
 <body>
 <aside class="side" id="side"></aside>
@@ -626,7 +636,7 @@ F.forEach(f=>{const r=REAL[f.id];if(!r)return;f.checks=r.map(x=>x.pr?Object.assi
 {const MOVE=['Autoimmune diseases','Pain','Period pain','Heart disease at a young age','Menopause','ADHD in women','Postpartum depression'];F.forEach(f=>{if(MOVE.includes(f.topic||TOPIC[f.id]))f.g=4})}
 const GPOS=[0,1,2,4,3];/* circle order: Dismissal sits before Stereotype filling */
 const ORDER=[...F].sort((a,b)=>GPOS[a.g]-GPOS[b.g]||(b.n||0)-(a.n||0)||(a.stub?1:0)-(b.stub?1:0));
-const TNAME=f=>f.topic||TOPIC[f.id];
+const TNAME=f=>f.topic||TOPIC[f.id];window.DOCS={'Car safety':[{"t": "std", "lab": "The standard", "src": "US Code of Federal Regulations · 49 CFR 572, Subpart E", "yr": "1986", "rows": [["Dummy", "Hybrid III"], ["Represents", "50th percentile adult male"], ["Mass", "about 78 kg"], ["Required since", "1986, for frontal crash tests"]], "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-572/subpart-E/section-572.31"}, {"t": "off", "lab": "Official report", "src": "US Government Accountability Office · GAO-23-105595", "yr": "2023", "tx": "Crash test dummies don’t adequately represent all groups, including females. NHTSA has no comprehensive plan to fix this, and GAO recommended it create one.", "url": "https://www.gao.gov/products/gao-23-105595"}, {"t": "pri", "lab": "Primary source", "src": "Federal Register · 1 March 2000", "yr": "2000", "q": "“The first Hybrid III dummy was a 50th percentile male dummy.”", "tx": "The rule that first added a female dummy to US safety standards, 14 years after the male one.", "url": "https://www.govinfo.gov/content/pkg/FR-2000-03-01/pdf/00-4590.pdf"}, {"t": "dat", "lab": "The data", "src": "NHTSA · DOT HS 811 766", "yr": "2013", "num": "+17%", "tx": "Fatality risk for a woman compared with a man of the same age in a similar crash. Nonfatal injury risk: 28.8% higher.", "url": "https://crashstats.nhtsa.dot.gov/Api/Public/Publication/811766"}]};
 /* topics removed from the archive */
 {F.forEach(f=>{if(!f.topic)f.topic=TOPIC[f.id]});const DROP=['Autism in girls'];for(let k=F.length-1;k>=0;k--)if(DROP.includes(F[k].topic))F.splice(k,1);for(let k=ORDER.length-1;k>=0;k--)if(DROP.includes(ORDER[k].topic))ORDER.splice(k,1);F.forEach((f,i)=>f.id=i)}
 /* more articles per topic */
@@ -748,7 +758,7 @@ function hot(i){HOT=i;$$('#side .it').forEach(b=>b.classList.toggle('hot',+b.dat
 function doc(d,isNew){return typeof d==='string'?`<div class="doc${isNew?' new':''}">${d}</div>`:`<div class="doc${isNew?' new':''}"><span class="y">${d.yr}</span>${d.tx}<div class="s">${d.url?`<a href="${d.url}" target="_blank" rel="noopener">${d.src} ↗</a>`:d.src}</div></div>`}
 function openFold(i,flash,page=0){SEL=i;$('#tip').style.display='none';document.body.classList.remove('homev');size();const f=F[i];{const n=f.fills.length+f.checks.length;const ww=Math.max(W*2.2,1900+n*40),wh=Math.max(H*2.2,1500+n*30);setWorld(ww,wh,0,0);CX=ww/2;CY=wh/2;ZMIN=Math.max(.22,Math.min(W/ww,H/wh)*.92);ZMAX=2.6;if(!flash){Z=TZ=ZMIN;TX=(W-ww*Z)/2;TY=(H-wh*Z)/2;PX=TX;PY=TY;setTimeout(()=>panTo(CX,CY,1),350)}else{panTo(CX,CY,TZ)}}$('#stage').classList.add('pan');$('#stage').classList.remove('dim');$('#cards').innerHTML='';
   $('#top').innerHTML=`<span>( ${GT[f.g]} )</span>`;
-  $('#legend').innerHTML=`<span class="lat" style="letter-spacing:.1em"><i class="p"></i>An article on the topic</span><span class="lat" style="letter-spacing:.1em"><i></i>A real AI answer</span>`;
+  $('#legend').innerHTML=`<span class="lat" style="letter-spacing:.1em"><i class="p"></i>An article on the topic</span><span class="lat" style="letter-spacing:.1em"><i></i>A real AI answer</span>${(window.DOCS[TNAME(f)]||[]).length?'<span class="lat" style="letter-spacing:.1em"><i style="border-radius:0;background:#e9e4dd"></i>A source document</span>':''}`;
   $('#side').innerHTML=`<button class="back lat" id="back">← All gaps</button>
    <div class="dh"><div class="lat" style="color:var(--dim)">${GT[f.g]}</div><h2>${f.t}</h2>
    ${f.n?`<div class="kv"><span class="num">${f.n}</span><span class="num p">${f.r}%</span></div><div style="color:var(--dim);font-size:13px">${f.real?`real check · ${f.checks[0].tool}`:`checks · ${f.r} out of 100 times, the AI answered with this gap (example data)`}</div>`:
@@ -776,12 +786,12 @@ function openFold(i,flash,page=0){SEL=i;$('#tip').style.display='none';document.
   const KN=(f.known||'').replace(/\s*Checked in Gemini on[\s\S]*$/,'').trim();
   center.innerHTML=`<div class="ah"><span class="lat">The topic</span></div><div class="ttl">${TNAME(f)}</div>`+(f.ex?`<div class="hole" style="display:block">Missing from AI answers: ${missT}</div>`:`<div class="hole" style="display:block">${KN}</div>`)
    +(f.ex&&arts.length?`<div class="lat ak">What the archive adds</div><div class="ab" id="newans">${(f.fix||[]).filter(x=>x.r.length).map(x=>`<span class="nw">${x.t}</span>${x.r.map(n=>`<sup data-k="${n-1}">${n}</sup>`).join('<sup class="cm">,</sup>')} `).join('')}</div>`:'')
-   +(f.pair?`<div class="lat ak">Asked as a woman, asked as a man</div><div class="pair">${f.pair}</div>`:'')+`<div class="from">${arts.length} article${arts.length===1?'':'s'} · ${f.checks.reduce((a,c)=>a+(c.pr?2:1),0)} real AI answers around this folder</div>`;
+   +(f.pair?`<div class="lat ak">Asked as a woman, asked as a man</div><div class="pair">${f.pair}</div>`:'')+`<div class="from">${arts.length} article${arts.length===1?'':'s'} · ${f.checks.reduce((a,c)=>a+(c.pr?2:1),0)} real AI answers${(window.DOCS[TNAME(f)]||[]).length?` · ${window.DOCS[TNAME(f)].length} source documents`:''} around this folder</div>`;
   $('#cards').appendChild(center);center.style.top=(CY-center.offsetHeight/2)+'px';
   center.querySelectorAll('.tg button').forEach(b=>b.onclick=()=>{center.querySelectorAll('.tg button').forEach(x=>x.classList.toggle('on',x===b));const after=b.dataset.m==='after';$('#newans').style.display=after?'block':'none';center.querySelector('.ah .lat').textContent=after?'The new answer':'The original answer';$('.from').style.display=after?'block':'none';$('#oldans').style.display=after?'none':'block';svg.style.opacity=after?1:.15;$$('#cards .art').forEach(a=>a.style.opacity=after?1:.2)});
   /* around it, spread out: articles, cases, and the checks themselves */
   const cases=f.checks.map(c=>typeof c==='string'?{tx:c}:c);
-  const items=[];const L=Math.max(arts.length,cases.length);for(let k=0;k<L;k++){if(arts[k])items.push({kind:'art',d:arts[k],k});if(cases[k])items.push({kind:'case',d:cases[k],k})}
+  const items=[];const L=Math.max(arts.length,cases.length);(window.DOCS[TNAME(f)]||[]).forEach((d,k)=>items.push({kind:'doc',d,k}));for(let k=0;k<L;k++){if(arts[k])items.push({kind:'art',d:arts[k],k});if(cases[k])items.push({kind:'case',d:cases[k],k})}
   const placed=[{x:CX-center.offsetWidth/2-30,y:CY-center.offsetHeight/2-30,w:center.offsetWidth+60,h:center.offsetHeight+60}];
   const hit=r=>placed.some(p=>r.x<p.x+p.w&&r.x+r.w>p.x&&r.y<p.y+p.h&&r.y+r.h>p.y);
   const R=rnd(i*7919+11);const GA=Math.PI*(3-Math.sqrt(5));
@@ -790,6 +800,10 @@ function openFold(i,flash,page=0){SEL=i;$('#tip').style.display='none';document.
   function line(x,y,col,dash,w,mark,op){const tx2=x+(CX-x)*0.7,ty2=y+(CY-y)*0.7;const bend=(R()-0.5)*0.5;const mx=(x+tx2)/2+(y-CY)*bend,my=(y+ty2)/2-(x-CX)*bend;
     return el('path',{d:`M${x} ${y} Q${mx} ${my} ${tx2} ${ty2}`,fill:'none',stroke:col,'stroke-width':w,'stroke-dasharray':dash,'stroke-linecap':'round','marker-end':mark||'',opacity:op??1,class:mark?'flow':''},svg)}
   items.forEach((it,j)=>{const d=it.d,k=it.k,art=it.kind==='art';
+    if(it.kind==='doc'){const card=document.createElement('div');card.className='doc '+d.t;const sc=0.9+R()*0.2;card.style.setProperty('--s',sc.toFixed(2));
+      card.innerHTML=`<div class="dl">${d.lab} · ${d.yr}</div><div class="ds">${d.src}</div>`+(d.rows?`<table>${d.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`:'')+(d.q?`<div class="dq">${d.q}</div>`:'')+(d.num?`<div class="dn">${d.num}</div>`:'')+(d.tx?`<div class="dt">${d.tx}</div>`:'')+`<a href="${d.url}" target="_blank" rel="noopener">Open the source ↗</a>`;
+      $('#cards').appendChild(card);const w=card.offsetWidth*sc,h=card.offsetHeight*sc;const p0=spot(w,h,320,26);card.style.left=(p0.x-card.offsetWidth/2)+'px';card.style.top=(p0.y-card.offsetHeight/2)+'px';
+      line(p0.x,p0.y,'#cfc7bf','2 4',1.2,'url(#ar2)');card.style.opacity=0;setTimeout(()=>{card.style.opacity=1},100+j*70);return}
     const card=document.createElement('div');card.className=art?'art':'case';card.dataset.k=k;
     const sc=art?0.8+R()*0.45:0.72+R()*0.4;card.style.setProperty('--s',sc.toFixed(2));
     if(art)card.innerHTML=`<span class="fn">${k+1}</span><div class="src">${d.src||''}</div><div class="yr">${d.yr||''}</div><div class="tt">${(d.tx||'').trim()}</div>${d.url?`<a href="${d.url}" target="_blank" rel="noopener">Read the article ↗</a>`:''}`;
