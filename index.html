@@ -627,7 +627,7 @@ const GPOS=[0,1,2,4,3];/* circle order: Dismissal sits before Stereotype filling
 const ORDER=[...F].sort((a,b)=>GPOS[a.g]-GPOS[b.g]||(b.n||0)-(a.n||0)||(a.stub?1:0)-(b.stub?1:0));
 const TNAME=f=>f.topic||TOPIC[f.id];
 /* topics removed from the archive */
-{F.forEach(f=>{if(!f.topic)f.topic=TOPIC[f.id]});const DROP=['Autism in girls'];for(let k=F.length-1;k>=0;k--)if(DROP.includes(F[k].topic))F.splice(k,1);F.forEach((f,i)=>f.id=i)}
+{F.forEach(f=>{if(!f.topic)f.topic=TOPIC[f.id]});const DROP=['Autism in girls'];for(let k=F.length-1;k>=0;k--)if(DROP.includes(F[k].topic))F.splice(k,1);for(let k=ORDER.length-1;k>=0;k--)if(DROP.includes(ORDER[k].topic))ORDER.splice(k,1);F.forEach((f,i)=>f.id=i)}
 /* themes that tie holes together (used for "related topics") */
 const THEMES=[
  ['Heart attack','Stroke in women','Heart disease at a young age','CPR dummies','Pain'],
@@ -675,7 +675,7 @@ function sideList(){
 let rays=[];
 function home(){SEL=-1;$$('#views button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===(document.body.classList.contains('tlv')?'tl':'topics')));$('#tip').style.display='none';document.body.classList.add('homev');size();setWorld(W,H,0,0);Z=TZ=1;ZMIN=1;ZMAX=4;$('#stage').classList.remove('pan');sideList();const svg=$('#svg');svg.innerHTML='';$('#cards').innerHTML='';
   $('#top').innerHTML='';
-  $('#legend').innerHTML=`<span class="lat" style="letter-spacing:.1em"><i></i>Gap found in AI answers</span><span class="lat" style="letter-spacing:.1em"><i class="p"></i>Documented in research</span>`;
+  $('#legend').innerHTML='';
   const defs=el('defs',{},svg);
   const ROUT=Math.min(W,H)*0.5-150,RH=ROUT*0.2,R0=RH,RMAX=ROUT;
   /* (no centre element) */
@@ -689,13 +689,13 @@ function home(){SEL=-1;$$('#views button[data-v]').forEach(b=>b.classList.toggle
     /* rays start outside and are pulled inward, toward the hole; the more checks, the closer they get */
     const RS=ROUT-30,LEN=RS-RH-8,maxRows=Math.ceil(Math.ceil(Math.max(...F.map(x=>x.n))/PER)/ROW),sp=LEN/maxRows;
     /* no counting: every topic is the same dotted thread from the ring to its name; colour says its status */
-    end=RS-LEN*0.18;const col=f.n?INK:(f.stub?'#6d6661':PINK);
-    for(let r=0,rad=RS;rad>end;r++,rad-=7){const ci=el('circle',{class:'d',cx:(CX+ux*rad).toFixed(1),cy:(CY+uy*rad).toFixed(1),r:f.n?1.5:1.1,fill:col,opacity:0},g);ci.dataset.r=r;ci.dataset.o=f.n?1:.9}
+    end=RS-LEN*0.18;const col=(f.n||1)?INK:(f.stub?'#6d6661':PINK);
+    for(let r=0,rad=RS;rad>end;r++,rad-=7){const ci=el('circle',{class:'d',cx:(CX+ux*rad).toFixed(1),cy:(CY+uy*rad).toFixed(1),r:(f.n||1)?1.5:1.1,fill:col,opacity:0},g);ci.dataset.r=r;ci.dataset.o=(f.n||1)?1:.9}
     const tr=ROUT+6;
-    el('circle',{cx:CX+ux*tr,cy:CY+uy*tr,r:f.stub?1.2:2,fill:f.n?INK:(f.stub?'#5d5753':'none'),stroke:f.n||f.stub?'none':PINK},g);
+    el('circle',{cx:CX+ux*tr,cy:CY+uy*tr,r:f.stub?1.2:2,fill:(f.n||1)?INK:(f.stub?'#5d5753':'none'),stroke:1?'none':PINK},g);
     el('line',{x1:CX+ux*(end-4),y1:CY+uy*(end-4),x2:CX+ux*(tr+150),y2:CY+uy*(tr+150),stroke:'transparent','stroke-width':Math.max(6,STEP*ROUT*0.9)},g);
     const deg=a*180/Math.PI;const flip=ux<0;const lr=tr+9;const lxp=CX+ux*lr,lyp=CY+uy*lr;
-    const lab=el('text',{x:lxp,y:lyp,transform:`rotate(${flip?deg+180:deg} ${lxp} ${lyp})`,'text-anchor':flip?'end':'start','dominant-baseline':'middle',direction:'ltr',fill:f.n?INK:(f.stub?'#8d857d':PINK),'font-family':'Heebo','font-weight':f.n?500:300,'font-size':f.n?11.5:10.5,class:'rlab'},g);
+    const lab=el('text',{x:lxp,y:lyp,transform:`rotate(${flip?deg+180:deg} ${lxp} ${lyp})`,'text-anchor':flip?'end':'start','dominant-baseline':'middle',direction:'ltr',fill:(f.n||1)?INK:(f.stub?'#8d857d':PINK),'font-family':'Heebo','font-weight':(f.n||1)?500:300,'font-size':(f.n||1)?11.5:10.5,class:'rlab'},g);
     lab.textContent=TNAME(f);
     g.addEventListener('mousemove',e=>{const tp=$('#tip');tp.style.display='block';tp.style.left=Math.min(e.clientX+16,innerWidth-280)+'px';tp.style.top=(e.clientY+16)+'px';
       const mt=(()=>{if(!f.ex)return '';const d=document.createElement('div');d.innerHTML=f.ex.a;const m=d.querySelector('.miss');return m?m.textContent.replace(/^\[ Missing: | \]$/g,'').trim():''})();
