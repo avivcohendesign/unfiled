@@ -56,6 +56,8 @@ svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ray circle.d{transition:fill .25s,opacity .25s}
 .dimray{opacity:.18}
 /* topics fan out from their kind of gap on hover */
+#spin [data-g]{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){#spin [data-g]{transition:none}}
 .fan{opacity:0;pointer-events:none;transition:opacity .3s ease}
 .fan.on{opacity:1;pointer-events:auto}
 .fan .hub{pointer-events:none}
@@ -770,42 +772,63 @@ function home(){SEL=-1;$$('#views button[data-v]').forEach(b=>b.classList.toggle
      el('path',{d,fill:'#1d1b1a'},g);
      const rm=(rin+rout)/2+8,sz=(rout-rin)*1.18,cx=CX+Math.cos(mid)*rm,cy=CY+Math.sin(mid)*rm;
      if(SECIMG[k])el('image',{href:SECIMG[k],x:cx-sz/2,y:cy-sz/2,width:sz,height:sz,preserveAspectRatio:'xMidYMid slice',opacity:.62,class:'simg'},g);
-     const ov=el('path',{d,fill:'rgba(20,18,17,.22)',stroke:'#262322','stroke-width':2,class:'secov'},grp);
+     const ov=el('path',{d,fill:'rgba(20,18,17,.22)',stroke:'#262322','stroke-width':2,class:'secov','data-g':k},grp);
      /* hover: the image darkens and the kind of gap appears on it */
      const lab=el('text',{x:cx,y:cy,class:'seclab','text-anchor':'middle','dominant-baseline':'middle'},grp);lab.textContent=name;
      {const maxW=(rout-rin)*0.62;let fs=20;lab.style.fontSize=fs+'px';const w=lab.getComputedTextLength();if(w>maxW)lab.style.fontSize=Math.max(12,fs*maxW/w).toFixed(1)+'px'}
-     ov.addEventListener('mouseenter',()=>{ov.classList.add('on');lab.classList.add('on');window.__fanOpen&&__fanOpen(k)});
-     ov.addEventListener('mouseleave',()=>{ov.classList.remove('on');lab.classList.remove('on');window.__fanClose&&__fanClose()});
+     ov.addEventListener('mouseenter',()=>{ov.classList.add('on');lab.classList.add('on');window.__fanHov&&__fanHov(k);window.__fanOpen&&__fanOpen(k)});
+     ov.addEventListener('mouseleave',()=>{ov.classList.remove('on');lab.classList.remove('on');window.__fanHov&&__fanHov(-1);window.__fanClose&&__fanClose()});
      ov.addEventListener('click',()=>{if(window.__dragged)return;openGap(k)})});}
   /* sector arcs with the kind of gap */
   GT.forEach((name,k)=>{const sc=sect[k];if(!sc)return;const r=ROUT-15,a0=sc.a0-STEP*0.4,a1=sc.a1+STEP*0.4;const large=(a1-a0)>Math.PI?1:0;
     const mid=(a0+a1)/2,low=Math.sin(mid)>0.15;const P0=[CX+Math.cos(a0)*r,CY+Math.sin(a0)*r],P1=[CX+Math.cos(a1)*r,CY+Math.sin(a1)*r];
     const p=el('path',{id:'arc'+k,d:low?`M${P1[0]} ${P1[1]} A${r} ${r} 0 ${large} 0 ${P0[0]} ${P0[1]}`:`M${P0[0]} ${P0[1]} A${r} ${r} 0 ${large} 1 ${P1[0]} ${P1[1]}`,fill:'none',stroke:'none'},svg);
-    const tx=el('text',{class:'arclab','dominant-baseline':'middle'},svg);const tp=el('textPath',{href:'#arc'+k,startOffset:'50%','text-anchor':'middle'},tx);tp.textContent=name.toUpperCase();
+    const tx=el('text',{class:'arclab','dominant-baseline':'middle','data-g':k},svg);const tp=el('textPath',{href:'#arc'+k,startOffset:'50%','text-anchor':'middle'},tx);tp.textContent=name.toUpperCase();
     });
-  /* fans: each kind of gap holds its topics; they open only on hover, as lines from the edge of the sector, with a line under each name */
-  {window.FANS={};let tmo=null;const L0=34,DEG=Math.PI/180;
-   const open=k=>{clearTimeout(tmo);Object.entries(FANS).forEach(([kk,g])=>g.classList.toggle('on',+kk===k))};
-   const close=()=>{clearTimeout(tmo);tmo=setTimeout(()=>{if(HOT<0)Object.values(FANS).forEach(g=>g.classList.remove('on'))},220)};
+  /* the ring turns slowly; it stops while a kind of gap is open. Topics fan out from the sector, and the sector steps out like the slice in the logo */
+  {window.FANS={};let tmo=null;const L0=34,DEG=Math.PI/180;let ROT=0,OPEN=-1,HOV=-1;
+   const spin=el('g',{id:'spin'});svg.insertBefore(spin,defs.nextSibling);
+   [...svg.childNodes].forEach(n=>{if(n!==defs&&n!==spin)spin.appendChild(n)});
+   const data={};
+   const layout=k=>{const d=data[k];if(!d)return;const R=ROT*DEG,mid=d.mid+R,hr=ROUT*0.32,hxr=Math.cos(mid)*hr,hyr=Math.sin(mid)*hr,hx=CX+hxr,hy=CY+hyr,RL=ROUT+14,flip=Math.cos(mid)<-0.05;
+     d.hub.setAttribute('cx',hx);d.hub.setAttribute('cy',hy);
+     d.items.forEach((it,j)=>{const n=d.items.length,th=mid+(n>1?d.spread*(j/(n-1)-0.5):0),ux=Math.cos(th),uy=Math.sin(th);
+       const hu=hxr*ux+hyr*uy,t=-hu+Math.sqrt(hu*hu-hr*hr+RL*RL),px=hx+ux*t,py=hy+uy*t,deg=th/DEG;
+       const lab=it.lab;lab.setAttribute('x',px);lab.setAttribute('y',py-5);lab.setAttribute('transform',`rotate(${flip?deg+180:deg} ${px} ${py})`);lab.setAttribute('text-anchor',flip?'end':'start');
+       const w=it.w;it.hl.setAttribute('x1',hx);it.hl.setAttribute('y1',hy);it.hl.setAttribute('x2',px);it.hl.setAttribute('y2',py);
+       it.ul.setAttribute('x1',px);it.ul.setAttribute('y1',py);it.ul.setAttribute('x2',px+ux*w);it.ul.setAttribute('y2',py+uy*w);
+       if(it.hit){it.hit.setAttribute('x1',px);it.hit.setAttribute('y1',py);it.hit.setAttribute('x2',px+ux*w);it.hit.setAttribute('y2',py+uy*w)}})};
+   const pop=k=>{spin.querySelectorAll('[data-g]').forEach(e=>{const kk=+e.dataset.g,d=data[kk];if(!d)return;const on=kk===k;e.style.transform=on?`translate(${(Math.cos(d.mid)*12).toFixed(1)}px,${(Math.sin(d.mid)*12).toFixed(1)}px)`:''})};
+   const PWX=W-((W>=900&&!document.body.classList.contains('tlv'))?Math.min(470,W):0);
+   const fits=(k,rot)=>{const d=data[k];const R=rot*DEG,mid=d.mid+R,hr=ROUT*0.32,hxr=Math.cos(mid)*hr,hyr=Math.sin(mid)*hr,hx=CX+hxr,hy=CY+hyr,RL=ROUT+14,n=d.items.length;
+     for(let j=0;j<n;j++){const th=mid+(n>1?d.spread*(j/(n-1)-0.5):0),ux=Math.cos(th),uy=Math.sin(th),hu=hxr*ux+hyr*uy,t=-hu+Math.sqrt(hu*hu-hr*hr+RL*RL),px=hx+ux*t,py=hy+uy*t,w=d.items[j].w,ex=px+ux*w,ey=py+uy*w;
+       const m=14;if(Math.min(px,ex)<m||Math.max(px,ex)>PWX-m||Math.min(py,ey)<m+30||Math.max(py,ey)>H-m)return false}return true};
+   let anim=null;
+   const turnTo=(k,target)=>{cancelAnimationFrame(anim);const from=ROT,t0=performance.now(),dur=650;
+     (function step(now){const u=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-u,3);ROT=from+(target-from)*e;spin.setAttribute('transform',`rotate(${ROT.toFixed(3)} ${CX} ${CY})`);layout(k);if(u<1)anim=requestAnimationFrame(step)})(t0)};
+   const open=k=>{clearTimeout(tmo);if(OPEN!==k){OPEN=k;layout(k);if(!fits(k,ROT)){let best=null;for(let dd=4;dd<=180&&best===null;dd+=4){if(fits(k,ROT+dd))best=ROT+dd;else if(fits(k,ROT-dd))best=ROT-dd}if(best!==null)turnTo(k,best)}}Object.entries(FANS).forEach(([kk,g])=>g.classList.toggle('on',+kk===k));pop(k)};
+   const close=()=>{clearTimeout(tmo);tmo=setTimeout(()=>{if(HOT<0){OPEN=-1;Object.values(FANS).forEach(g=>g.classList.remove('on'));pop(-1)}},220)};
    window.__fanOpen=open;window.__fanClose=close;
-   GT.forEach((name,k)=>{const sc=sect[k];if(!sc)return;const mid=(sc.a0+sc.a1)/2,hr=ROUT*0.32,hxr=Math.cos(mid)*hr,hyr=Math.sin(mid)*hr,hx=CX+hxr,hy=CY+hyr,RL=ROUT+14;
-     const fg=el('g',{class:'fan','data-g':k},svg);FANS[k]=fg;
-     el('circle',{class:'hub',cx:hx,cy:hy,r:2.5,fill:INK},fg);
+   GT.forEach((name,k)=>{const sc=sect[k];if(!sc)return;const mid=(sc.a0+sc.a1)/2;
+     const fg=el('g',{class:'fan','data-k':k},svg);FANS[k]=fg;
+     const hub=el('circle',{class:'hub',r:2.5,fill:INK},fg);
      fg.addEventListener('mouseenter',()=>open(k));fg.addEventListener('mouseleave',close);
      const mine=rays.filter(g=>F[+g.dataset.i].g===k),n=mine.length,secA=(sc.a1-sc.a0)+STEP,spread=Math.min(150*DEG,Math.max(secA*1.05,n*5.4*DEG));
-     mine.forEach((g,j)=>{const f=F[+g.dataset.i];fg.appendChild(g);
-       const th=mid+(n>1?spread*(j/(n-1)-0.5):0),ux=Math.cos(th),uy=Math.sin(th);
-       const hu=hxr*ux+hyr*uy,t=-hu+Math.sqrt(hu*hu-hr*hr+RL*RL);
-       const px=hx+ux*t,py=hy+uy*t,deg=th/DEG,flip=Math.cos(mid)<-0.05;
-       const lab=g.querySelector('.rlab');const FEAT=['Pay','Women inventors','Car safety'].includes(TNAME(f));
-       lab.setAttribute('x',px);lab.setAttribute('y',py-5);lab.setAttribute('transform',`rotate(${flip?deg+180:deg} ${px} ${py})`);
-       lab.setAttribute('text-anchor',flip?'end':'start');lab.setAttribute('dominant-baseline','auto');lab.setAttribute('font-size',12.5);
-       const w=lab.getComputedTextLength()+8;const col=FEAT?PINK:INK;
-       g.querySelectorAll('circle').forEach(c=>c.style.display='none');
-       el('line',{class:'hub',x1:hx,y1:hy,x2:px,y2:py,stroke:col,'stroke-width':.7,opacity:.75},g);
-       el('line',{x1:px,y1:py,x2:px+ux*w,y2:py+uy*w,stroke:col,'stroke-width':1},g);
-       const hit=g.querySelector('line[stroke="transparent"]');if(hit){hit.setAttribute('x1',px);hit.setAttribute('y1',py);hit.setAttribute('x2',px+ux*w);hit.setAttribute('y2',py+uy*w);hit.setAttribute('stroke-width',16)}
-     });});
+     const items=mine.map(g=>{const f=F[+g.dataset.i];fg.appendChild(g);const lab=g.querySelector('.rlab');const FEAT=['Pay','Women inventors','Car safety'].includes(TNAME(f));
+       lab.setAttribute('dominant-baseline','auto');lab.setAttribute('font-size',12.5);lab.removeAttribute('transform');
+       const w=lab.getComputedTextLength()+8,col=FEAT?PINK:INK;g.querySelectorAll('circle').forEach(c=>c.style.display='none');
+       const hl=el('line',{class:'hub',stroke:col,'stroke-width':.7,opacity:.75},g),ul=el('line',{stroke:col,'stroke-width':1},g);
+       const hit=g.querySelector('line[stroke="transparent"]');if(hit)hit.setAttribute('stroke-width',16);
+       return {lab,w,hl,ul,hit}});
+     data[k]={mid,spread,hub,items};layout(k);});
+   /* mark the parts of each sector so it can step out */
+   spin.querySelectorAll('.sec').forEach(g=>{});
+   [...spin.querySelectorAll('.secov')].forEach((ov,i)=>{const g=ov.previousElementSibling&&ov.previousElementSibling.classList.contains('sec')?ov.previousElementSibling:null;});
+   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=performance.now();
+   (function turn(now){const dt=Math.min(64,now-last);last=now;if(SEL>=0||!document.body.classList.contains('homev'))return;
+     if(!still&&OPEN<0&&HOV<0){ROT=(ROT+dt*360/180000)%360;spin.setAttribute('transform',`rotate(${ROT.toFixed(3)} ${CX} ${CY})`)}
+     requestAnimationFrame(turn)})(last);
+   window.__fanHov=k=>{HOV=k};window.__setRot=r=>{ROT=r;spin.setAttribute('transform',`rotate(${r} ${CX} ${CY})`)};
   }
   /* one orchestrated reveal: dots grow outward ray by ray */
   const t0=performance.now();
