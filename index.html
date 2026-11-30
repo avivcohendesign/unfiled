@@ -207,6 +207,8 @@ body.abv .ab-ov{transform:none;visibility:visible}
 .secov.on{fill:rgba(20,18,17,.62)}
 .seclab{font:500 20px "Frank Ruhl Libre",serif;fill:#ece6df;opacity:0;pointer-events:none;transition:opacity .35s ease}
 .seclab.on{opacity:1}
+.seclab{display:none}
+.arclab{font:400 12.5px Heebo,sans-serif;letter-spacing:.32em;fill:#ece6df;opacity:.85;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.secov,.seclab{transition:none}}
 
 /* ---- gap-type screen: opens from a sector of the wheel ---- */
@@ -777,7 +779,8 @@ function home(){SEL=-1;$$('#views button[data-v]').forEach(b=>b.classList.toggle
   /* sector arcs with the kind of gap */
   GT.forEach((name,k)=>{const sc=sect[k];if(!sc)return;const r=ROUT-15,a0=sc.a0-STEP*0.4,a1=sc.a1+STEP*0.4;const large=(a1-a0)>Math.PI?1:0;
     const mid=(a0+a1)/2,low=Math.sin(mid)>0.15;const P0=[CX+Math.cos(a0)*r,CY+Math.sin(a0)*r],P1=[CX+Math.cos(a1)*r,CY+Math.sin(a1)*r];
-    const p=el('path',{id:'arc'+k,d:low?`M${P1[0]} ${P1[1]} A${r} ${r} 0 ${large} 0 ${P0[0]} ${P0[1]}`:`M${P0[0]} ${P0[1]} A${r} ${r} 0 ${large} 1 ${P1[0]} ${P1[1]}`,fill:'none',stroke:'#6d6661','stroke-width':1},svg);
+    const p=el('path',{id:'arc'+k,d:low?`M${P1[0]} ${P1[1]} A${r} ${r} 0 ${large} 0 ${P0[0]} ${P0[1]}`:`M${P0[0]} ${P0[1]} A${r} ${r} 0 ${large} 1 ${P1[0]} ${P1[1]}`,fill:'none',stroke:'none'},svg);
+    const tx=el('text',{class:'arclab','dominant-baseline':'middle'},svg);const tp=el('textPath',{href:'#arc'+k,startOffset:'50%','text-anchor':'middle'},tx);tp.textContent=name.toUpperCase();
     });
   /* fans: each kind of gap holds its topics; they open only on hover, as lines from the edge of the sector, with a line under each name */
   {window.FANS={};let tmo=null;const L0=34,DEG=Math.PI/180;
