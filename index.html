@@ -729,7 +729,7 @@ function home(){SEL=-1;$$('#views button[data-v]').forEach(b=>b.classList.toggle
   $('#top').innerHTML='';
   $('#legend').innerHTML='';
   const defs=el('defs',{},svg);
-  const ROUT=Math.min(W,H)*0.5-190,RH=ROUT*0.2,R0=RH,RMAX=ROUT;
+  const ROUT=Math.min(W,H)*0.5-150,RH=ROUT*0.2,R0=RH,RMAX=ROUT;
   /* (no centre element) */
   /* rays, grouped into four sectors by the kind of gap */
   const GAPS=0,N=ORDER.length,SLOTS=N+GT.length*GAPS,STEP=2*Math.PI/SLOTS,PER=4,ROW=2,SP=4.6;
