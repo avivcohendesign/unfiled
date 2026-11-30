@@ -55,6 +55,13 @@ svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ray{cursor:pointer}
 .ray circle.d{transition:fill .25s,opacity .25s}
 .dimray{opacity:.18}
+/* topics fan out from their kind of gap on hover */
+.fan{opacity:0;pointer-events:none;transition:opacity .3s ease}
+.fan.on{opacity:1;pointer-events:auto}
+.fan .hub{pointer-events:none}
+.fan .ray .rlab{transition:fill .2s}
+.fan .ray:hover .rlab{fill:#eba6c1}
+@media (prefers-reduced-motion:reduce){.fan{transition:none}}
 .tip{position:fixed;z-index:9;pointer-events:none;background:var(--paper);color:#1b1918;padding:8px 10px;max-width:260px;font:400 13px/1.45 "Heebo";display:none}
 .tip img{display:block;width:150px;margin-bottom:6px}
 /* folder (detail) in sidebar */
@@ -722,7 +729,7 @@ function home(){SEL=-1;$$('#views button[data-v]').forEach(b=>b.classList.toggle
   $('#top').innerHTML='';
   $('#legend').innerHTML='';
   const defs=el('defs',{},svg);
-  const ROUT=Math.min(W,H)*0.5-150,RH=ROUT*0.2,R0=RH,RMAX=ROUT;
+  const ROUT=Math.min(W,H)*0.5-190,RH=ROUT*0.2,R0=RH,RMAX=ROUT;
   /* (no centre element) */
   /* rays, grouped into four sectors by the kind of gap */
   const GAPS=0,N=ORDER.length,SLOTS=N+GT.length*GAPS,STEP=2*Math.PI/SLOTS,PER=4,ROW=2,SP=4.6;
@@ -764,14 +771,38 @@ function home(){SEL=-1;$$('#views button[data-v]').forEach(b=>b.classList.toggle
      /* hover: the image darkens and the kind of gap appears on it */
      const lab=el('text',{x:cx,y:cy,class:'seclab','text-anchor':'middle','dominant-baseline':'middle'},grp);lab.textContent=name;
      {const maxW=(rout-rin)*0.62;let fs=20;lab.style.fontSize=fs+'px';const w=lab.getComputedTextLength();if(w>maxW)lab.style.fontSize=Math.max(12,fs*maxW/w).toFixed(1)+'px'}
-     ov.addEventListener('mouseenter',()=>{ov.classList.add('on');lab.classList.add('on')});
-     ov.addEventListener('mouseleave',()=>{ov.classList.remove('on');lab.classList.remove('on')});
+     ov.addEventListener('mouseenter',()=>{ov.classList.add('on');lab.classList.add('on');window.__fanOpen&&__fanOpen(k)});
+     ov.addEventListener('mouseleave',()=>{ov.classList.remove('on');lab.classList.remove('on');window.__fanClose&&__fanClose()});
      ov.addEventListener('click',()=>{if(window.__dragged)return;openGap(k)})});}
   /* sector arcs with the kind of gap */
   GT.forEach((name,k)=>{const sc=sect[k];if(!sc)return;const r=ROUT-15,a0=sc.a0-STEP*0.4,a1=sc.a1+STEP*0.4;const large=(a1-a0)>Math.PI?1:0;
     const mid=(a0+a1)/2,low=Math.sin(mid)>0.15;const P0=[CX+Math.cos(a0)*r,CY+Math.sin(a0)*r],P1=[CX+Math.cos(a1)*r,CY+Math.sin(a1)*r];
     const p=el('path',{id:'arc'+k,d:low?`M${P1[0]} ${P1[1]} A${r} ${r} 0 ${large} 0 ${P0[0]} ${P0[1]}`:`M${P0[0]} ${P0[1]} A${r} ${r} 0 ${large} 1 ${P1[0]} ${P1[1]}`,fill:'none',stroke:'#6d6661','stroke-width':1},svg);
     });
+  /* fans: each kind of gap holds its topics; they open only on hover, as lines from the edge of the sector, with a line under each name */
+  {window.FANS={};let tmo=null;const L0=34,DEG=Math.PI/180;
+   const open=k=>{clearTimeout(tmo);Object.entries(FANS).forEach(([kk,g])=>g.classList.toggle('on',+kk===k))};
+   const close=()=>{clearTimeout(tmo);tmo=setTimeout(()=>{if(HOT<0)Object.values(FANS).forEach(g=>g.classList.remove('on'))},220)};
+   window.__fanOpen=open;window.__fanClose=close;
+   GT.forEach((name,k)=>{const sc=sect[k];if(!sc)return;const mid=(sc.a0+sc.a1)/2,hr=ROUT*0.32,hxr=Math.cos(mid)*hr,hyr=Math.sin(mid)*hr,hx=CX+hxr,hy=CY+hyr,RL=ROUT+14;
+     const fg=el('g',{class:'fan','data-g':k},svg);FANS[k]=fg;
+     el('circle',{class:'hub',cx:hx,cy:hy,r:2.5,fill:INK},fg);
+     fg.addEventListener('mouseenter',()=>open(k));fg.addEventListener('mouseleave',close);
+     const mine=rays.filter(g=>F[+g.dataset.i].g===k),n=mine.length,secA=(sc.a1-sc.a0)+STEP,spread=Math.min(150*DEG,Math.max(secA*1.05,n*5.4*DEG));
+     mine.forEach((g,j)=>{const f=F[+g.dataset.i];fg.appendChild(g);
+       const th=mid+(n>1?spread*(j/(n-1)-0.5):0),ux=Math.cos(th),uy=Math.sin(th);
+       const hu=hxr*ux+hyr*uy,t=-hu+Math.sqrt(hu*hu-hr*hr+RL*RL);
+       const px=hx+ux*t,py=hy+uy*t,deg=th/DEG,flip=Math.cos(mid)<-0.05;
+       const lab=g.querySelector('.rlab');const FEAT=['Pay','Women inventors','Car safety'].includes(TNAME(f));
+       lab.setAttribute('x',px);lab.setAttribute('y',py-5);lab.setAttribute('transform',`rotate(${flip?deg+180:deg} ${px} ${py})`);
+       lab.setAttribute('text-anchor',flip?'end':'start');lab.setAttribute('dominant-baseline','auto');lab.setAttribute('font-size',12.5);
+       const w=lab.getComputedTextLength()+8;const col=FEAT?PINK:INK;
+       g.querySelectorAll('circle').forEach(c=>c.style.display='none');
+       el('line',{class:'hub',x1:hx,y1:hy,x2:px,y2:py,stroke:col,'stroke-width':.7,opacity:.75},g);
+       el('line',{x1:px,y1:py,x2:px+ux*w,y2:py+uy*w,stroke:col,'stroke-width':1},g);
+       const hit=g.querySelector('line[stroke="transparent"]');if(hit){hit.setAttribute('x1',px);hit.setAttribute('y1',py);hit.setAttribute('x2',px+ux*w);hit.setAttribute('y2',py+uy*w);hit.setAttribute('stroke-width',16)}
+     });});
+  }
   /* one orchestrated reveal: dots grow outward ray by ray */
   const t0=performance.now();
   (function grow(now){const k=(now-t0)/1600;let done=true;
@@ -780,7 +811,7 @@ function home(){SEL=-1;$$('#views button[data-v]').forEach(b=>b.classList.toggle
       const gh=g.querySelector('.ghost');if(gh)gh.setAttribute('opacity',local)});
     if(!done&&SEL<0)requestAnimationFrame(grow)})(t0);
 }
-function hot(i){HOT=i;$$('#side .it').forEach(b=>b.classList.toggle('hot',+b.dataset.i===i));
+function hot(i){HOT=i;if(SEL<0&&window.__fanOpen){if(i>=0&&F[i])__fanOpen(F[i].g);else __fanClose()}$$('#side .it').forEach(b=>b.classList.toggle('hot',+b.dataset.i===i));
   if(SEL>=0)return;
   $('#stage').classList.toggle('dim',i>=0);
   rays.forEach(g=>{const me=+g.dataset.i===i;g.classList.toggle('dimray',i>=0&&!me);g.querySelectorAll('circle.d').forEach(c=>{if(!c.dataset.c)c.dataset.c=c.getAttribute('fill');c.setAttribute('fill',me?PINK:c.dataset.c)})});
