@@ -162,6 +162,7 @@ g.secimgs image{filter:grayscale(1) contrast(1.05);transition:opacity .3s}
 /* ---- about panel: grey drawer on the right ---- */
 .ab-ov{position:fixed;top:0;bottom:0;right:0;width:min(470px,100vw);z-index:20;background:var(--paperg) #c6c3bf;color:#1b1918;overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1);box-shadow:-10px 0 30px rgba(0,0,0,.35);direction:ltr;visibility:hidden}
 body.abv .ab-ov{transform:none;visibility:visible}
+@media (min-width:900px){body.homev:not(.gtvon):not(.tlv) .ab-ov{transform:none;visibility:visible;transition:none}body.homev:not(.gtvon):not(.tlv) #abtn,body.homev:not(.gtvon):not(.tlv) #abclose{display:none}}
 @media (prefers-reduced-motion:reduce){.ab-ov{transition:none}}
 .ab-x{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:18px 34px 14px;background:var(--paperg) #c6c3bf;border-bottom:1px solid #1b1918;z-index:2}
 .ab-x span{font:700 13px "Frank Ruhl Libre",serif;color:#1b1918}
@@ -731,7 +732,7 @@ function home(){SEL=-1;$$('#views button[data-v]').forEach(b=>b.classList.toggle
   $('#top').innerHTML='';
   $('#legend').innerHTML='';
   const defs=el('defs',{},svg);
-  const ROUT=Math.min(W,H)*0.5-150,RH=ROUT*0.2,R0=RH,RMAX=ROUT;
+  const PW=(W>=900&&!document.body.classList.contains('tlv'))?Math.min(470,W):0;CX=(W-PW)/2;const ROUT=Math.min(W-PW-120,H)*0.5-150,RH=ROUT*0.2,R0=RH,RMAX=ROUT;
   /* (no centre element) */
   /* rays, grouped into four sectors by the kind of gap */
   const GAPS=0,N=ORDER.length,SLOTS=N+GT.length*GAPS,STEP=2*Math.PI/SLOTS,PER=4,ROW=2,SP=4.6;
