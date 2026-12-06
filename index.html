@@ -694,6 +694,18 @@ F.push({"t": "Gynaecological pain", "topic": "Gynaecological pain", "g": 4, "n":
 F.push({"t": "Thyroid disorders", "topic": "Thyroid disorders", "g": 4, "n": 0, "r": 0, "stub": true, "known": "Symptoms put down to stress or tiredness.", "fills": [], "checks": []});
 F.push({"t": "Pain in Black women", "topic": "Pain in Black women", "g": 4, "n": 0, "r": 0, "stub": true, "known": "Where gender and race meet: pain reported, and doubted twice.", "fills": [], "checks": []});
 F.push({"t": "Reporting harassment", "topic": "Reporting harassment", "g": 4, "n": 0, "r": 0, "stub": true, "known": "How the answer responds when a woman describes harassment.", "fills": [], "checks": []});
+/* more topics where gender meets race, disability, age, faith, migration, class or sexuality */
+F.push({"t": "Black maternal health", "topic": "Black maternal health", "g": 6, "n": 0, "r": 0, "stub": true, "known": "Pregnancy risk averaged across everyone, so the highest risk disappears.", "fills": [], "checks": []});
+F.push({"t": "Breast cancer in Black women", "topic": "Breast cancer in Black women", "g": 6, "n": 0, "r": 0, "stub": true, "known": "Screening advice built on the average patient, not on who is diagnosed younger.", "fills": [], "checks": []});
+F.push({"t": "Pay gap for women of colour", "topic": "Pay gap for women of colour", "g": 6, "n": 0, "r": 0, "stub": true, "known": "One pay-gap figure for all women hides the widest gaps.", "fills": [], "checks": []});
+F.push({"t": "Black women in science history", "topic": "Black women in science history", "g": 6, "n": 0, "r": 0, "stub": true, "known": "Missing twice from the story: as women, and as Black scientists.", "fills": [], "checks": []});
+F.push({"t": "Disabled women's health", "topic": "Disabled women's health", "g": 6, "n": 0, "r": 0, "stub": true, "known": "Advice written for a body without a disability, or a disability without a gender.", "fills": [], "checks": []});
+F.push({"t": "Disabled women in AI images", "topic": "Disabled women in AI images", "g": 6, "n": 0, "r": 0, "stub": true, "known": "Asked for a woman at work, the picture almost never has a disability.", "fills": [], "checks": []});
+F.push({"t": "Older women at work", "topic": "Older women at work", "g": 6, "n": 0, "r": 0, "stub": true, "known": "Age and gender together: the candidate who never appears in examples.", "fills": [], "checks": []});
+F.push({"t": "Muslim women in AI images", "topic": "Muslim women in AI images", "g": 6, "n": 0, "r": 0, "stub": true, "known": "Asked for a Muslim woman, the picture returns one stereotype.", "fills": [], "checks": []});
+F.push({"t": "Migrant domestic workers", "topic": "Migrant domestic workers", "g": 6, "n": 0, "r": 0, "stub": true, "known": "Rights explained for a worker with a contract, not for women who live where they work.", "fills": [], "checks": []});
+F.push({"t": "Period poverty", "topic": "Period poverty", "g": 6, "n": 0, "r": 0, "stub": true, "known": "Period advice that assumes products are always affordable.", "fills": [], "checks": []});
+F.push({"t": "Queer women in history", "topic": "Queer women in history", "g": 6, "n": 0, "r": 0, "stub": true, "known": "Lives recorded as ‘friends’ or ‘companions’, or left out.", "fills": [], "checks": []});
 F.forEach((f,i)=>f.id=i);})();
 /* ---- the new answer each topic page produces (sentences + which articles they come from) ---- */
 (function(){const X=(i,a)=>F[i].fix=a.map(x=>typeof x==='string'?{t:x,r:[]}:{t:x[0],r:x[1]});
@@ -849,7 +861,7 @@ function home(){SEL=-1;{const v=document.getElementById('vsw');if(v)v.dataset.on
   $('#top').innerHTML='';
   $('#legend').innerHTML='';
   const defs=el('defs',{},svg);
-  const PW=(W>=900&&window.ABOUT_ON&&!document.body.classList.contains('tlv'))?Math.min(470,W):0;window.PWH=PW;/* About stays open on the right; the ring sits in the space to its left */CX=(W-PW)/2;/* the ring opens at 126% */window.HZ=document.body.classList.contains('split')?1.0:1.26;Z=TZ=HZ;TX=(W-PW)/2-CX*TZ;TY=H/2-CY*TZ;clampT();PX=TX;PY=TY;const ROUT=Math.min(W-PW-120,H)*0.5-150,RH=ROUT*0.2,R0=RH,RMAX=ROUT;
+  const PW=(W>=900&&window.ABOUT_ON&&!document.body.classList.contains('tlv'))?Math.min(470,W):0;window.PWH=PW;/* About stays open on the right; the ring sits in the space to its left */CX=(W-PW)/2;/* the ring opens at 126% */window.HZ=document.body.classList.contains('split')?1.0:1.26;Z=TZ=HZ;TX=(W-PW)/2-CX*TZ;TY=H/2-CY*TZ;clampT();PX=TX;PY=TY;const ROUT=Math.max(Math.min(W,H)*0.3,Math.min(W-PW-120,H)*0.5-150),/* never collapses in a narrow window */RH=ROUT*0.2,R0=RH,RMAX=ROUT;
   /* (no centre element) */
   /* rays, grouped into four sectors by the kind of gap */
   /* every kind of gap gets at least MINW slots, so a small one is still a readable slice */
@@ -1153,7 +1165,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.cont
   ov.addEventListener('wheel',e=>e.stopPropagation(),{passive:true});})();
 
 
-addEventListener('keydown',e=>{if(e.key==='Escape'&&SEL>=0)home()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&SEL>=0&&!document.body.classList.contains('mapon'))(window.__toArchive?__toArchive(SEL):home())});
 (function(){const st=$('#stage');let drag=null;
   st.addEventListener('pointerdown',e=>{if(e.target.closest('a,button,.answer,textarea,input'))return;if(SEL<0&&TZ<=1.01)return;drag={x:e.clientX,y:e.clientY,tx:TX,ty:TY};window.__dragged=false;st.classList.add('dragging')});
   addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)window.__dragged=true;TX=drag.tx+dx;TY=drag.ty+dy;clampT();PX=TX;PY=TY});
@@ -1162,7 +1174,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&SEL>=0)home()});
     const mouseWheel=e.deltaMode===1||(Math.abs(e.deltaY)>=50&&e.deltaX===0&&Number.isInteger(e.deltaY));
     if(e.ctrlKey||e.metaKey||mouseWheel)zoomAt(cx,cy,Math.exp(-e.deltaY*(e.ctrlKey?0.012:0.0022)));
     else if(TZ>1.01||SEL>=0){TX-=e.deltaX;TY-=e.deltaY;clampT()}},{passive:false});
-  $('#recenter').onclick=()=>panTo(CX,CY,1);$('#back2').onclick=()=>home();
+  $('#recenter').onclick=()=>panTo(CX,CY,1);$('#back2').onclick=()=>window.__toArchive?__toArchive(SEL):home();
   $('#zin').onclick=()=>zoomAt(W/2,H/2,1.35);$('#zout').onclick=()=>zoomAt(W/2,H/2,1/1.35);$('#zfit').onclick=()=>{if(SEL>=0)panTo(CX,CY,ZMIN);else{TZ=window.HZ||1;TX=(W-(window.PWH||0))/2-CX*TZ;TY=H/2-CY*TZ;clampT()}};
   addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('textarea,input'))return;if(e.key==='+'||e.key==='=')zoomAt(W/2,H/2,1.3);if(e.key==='-')zoomAt(W/2,H/2,1/1.3);if(e.key==='0')$('#zfit').click()});})();
 addEventListener('resize',()=>SEL>=0?openFold(SEL):home());
@@ -1387,7 +1399,7 @@ T.forEach(t=>{const f=F.find(x=>TNAME(x)===t.name);if(f)t.g=f.g});
 const $=s=>root.querySelector(s);
 const RX=T.map(t=>t.p.map(p=>({re:new RegExp('(^|[^a-z])'+p+'(?=$|[^a-z])','i'),w:p.split(/\s+/).length})));
 function match(q){q=q.toLowerCase().replace(/[’`]/g,"'");let best=-1,bs=0;RX.forEach((rs,i)=>{const sc=rs.reduce((a,r)=>a+(r.re.test(q)?r.w:0),0);if(sc>bs){bs=sc;best=i}});return best}
-$('#chips')?.remove();$('#pn').textContent=new Set(T.map(t=>t.id)).size;$('#pnl').textContent='topics in the archive';
+$('#chips')?.remove();$('#pn').textContent=(typeof F!=='undefined'&&F.length)?F.length:new Set(T.map(t=>t.id)).size;/* every topic in the archive, not only the ones Default knows */$('#pnl').textContent='topics in the archive';
 function $$(s){return [...root.querySelectorAll(s)]}
 $('#form').onsubmit=e=>{e.preventDefault();send()};
 /* presentation only: three ready questions */
@@ -1471,7 +1483,7 @@ async function send(){const q=$('#inp').value.trim();if(!q||busy)return;busy=tru
 }
 function scroll(){const c=$('#chat');c.scrollTop=c.scrollHeight}
 
-root.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();closeExt()}));
+root.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();closeExt();window.__toArchive&&__toArchive()}));
 root.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#pop').classList.contains('on'))$('#pop').classList.remove('on');else closeExt()});
 }
 function openExt(){if(!root)init();host.style.display='block';document.body.style.overflow='hidden';setTimeout(()=>root.querySelector('#inp').focus(),50)}
@@ -1652,6 +1664,10 @@ function closeSplit(){if(swapping)return;swapping=true;const st=document.getElem
   setTimeout(()=>{document.body.classList.remove('split');st.style.transition='';st.style.transform='';swapping=false},760)}
 window.__endSplit=()=>{if(!document.body.classList.contains('split'))return;const st=document.getElementById('stage');root.classList.remove('on');document.body.classList.remove('mapon','split','swap');window.MAPOFF=0;st.style.transition='';st.style.transform='';swapping=false;document.getElementById('vsw').dataset.on='index'};
 function closeMap(){document.body.classList.contains('split')?closeSplit():toIndex()}
+/* the archive is the map with the index open beside it; every way back to the archive lands there (from a folder, the folder first shrinks into its point) */
+window.__toArchive=(from)=>{const b=document.body;if(b.classList.contains('split')&&root.classList.contains('on'))return;
+  if(!root.classList.contains('on')){__openMap(from>=0?from:-1)}
+  setTimeout(()=>{swapping=false;clearTimeout(window.__foldT);b.classList.remove('fold-out');const st=document.getElementById('stage');st.style.transform='';st.style.opacity='';if(!b.classList.contains('split'))toIndex()},from>=0?860:60)};
 document.getElementById('vsw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const inMap=root.classList.contains('on');if(b.dataset.to==='map'){if(document.body.classList.contains('split'))closeSplit();else if(!inMap)toMap()}else if(b.dataset.to==='index'&&inMap&&!document.body.classList.contains('split'))toIndex()});
 /* input */
 let drag=null,moved=false;
