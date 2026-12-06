@@ -146,14 +146,14 @@ body:not(.homev):not(.gtvon):not(.tlv) #tomapF{display:block}
 body.mapon .tomap{display:none!important}
 #mapv{position:fixed;inset:0;z-index:30;background:#262322;display:none;cursor:grab;touch-action:none;transition:opacity .4s}
 /* one switch for both ways of looking at the archive; it stays put while the views change under it */
-#vsw{display:none}
-body.homev:not(.gtvon):not(.tlv) #vsw,body.mapon #vsw{display:block}
+
+body.homev:not(.gtvon):not(.tlv) 
 /* the two views sit side by side, so the way across is a tab on the edge facing the other one */
-#vsw button{position:fixed;top:50%;z-index:40;margin-top:-20px;height:40px;padding:0 16px;background:rgba(29,27,26,.88);border:1px solid #4a4542;color:#ece6df;font:400 11px Heebo,sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:color .3s,transform .35s cubic-bezier(.3,0,.2,1)}
-#vsw [data-to=map]{right:0;border-right:0}#vsw [data-to=index]{left:0;border-left:0}
-#vsw [data-to=map]:hover{transform:translateX(-6px)}#vsw [data-to=index]:hover{transform:translateX(6px)}
-#vsw button:hover{color:#eba6c1}
-#vsw[data-on=index] [data-to=index],#vsw[data-on=map] [data-to=map]{display:none}
+
+
+
+
+
 .m-zoom{top:auto!important;bottom:24px;transform:none!important}
 /* the About panel is off for now: window.ABOUT_ON=true brings it back */
 .ab-ov,#abtn{display:none!important}
@@ -169,8 +169,8 @@ body.fold-in #stage{transition:transform .85s cubic-bezier(.3,0,.15,1),opacity .
 body.mapon:not(.swap):not(.split):not(:has(#mapv.leaving)) #stage,body.mapon:not(.swap):not(.split):not(:has(#mapv.leaving)) .side{visibility:hidden}
 /* the index as a drawer: it comes in from the left over the map, which stays where it is */
 body.split #stage{z-index:35;right:45%;background:#262322;will-change:transform;transform:translateZ(0)}
-body.split #vsw [data-to=map]{right:auto;left:55vw;border-left:0;border-right:1px solid #4a4542}
-#vsw[data-on=split] [data-to=index]{display:none}
+body.split 
+
 #mapsvg{text-rendering:geometricPrecision;overflow:hidden}/* the picture stays the size of its layer; zoomed in, an unclipped map made a layer many screens wide */
 #mapv{-webkit-user-select:none;user-select:none}
 /* the paper grain used to be four live SVG noise filters redrawn on every frame; now it is one still picture on its own layer */
@@ -377,6 +377,13 @@ body.gtvon .gtv .gpic .q{transform:none}
 .doc.pri img{display:block;width:100%;margin:10px 0 4px;filter:grayscale(1) contrast(1.05)}
 .doc.img img{display:block;width:100%;margin:8px 0 8px;filter:grayscale(1) contrast(1.08);background:#d8d1c8}.doc.img .dl{color:#1b1918}.doc.img .dt{font:400 12px/1.4 Heebo,sans-serif;color:#4a443f}
 .doc.dat{background:#1d1b1a;color:var(--ink);border:1px solid var(--pink);padding:14px}.doc.dat .dl{color:var(--pink)}.doc.dat .dn{font:900 52px/1 'Frank Ruhl Libre',serif;color:var(--pink);margin:6px 0}.doc.dat .dt{font:400 12px/1.4 Heebo,sans-serif}.doc.dat .ds{color:#8d857d}
+/* one switch at the top: the archive has two views, Map and Index; arriving from an answer always lands on the map */
+#vsw{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:45;display:flex;border:1px solid #4a4542;background:rgba(29,27,26,.9)}
+body:not(.homev):not(.mapon) #vsw{display:none}
+#vsw button{height:32px;padding:0 18px;background:none;border:0;color:#8d857d;font:400 11px Heebo,sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:color .25s,background .25s}
+#vsw button+button{border-left:1px solid #4a4542}
+#vsw button:hover{color:#eba6c1}
+#vsw[data-on=map] [data-to=map],#vsw[data-on=split] [data-to=map],#vsw[data-on=index] [data-to=index]{color:#ece6df;background:#3a3533}
 </style>
 </head>
 <body>
@@ -1196,7 +1203,7 @@ document.getElementById('pans').addEventListener('click',e=>{if(e.target.id==='p
 
 <!-- ======== The map ======== -->
 <button class="tomap" id="tomapH" data-openmap>( Explore the map )</button>
-<div id="vsw" data-on="index"><button data-to="index">‹ Index</button><button data-to="map">Map ›</button></div>
+<div id="vsw" data-on="index" role="group" aria-label="Archive view"><button data-to="map">Map</button><button data-to="index">Index</button></div>
 <button class="tomap" id="tomapF" data-openmap>( Zoom out to the map )</button>
 <div id="mapv" aria-label="The map of the archive"><svg id="mapsvg"></svg>
   <div class="m-head"><span class="m-brand">UNFI<span>LED</span></span><span class="m-lat">The map</span><span class="m-lat m-lev" id="mlev"></span></div>
@@ -1663,12 +1670,16 @@ function closeSplit(){if(swapping)return;swapping=true;const st=document.getElem
   window.MAPOFF=0;center(wx,wy,tK);
   setTimeout(()=>{document.body.classList.remove('split');st.style.transition='';st.style.transform='';swapping=false},760)}
 window.__endSplit=()=>{if(!document.body.classList.contains('split'))return;const st=document.getElementById('stage');root.classList.remove('on');document.body.classList.remove('mapon','split','swap');window.MAPOFF=0;st.style.transition='';st.style.transform='';swapping=false;document.getElementById('vsw').dataset.on='index'};
-function closeMap(){document.body.classList.contains('split')?closeSplit():toIndex()}
+function toFull(){if(swapping)return;swapping=true;const g=ctxG(),b=document.body;b.classList.add('swap');b.classList.remove('split');window.MAPOFF=0;home();if(g>=0&&window.__fanOpen)__fanOpen(g);document.getElementById('vsw').dataset.on='index';
+  root.style.transition='transform .8s cubic-bezier(.6,0,.2,1)';root.style.transform='translateX(100vw)';
+  setTimeout(()=>{root.classList.remove('on');b.classList.remove('mapon','swap');root.style.transition='';root.style.transform='';swapping=false},860)}
+window.__toFull=toFull;
+function closeMap(){toFull()}
 /* the archive is the map with the index open beside it; every way back to the archive lands there (from a folder, the folder first shrinks into its point) */
-window.__toArchive=(from)=>{const b=document.body;if(b.classList.contains('split')&&root.classList.contains('on'))return;
+window.__toArchive=(from)=>{const b=document.body;if(root.classList.contains('on'))return;
   if(!root.classList.contains('on')){__openMap(from>=0?from:-1)}
-  setTimeout(()=>{swapping=false;clearTimeout(window.__foldT);b.classList.remove('fold-out');const st=document.getElementById('stage');st.style.transform='';st.style.opacity='';if(!b.classList.contains('split'))toIndex()},from>=0?860:60)};
-document.getElementById('vsw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const inMap=root.classList.contains('on');if(b.dataset.to==='map'){if(document.body.classList.contains('split'))closeSplit();else if(!inMap)toMap()}else if(b.dataset.to==='index'&&inMap&&!document.body.classList.contains('split'))toIndex()});
+  setTimeout(()=>{swapping=false;clearTimeout(window.__foldT);b.classList.remove('fold-out');const st=document.getElementById('stage');st.style.transform='';st.style.opacity=''},from>=0?860:60)};
+document.getElementById('vsw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const inMap=root.classList.contains('on');if(b.dataset.to==='map'){if(document.body.classList.contains('split'))closeSplit();else if(!inMap)toMap()}else if(b.dataset.to==='index'&&inMap)toFull()});
 /* input */
 let drag=null,moved=false;
 root.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,tx:tX,ty:tY};moved=false});
