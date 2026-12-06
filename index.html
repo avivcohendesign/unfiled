@@ -242,8 +242,8 @@ body.tlv .tl{display:block}body.tlv #world,body.tlv .howto,body.tlv .zoom,body.t
 .tick .yl{font:700 15px "Frank Ruhl Libre",serif;color:var(--ink);white-space:nowrap}
 .tick .yc{font:400 11px Heebo,sans-serif;letter-spacing:.2em;color:var(--dim)}
 .tick.ai .bub{background:var(--pink)}.tick.ai .yl{color:var(--pink);font-family:Heebo;font-style:normal;font-weight:500;font-size:13px}
-g.secimgs image{filter:grayscale(1) contrast(1.05)}
-.dim g.secimgs image{opacity:.22}
+g.secimgs image{image-rendering:auto}
+.dim .secov{fill:rgba(29,27,26,.66)}
 :focus-visible{outline:1px solid var(--pink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -888,7 +888,8 @@ function home(){SEL=-1;{const v=document.getElementById('vsw');if(v)v.dataset.on
      const g=el('g',{'clip-path':`url(#sc${k})`,class:'sec','data-g':k},grp);
      el('path',{d,fill:'#1d1b1a'},g);
      const rm=(rin+rout)/2+8,sz=(rout-rin)*1.18,cx=CX+Math.cos(mid)*rm,cy=CY+Math.sin(mid)*rm;
-     if(SECIMG[k])el('image',{href:SECIMG[k],x:cx-sz/2,y:cy-sz/2,width:sz,height:sz,preserveAspectRatio:'xMidYMid slice',opacity:.62,class:'simg'},g);
+     /* ring pictures come pre-greyed and pre-dimmed (img/ring-*), so the browser draws them with no filter or transparency: the live filter made them drop out while the ring moved */
+     if(SECIMG[k])el('image',{href:SECIMG[k].replace('img/','img/ring-'),x:cx-sz/2,y:cy-sz/2,width:sz,height:sz,preserveAspectRatio:'xMidYMid slice',class:'simg',decoding:'sync'},g);
      const ov=el('path',{d,fill:'rgba(20,18,17,.22)',stroke:'#262322','stroke-width':2,class:'secov','data-g':k},grp);
      /* hover: the image darkens and the kind of gap appears on it */
      const lab=el('text',{x:cx,y:cy,class:'seclab','text-anchor':'middle','dominant-baseline':'middle'},grp);lab.textContent=name;
@@ -914,7 +915,7 @@ function home(){SEL=-1;{const v=document.getElementById('vsw');if(v)v.dataset.on
       const cv=document.createElement('canvas');cv.width=Math.ceil(w*S);cv.height=Math.ceil(h*S);const cx=cv.getContext('2d');cx.fillStyle='rgba(236,230,223,.85)';cx.textBaseline='middle';cx.font=`400 ${L.fs*S}px Heebo, sans-serif`;
       L.ch.forEach(([c,x,y,rt])=>{cx.save();cx.translate((x-x0)*S,(y-y0)*S);cx.rotate(rt*Math.PI/180);cx.fillText(c,0,0);cx.restore()});
       /* each name stays tied to its sector (data-g), so it still steps out with it */
-      const im=el('image',{href:cv.toDataURL('image/png'),x:x0,y:y0,width:w,height:h,class:'arcimg','data-g':L.tx.dataset.g,'pointer-events':'none'},svg);L.tx.replaceWith(im)})}catch(e){}}
+      const im=el('image',{href:cv.toDataURL('image/png'),x:x0,y:y0,width:w,height:h,class:'arcimg','data-g':L.tx.dataset.g,'pointer-events':'none',decoding:'sync'},svg);L.tx.replaceWith(im)})}catch(e){}}
   /* the ring turns slowly; it stops while a kind of gap is open. Topics fan out from the sector, and the sector steps out like the slice in the logo */
   {window.FANS={};let tmo=null;const L0=34,DEG=Math.PI/180;let ROT=0,OPEN=-1,HOV=-1;
    const spin=el('g',{id:'spin'});svg.insertBefore(spin,defs.nextSibling);
