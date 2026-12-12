@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #world{position:absolute;left:0;top:0;will-change:transform;transform-origin:0 0}
 g.depth.far{filter:blur(1.2px)}g.depth.near image{filter:drop-shadow(3px 5px 0 rgba(0,0,0,.45))}g.depth.mid image{filter:drop-shadow(2px 3px 0 rgba(0,0,0,.3))}
 .zoom{position:absolute;left:28px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(29,27,26,.9);border:1px solid var(--rule);padding:4px}
-.zoom button{width:30px;height:30px;font:300 20px/1 Heebo,sans-serif;color:var(--ink)}.zoom button:hover{color:var(--pink)}.zoom .fit{font-size:15px;border-top:1px solid var(--rule)}
+.zoom button{width:30px;height:30px;font:300 20px/1 Heebo,sans-serif;color:var(--ink)}.zoom button:hover{outline:1px solid #eba6c1;outline-offset:-1px}.zoom .fit{font-size:15px;border-top:1px solid var(--rule)}
 .zoom span{font:400 10px "Frank Ruhl Libre",serif;color:var(--dim);padding:2px 0}
 #world.far .art .tt,#world.far .art a,#world.far .art .yr,#world.far .case .cq{opacity:0;transition:opacity .3s}#world .art .tt,#world .case .cq{transition:opacity .3s}
 #world.far .art .src{font-size:22px}#world.far .case .ch{font-size:20px}
@@ -72,7 +72,7 @@ body.homev #svg{pointer-events:none}:where(body.homev #svg > *){pointer-events:v
 .tip img{display:block;width:150px;margin-bottom:6px}
 /* folder (detail) in sidebar */
 .back{margin:26px 34px 0;align-self:flex-start;color:var(--dim)}
-.back:hover{color:var(--ink)}
+.back:hover{outline:1px solid #eba6c1;outline-offset:-1px}
 .dh{padding:14px 34px 20px;border-bottom:1px dotted var(--rule)}
 .dh h2{margin:6px 0 14px;font:500 30px/1.15 "Frank Ruhl Libre",serif}
 .kv{display:flex;gap:26px;align-items:baseline}
@@ -114,7 +114,7 @@ body.homev #svg{pointer-events:none}:where(body.homev #svg > *){pointer-events:v
 .art .yr{font:400 10px Heebo,sans-serif;letter-spacing:.25em;color:#6f6862;margin:4px 0}
 .art .tt{font:400 12px/1.45 Heebo,sans-serif;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .art a{display:inline-block;margin-top:5px;font:600 11px Heebo,sans-serif;color:#a0436b}
-.more{position:absolute;top:18px;right:28px;z-index:4;border:1px solid var(--rule);padding:7px 14px;color:var(--ink);letter-spacing:.15em;background:#262322}.more:hover{border-color:var(--pink)}
+.more{position:absolute;top:18px;right:28px;z-index:4;border:1px solid var(--rule);padding:7px 14px;color:var(--ink);letter-spacing:.15em;background:#262322}.more:hover{outline:1px solid #eba6c1;outline-offset:-1px}
 .note{position:absolute;top:22px;left:28px;color:var(--dim);font-size:12px;z-index:3}
 
 .case{position:absolute;width:180px;background:#1d1b1a;color:var(--ink);border:1px solid #cfc7bf;border-radius:16px 16px 16px 3px;padding:10px 13px 12px;z-index:2;transition:opacity .5s,transform .2s}
@@ -124,7 +124,7 @@ body.homev #svg{pointer-events:none}:where(body.homev #svg > *){pointer-events:v
 .newc{animation:pop 1.4s}@keyframes pop{0%{transform:scale(1.15);box-shadow:0 0 0 6px var(--pink)}100%{transform:none}}
 .kind{display:flex;border:1px solid var(--rule);margin-top:6px}.kind button{flex:1;padding:8px 6px;font:400 13px Heebo,sans-serif;color:var(--dim)}.kind button.on{background:var(--ink);color:#1b1918}
 .side{display:none}.stage{right:0}
-.back2{position:absolute;top:18px;right:28px;z-index:6;border:1px solid var(--rule);padding:6px 12px;color:var(--ink);letter-spacing:.15em;background:#262322;display:none}.back2:hover{border-color:var(--pink)}.stage.pan .back2{display:block}
+.back2{position:absolute;top:18px;right:28px;z-index:6;border:1px solid var(--rule);padding:6px 12px;color:var(--ink);letter-spacing:.15em;background:#262322;display:none}.back2:hover{outline:1px solid #eba6c1;outline-offset:-1px}.stage.pan .back2{display:block}
 .ftitle{position:absolute;top:60px;right:28px;z-index:6;font:500 22px/1.25 'Frank Ruhl Libre',serif;color:var(--ink);max-width:340px;display:none;background:rgba(38,35,34,.92);padding:4px 8px 6px}.stage.pan .ftitle{display:block}
 .qcard{position:absolute;max-width:200px;z-index:2;transition:opacity .3s;pointer-events:none}
 .qcard .qb{background:var(--paper);color:#1b1918;border-radius:14px 14px 3px 14px;padding:6px 11px;font:500 12.5px/1.4 Heebo,sans-serif;display:inline-block}
@@ -135,12 +135,12 @@ body.homev #svg{pointer-events:none}:where(body.homev #svg > *){pointer-events:v
 .howto{position:absolute;top:26px;right:28px;max-width:330px;font:300 15px/1.55 Heebo,sans-serif;color:#cfc7bf;z-index:3}.howto b{font-weight:500;color:var(--ink)}.howto i{font-style:normal;color:var(--pink)}
 body:not(.homev) .howto{display:none}
 .views{position:absolute;top:22px;left:50%;transform:translateX(-50%);z-index:7;display:flex;gap:18px;letter-spacing:.15em}
-.views button{color:var(--dim)}.views button.on{color:var(--ink)}.views button:hover{color:var(--pink)}
+.views button{color:var(--dim)}.views button.on{color:var(--ink)}.views button:hover{outline:1px solid #eba6c1;outline-offset:-1px}
 body:not(.homev) .views{display:none}
-.xbtn{position:absolute;left:28px;bottom:24px;z-index:7;font:400 11px Heebo,sans-serif;letter-spacing:normal;color:var(--ink);text-decoration:none}.xbtn:hover{color:var(--pink)}
+.xbtn{position:absolute;left:28px;bottom:24px;z-index:7;font:400 11px Heebo,sans-serif;letter-spacing:normal;color:var(--ink);text-decoration:none}.xbtn:hover{outline:1px solid #eba6c1;outline-offset:-1px}
 body:not(.homev) .xbtn{display:none}
 .tomap{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:8;background:rgba(29,27,26,.85);border:1px solid #eba6c1;color:#ece6df;font:400 12px Heebo,sans-serif;letter-spacing:.15em;padding:8px 14px;cursor:pointer;display:none}
-.tomap:hover{color:#eba6c1}
+.tomap:hover{outline:1px solid #eba6c1;outline-offset:-1px}
 body.homev:not(.gtvon) #tomapH{display:block}body.homev #tomapH{left:50%}
 body:not(.homev):not(.gtvon):not(.tlv) #tomapF{display:block}
 body.mapon .tomap{display:none!important}
@@ -209,16 +209,16 @@ body.split
 .m-head{position:absolute;top:22px;left:28px;display:flex;align-items:baseline;gap:14px;pointer-events:none}
 .m-brand{font:900 20px/.9 "Frank Ruhl Libre",serif;color:#ece6df}.m-brand span{color:transparent;-webkit-text-stroke:.9px #ece6df}
 .m-lat{font:400 10.5px Heebo,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8d857d}.m-lev{color:#eba6c1}
-.m-index{position:absolute;top:18px;right:28px;background:none;border:1px solid #4a4542;color:#ece6df;font:400 12px Heebo,sans-serif;letter-spacing:.15em;padding:8px 14px;cursor:pointer}.m-index:hover{border-color:#eba6c1;color:#eba6c1}
+.m-index{position:absolute;top:18px;right:28px;background:none;border:1px solid #4a4542;color:#ece6df;font:400 12px Heebo,sans-serif;letter-spacing:.15em;padding:8px 14px;cursor:pointer}.m-index:hover{outline:1px solid #eba6c1;outline-offset:-1px}
 .m-zoom{position:absolute;left:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;background:rgba(29,27,26,.9);border:1px solid #4a4542}
-.m-zoom button{width:36px;height:34px;background:none;border:0;color:#ece6df;font-size:18px;cursor:pointer}.m-zoom button:hover{color:#eba6c1}
+.m-zoom button{width:36px;height:34px;background:none;border:0;color:#ece6df;font-size:18px;cursor:pointer}.m-zoom button:hover{outline:1px solid #eba6c1;outline-offset:-1px}
 .m-hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font:300 12px Heebo,sans-serif;color:#8d857d;pointer-events:none}
 
 .fromq{position:absolute;z-index:4;box-sizing:border-box;padding:12px 16px 12px;background:#f4f1ee;color:#2a2624;border-radius:18px 18px 4px 18px;box-shadow:2px 3px 0 #1b1918;display:flex;flex-direction:column;gap:4px}
 .fromq::after{content:"";position:absolute;left:50%;top:100%;height:var(--gap,64px);border-left:2px dashed #eba6c1}
 .fromq .fl{font:500 10px Heebo,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a8580}
 .fromq .fq{font:400 14px/1.4 Heebo,sans-serif}
-.fromq button{align-self:flex-start;margin-top:4px;background:none;border:0;padding:0;font:500 12px Heebo,sans-serif;color:#a0436b;cursor:pointer}.fromq button:hover{text-decoration:underline}
+.fromq button{align-self:flex-start;margin-top:4px;background:none;border:0;padding:0;font:500 12px Heebo,sans-serif;color:#a0436b;cursor:pointer}.fromq button:hover{outline:1px solid #eba6c1;outline-offset:-1px}
 .tl{position:absolute;inset:0;z-index:5;display:none;overflow:auto;background:var(--grain) var(--bg);padding:70px 28px 0}
 body.tlv .tl{display:block}body.tlv #world,body.tlv .howto,body.tlv .zoom,body.tlv .legend,body.tlv .top{display:none}
 .tlhead p{max-width:420px;margin:0 0 26px;font:300 15px/1.55 Heebo,sans-serif;color:#cfc7bf}
@@ -254,7 +254,7 @@ body.abv .ab-ov{transform:none;visibility:visible}
 @media (prefers-reduced-motion:reduce){.ab-ov{transition:none}}
 .ab-x{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:18px 34px 14px;background:var(--grain) #eba6c1;border-bottom:1px solid #1b1918;z-index:2}
 .ab-x span{font:700 13px "Frank Ruhl Libre",serif;color:#1b1918}
-.ab-x button{color:#1b1918;font:400 12px Heebo,sans-serif;letter-spacing:.15em}.ab-x button:hover{color:#a0436b}
+.ab-x button{color:#1b1918;font:400 12px Heebo,sans-serif;letter-spacing:.15em}.ab-x button:hover{outline:1px solid #eba6c1;outline-offset:-1px}
 .ab-x button:focus-visible,#abtn:focus-visible{outline:1.5px solid #a0436b;outline-offset:3px}
 .ab-doc{padding:30px 34px 70px}
 .ab-doc h1{margin:0;font:500 44px/1 "Frank Ruhl Libre",serif}
@@ -277,14 +277,14 @@ body.abv .ab-ov{transform:none;visibility:visible}
 .ab-doc ol.flow li{counter-increment:f;position:relative;padding-left:28px}
 .ab-doc ol.flow li::before{content:counter(f);position:absolute;left:0;top:1px;font:900 16px "Frank Ruhl Libre",serif;color:#a0436b}
 .ab-doc .sig{margin-top:36px;font:400 12px Heebo,sans-serif;color:#4d4743}
-#abtn{color:var(--ink)}#abtn:hover{color:var(--pink)}
+#abtn{color:var(--ink)}#abtn:hover{outline:1px solid #eba6c1;outline-offset:-1px}
 
 /* paper grain */
 .card,.tip,.answer,.art,.qcard .qb,.tc{background-image:var(--paperg)}
 
 /* related-topic cards */
 .rel{position:absolute;width:168px;z-index:2;text-align:left;background:transparent;border:1px solid #8d857d;color:var(--ink);padding:8px 11px 10px;transition:opacity .5s,border-color .2s,background .2s;cursor:pointer}
-.rel:hover,.rel:focus-visible{border-color:var(--ink);background:rgba(236,230,223,.06);outline:none}
+.rel:hover,.rel:focus-visible{outline:1px solid #eba6c1;outline-offset:-1px}
 .rel .rk{display:flex;align-items:center;gap:6px;font:400 10px Heebo,sans-serif;color:var(--dim);letter-spacing:.06em}
 .rel .rk i{width:6px;height:6px;border-radius:50%;background:var(--ink)}.rel .rk i.p{background:none;border:1px solid var(--pink)}
 .rel .rn{display:block;margin:3px 0 3px;font:500 16px/1.2 "Frank Ruhl Libre",serif}
@@ -311,7 +311,7 @@ body.gtvon .gtv .gpic .q{transform:none}
 .gtv .gpic .dots{position:absolute;inset:0;pointer-events:none}
 .gtv .gpic .gnum{position:absolute;left:34px;top:30px;font:300 15px Heebo,sans-serif;color:var(--dim)}
 .gtv .gbody{overflow-y:auto;padding:84px 64px 90px 56px;overscroll-behavior:contain}
-.gtv .gback{position:absolute;top:18px;right:28px;z-index:2;padding:8px 14px;border:1px solid var(--rule);background:var(--grain) var(--bg);color:var(--ink);font-size:12px;letter-spacing:.15em;text-transform:uppercase}.gtv .gback:hover,.gtv .gback:focus-visible{border-color:var(--ink);outline:none}
+.gtv .gback{position:absolute;top:18px;right:28px;z-index:2;padding:8px 14px;border:1px solid var(--rule);background:var(--grain) var(--bg);color:var(--ink);font-size:12px;letter-spacing:.15em;text-transform:uppercase}.gtv .gback:hover,.gtv .gback:focus-visible{outline:1px solid #eba6c1;outline-offset:-1px}
 .gtv h1{margin:0 0 18px;font:500 64px/1 "Frank Ruhl Libre",serif;color:var(--ink);letter-spacing:-.01em}
 .gtv .gdef{margin:0 0 30px;max-width:30em;font:300 21px/1.5 "Frank Ruhl Libre",serif;color:#d9d1c9}
 .gtv h2{margin:36px 0 10px;padding-top:12px;border-top:1px solid var(--rule);font:500 19px/1.3 "Frank Ruhl Libre",serif;color:var(--ink)}
@@ -327,7 +327,7 @@ body.gtvon .gtv .gpic .q{transform:none}
 .gtv .gex .gt{margin-top:10px;font:400 12px Heebo,sans-serif;color:#6f6862}
 .gtv .glist{list-style:none;margin:8px 0 0;padding:0;max-width:40em}
 .gtv .glist button{display:grid;grid-template-columns:14px 1fr;column-gap:12px;width:100%;text-align:left;padding:12px 0 12px;border-bottom:1px dotted var(--rule);color:var(--ink);cursor:pointer;transition:background .2s}
-.gtv .glist button:hover,.gtv .glist button:focus-visible{background:rgba(236,230,223,.04);outline:none}
+.gtv .glist button:hover,.gtv .glist button:focus-visible{outline:1px solid #eba6c1;outline-offset:-1px}
 .gtv .glist i{width:8px;height:8px;border-radius:50%;margin-top:7px;background:var(--ink)}
 .gtv .glist i.p{background:none;border:1px solid var(--pink)}
 .gtv .glist .n{font:500 18px/1.3 "Frank Ruhl Libre",serif}
@@ -382,7 +382,7 @@ body.gtvon .gtv .gpic .q{transform:none}
 body:not(.homev):not(.mapon) #vsw{display:none}
 #vsw button{height:32px;padding:0 18px;background:none;border:0;color:#8d857d;font:400 11px Heebo,sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:color .25s,background .25s}
 #vsw button+button{border-left:1px solid #4a4542}
-#vsw button:hover{color:#eba6c1}
+#vsw button:hover{outline:1px solid #eba6c1;outline-offset:-1px}
 #vsw[data-on=map] [data-to=map],#vsw[data-on=split] [data-to=map],#vsw[data-on=index] [data-to=index]{color:#ece6df;background:#3a3533}
 /* reading order in a folder: the key evidence is larger and marked; the rest is smaller and quieter */
 #cards .key{z-index:4;outline:2px solid var(--pink,#eba6c1);outline-offset:4px}
@@ -393,6 +393,7 @@ body:not(.homev):not(.mapon) #vsw{display:none}
 
 /* removed on request 12.12: map header labels and the extension button */
 .m-head{display:none!important}.xbtn{display:none!important}#note{display:none!important}.ftitle{top:16px!important;left:28px!important;right:auto!important}.stage .top{top:60px!important;left:26px!important;bottom:auto!important;right:auto!important}
+#cards .answer .ah{display:none}#cards .answer .ttl{text-align:center;font:600 36px/1.1 "Frank Ruhl Libre",serif;letter-spacing:-.01em;margin:14px 0 22px;padding-bottom:18px;border-bottom:1px solid #1b1918}
 /* rounded cards 12.12 */
 #cards .art,#cards .doc{border-radius:10px}#cards .answer{border-radius:14px}#cards .doc img,#cards .art .aimg{border-radius:6px}#cards .doc,#cards .art{overflow:visible}
 
@@ -401,9 +402,98 @@ body:not(.homev):not(.mapon) #vsw{display:none}
 #cards .art,#cards .doc,#cards .case{translate:var(--px,0px) calc(var(--py,0px) + var(--lift));transition:opacity .5s,transform .25s,--lift .28s cubic-bezier(.2,.8,.2,1),scale .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,filter .25s}
 #cards .answer{box-shadow:0 0 0 10px #262322,inset 0 1px 0 rgba(255,255,255,.7),0 60px 90px -20px rgba(0,0,0,.95),0 26px 40px -10px rgba(0,0,0,.8)!important}
 #cards .minor{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 20px -4px rgba(0,0,0,.85),0 3px 6px rgba(0,0,0,.6)!important}
-#cards .key{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 40px 60px -10px rgba(0,0,0,.95),0 16px 26px -4px rgba(0,0,0,.8)!important}
+#cards .near,#cards .key{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 40px 60px -10px rgba(0,0,0,.95),0 16px 26px -4px rgba(0,0,0,.8)!important}
 #cards .art:hover,#cards .doc:hover,#cards .case:hover{--lift:-10px;scale:1.035;z-index:7;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 54px 70px -12px rgba(0,0,0,1),0 22px 30px -6px rgba(0,0,0,.85)!important}
 #svg path:not(.flow){transition:none}
+
+/* all the answers we got, opened from the topic card (13.12) */
+.answer .seeall{display:block;white-space:nowrap;margin:16px auto 4px;padding:8px 16px;border:1px solid #a0436b;border-radius:999px;background:none;color:#a0436b;font:400 12px Heebo,sans-serif;letter-spacing:.06em;cursor:pointer;transition:background .2s,color .2s}
+.answer .seeall:hover{outline:1px solid #eba6c1;outline-offset:-1px}
+#allans{position:fixed;inset:0;z-index:58;display:none;align-items:center;justify-content:center;background:rgba(20,18,17,.78)}
+#allans.on{display:flex}
+#allans .box{width:min(1180px,94vw);max-height:88vh;display:flex;flex-direction:column;background:var(--paper,#ece6df);color:#1b1918;border-radius:14px;box-shadow:0 40px 80px -20px rgba(0,0,0,.9);overflow:hidden}
+#allans .hd{display:flex;align-items:baseline;gap:14px;padding:18px 26px 14px;border-bottom:1px solid #1b1918}
+#allans .hd b{font:500 24px "Frank Ruhl Libre",serif}
+#allans .hd span{flex:1;font:400 10.5px Heebo,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#6f6862}
+#allans .hd button{font:400 13px Heebo,sans-serif;color:#1b1918;background:none;border:0;cursor:pointer}
+#allans .bd{overflow:auto;padding:6px 26px 18px}
+#allans .sum{padding:20px 0 22px;border-bottom:1px solid #1b1918}#allans .sum .st{margin-top:10px;max-width:820px;font:400 17px/1.6 "Frank Ruhl Libre",serif;border-left:2px solid #eba6c1;padding-left:16px}
+#allans .grp{padding:18px 0 20px;border-bottom:1px dotted #8d857d}
+#allans .grp:last-child{border-bottom:0}
+#allans .gk{font:400 10.5px Heebo,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#6f6862}
+#allans .gq{display:inline-block;margin:8px 0 14px;background:#d9d2ca;border-radius:16px;padding:8px 14px;font:400 14px Heebo,sans-serif}
+#allans .row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#allans .cell{background:#1b1918;color:#ece6df;border-radius:14px 14px 14px 3px;padding:13px 15px 12px;display:flex;flex-direction:column;gap:7px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+#allans .cell:hover{transform:translateY(-3px);box-shadow:0 14px 24px -10px rgba(0,0,0,.6)}
+#allans .cell .md{font:500 11px Heebo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a49b93}
+#allans .cell .vd{align-self:flex-start;border:1px dashed #eba6c1;color:#eba6c1;padding:2px 8px;font:400 12.5px Heebo,sans-serif}
+#allans .cell .tx{font:300 13.5px/1.5 Heebo,sans-serif;color:#d9d1c9}
+#allans .cell .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#allans .cell .two>div+div{border-left:1px dotted #5a5450;padding-left:10px}
+#allans .cell .pk{font:400 10px Heebo,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#eba6c1;margin-bottom:3px}
+#allans .cell .pk.m{color:#a49b93}
+#allans .cell .gol{margin-top:auto;font:400 10.5px Heebo,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8d857d}
+#allans .cell.you{background:#2a1f24;outline:1px solid #eba6c1}
+#allans .cell .gq2{font:italic 400 13px "Frank Ruhl Libre",serif;color:#cfc7bf}
+#allans .addans{margin:6px 0 4px;padding:20px 22px 22px;border:1px dashed #a0436b;border-radius:14px;display:flex;flex-direction:column;gap:12px;background:rgba(235,166,193,.08)}
+#allans .addans p{margin:-4px 0 2px;font:300 14px Heebo,sans-serif;color:#4a4542}
+#allans .addans .gk{color:#a0436b}
+#allans .addans label{display:flex;flex-direction:column;gap:5px;font:400 10.5px Heebo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#6f6862}
+#allans .addans .fr{display:flex;gap:14px;align-items:flex-end}
+#allans .addans .fr .w{flex:1}
+#allans .addans input,#allans .addans select,#allans .addans textarea{font:400 14px Heebo,sans-serif;letter-spacing:0;text-transform:none;color:#1b1918;background:#f6f2ee;border:1px solid #b5aca4;border-radius:8px;padding:9px 11px;outline:none}
+#allans .addans textarea{resize:vertical;line-height:1.5}
+#allans .addans input:focus,#allans .addans select:focus,#allans .addans textarea:focus{border-color:#a0436b}
+#allans .addans button{padding:10px 18px;border:0;border-radius:999px;background:#a0436b;color:#ece6df;font:500 13px Heebo,sans-serif;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+#allans .addans button:hover{outline:1px solid #eba6c1;outline-offset:2px}
+#allans .ft{padding:10px 26px 12px;border-top:1px dotted #8d857d;font:400 11px Heebo,sans-serif;color:#6f6862}
+@media (max-width:800px){#allans .row{grid-template-columns:1fr}}
+
+/* a quote card and a timeline card */
+.doc.quo{background:#eba6c1;color:#2a1a20;padding:18px 18px 16px;box-shadow:2px 3px 0 #a0436b;transform:scale(var(--s,1)) rotate(1deg)}
+.doc.quo .dl{color:#7a2f4f}.doc.quo .ds{color:#5a2a3e}
+.doc.quo .dq{position:relative;font:500 21px/1.3 'Frank Ruhl Libre',serif;margin:14px 0 10px;padding-top:18px}
+.doc.quo .dq::before{content:"“";position:absolute;left:-4px;top:-22px;font:700 64px/1 'Frank Ruhl Libre',serif;color:#a0436b}
+.doc.quo .dt{font:400 12px/1.45 Heebo,sans-serif;color:#4a2a36}
+.doc.quo a{color:#7a2f4f}
+.doc.tml{background:#ece6df;padding:14px 15px 12px;width:250px}
+.doc.tml table{border-collapse:collapse;margin:10px 0 6px;width:100%}
+.doc.tml td{border:0;padding:0 0 9px;vertical-align:top;font:400 12px/1.4 Heebo,sans-serif;color:#2a2624}
+.doc.tml td:first-child{width:46px;padding-right:12px;font:600 13px/1.3 'Frank Ruhl Libre',serif;color:#a0436b;position:relative}
+.doc.tml td:first-child::after{content:"";position:absolute;right:2px;top:5px;width:5px;height:5px;border-radius:50%;background:#a0436b}
+.doc.tml tr:not(:last-child) td:first-child::before{content:"";position:absolute;right:4px;top:12px;bottom:-2px;width:1px;background:#c9a3b4}
+.doc.tml td+td{padding-left:6px}
+#legend{display:none!important}#recenter{display:none!important}.ftitle,.stage .top{display:none!important}
+.art .al{font:600 10px Heebo,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#1b1918;margin:0 0 6px}.art .tt{margin-top:7px}#world.far .art .al{opacity:0}
+
+/* the kind of gap, written huge behind the folder, like the region titles on the map (13.12) */
+#cards .bgword{position:absolute;z-index:0;white-space:nowrap;pointer-events:none;user-select:none;font:600 300px/1 "Frank Ruhl Libre",serif;letter-spacing:.02em;text-transform:uppercase;color:rgba(236,230,223,.06);translate:var(--px,0px) var(--py,0px)}
+
+/* one type system for every card in a folder (13.12):
+   label  · Heebo 600 10px caps
+   source · Frank Ruhl Libre 600 15px, with a rule under it
+   body   · Heebo 400 13px/1.5
+   link   · Heebo 500 11.5px */
+#cards .art,#cards .doc{width:240px;padding:14px 16px 14px;box-sizing:border-box}
+#cards .doc.img{width:240px;padding:14px 16px 14px}
+#cards .answer .ab{font:400 15px/1.6 Heebo,sans-serif}#cards .answer .hole{font:400 13px/1.45 Heebo,sans-serif}#cards .answer .lat.ak{font-size:10px}
+#cards .art .al,#cards .doc .dl{font:600 10px/1.3 Heebo,sans-serif;letter-spacing:.18em;text-transform:uppercase;margin:0 0 6px;padding:0;border:0}
+#cards .art .src,#cards .doc .ds{display:block;font:600 15px/1.3 "Frank Ruhl Libre",serif;letter-spacing:0;margin:0 0 9px;padding:0 0 8px;border-bottom:1px solid currentColor}
+#cards .doc .ds{color:inherit}
+#cards .art .tt,#cards .doc .dt{font:400 13px/1.5 Heebo,sans-serif;margin:0}
+#cards .doc .dq{font:500 18px/1.35 "Frank Ruhl Libre",serif;margin:0 0 9px;padding:0}
+#cards .doc.quo .dq{font-size:20px;padding-top:18px;margin-top:6px}
+#cards .doc .dn{font:600 46px/1 "Frank Ruhl Libre",serif;margin:2px 0 9px}
+#cards .doc table{margin:0 0 4px;width:100%}
+#cards .doc table td{font:400 12.5px/1.4 Heebo,sans-serif}
+#cards .doc.tml td:first-child,#cards .doc.std td:first-child{font-weight:600}
+#cards .doc img{margin:0 0 9px}
+#cards .art a,#cards .doc a{display:inline-block;margin-top:10px;font:500 11.5px Heebo,sans-serif;letter-spacing:.02em}
+#cards .art .aimg{margin:0 0 9px}
+
+.pairc .act .mir2.on{background:none;color:var(--pinkd)}.pairc .act button.on{background:#fbeef3}
+/* one hover for every button on the site: a pink frame (13.12) */
+button:not(:disabled):hover,[role=button]:hover{outline:1px solid #eba6c1;outline-offset:-1px}
 </style>
 </head>
 <body>
@@ -850,6 +940,10 @@ window.DOCS=Object.assign(__D.DOCS,{'Pay':[{"t": "pri", "lab": "Primary source",
  P('Car safety',[{"yr": "2011", "src": "Bose, Segui-Gomez & Crandall · American Journal of Public Health", "tx": "Belted female drivers had 47% higher odds of serious injury than belted male drivers in comparable crashes. The authors called for safety designs tailored to women.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3222446/"}, {"yr": "2019", "src": "Consumer Reports", "tx": "No crash test dummy in use represents the average woman. Consumer Reports’ safety engineers warned that scaling the male dummy down is not enough, because women’s bodies react differently in a crash.", "url": "https://www.consumerreports.org/car-safety/crash-test-bias-how-male-focused-testing-puts-female-drivers-at-risk"}, {"yr": "2021", "src": "Brumbelow & Jermakian · IIHS", "tx": "Per crash, women were 20–28% more likely to be killed and 37–73% more likely to be seriously injured. Much of the gap came from smaller cars and the type of crash, but women remained far more likely to suffer leg injuries.", "url": "https://www.iihs.org/news/detail/vehicle-choice-crash-differences-help-explain-greater-injury-risks-for-women"}, {"yr": "2019", "src": "Caroline Criado Perez · Invisible Women, via Monash University", "tx": "The book brought the numbers to a wide audience: in a crash, a woman is 47% more likely to be seriously injured and 71% more likely to be moderately injured. None of the EU’s regulatory crash tests requires a female dummy.", "url": "https://www.monash.edu/muarc/articles/invisible-women-exposing-data-bias-in-a-world-designed-for-men"}, {"yr": "2019", "src": "Volvo E.V.A. initiative · TechRadar", "tx": "Volvo opened the crash data it has gathered since the 1970s to the whole industry. Its researchers found women at higher risk of whiplash and chest injuries, and sitting lower and closer to the steering wheel.", "url": "https://techradar.com/news/volvos-eva-initiative-aims-to-make-cars-safer-for-women-and-children"}, {"yr": "2012", "src": "Anna Carlsson · Chalmers University of Technology", "tx": "Crash statistics since the mid-1960s show women run up to three times the risk of whiplash injury in similar rear-end crashes. Her thesis worked toward a rear-impact model of the average woman, which tests still lack.", "url": "https://publications.lib.chalmers.se/records/fulltext/156181.pdf"}, {"yr": "1996", "src": "American Journal of Obstetrics & Gynecology", "tx": "Researchers fitted a 28-week pregnancy insert to a female crash dummy: the first pregnant crash test dummy. Testing with a pregnant dummy is still not required in the US or the EU.", "url": "https://pubmed.ncbi.nlm.nih.gov/8885759/"}, {"yr": "2008", "src": "American Journal of Obstetrics & Gynecology", "tx": "In-depth investigations of crashes involving 57 pregnant occupants found that about half of fetal losses could be prevented if every pregnant woman wore her seat belt properly.", "url": "https://pubmed.ncbi.nlm.nih.gov/18395036/"}, {"yr": "2022", "src": "Top Gear", "tx": "The dummies standing in for women in European and US tests are scaled-down men, about 150 cm tall. Euro NCAP has put the small female dummy behind the wheel in one test since 2015, but doesn’t report results by sex.", "url": "https://www.topgear.com/car-news/crash/new-female-crash-test-dummy-will-improve-car-safety-women"}, {"yr": "2025", "src": "Associated Press, via Fortune", "tx": "In a 2019 crash, Maria Weston Kuhn’s seat belt slid off her hips and ruptured her intestines. She now lobbies Congress for a female dummy, while some automakers and an insurers’ group say the current dummies are fine.", "url": "https://fortune.com/2025/11/23/female-crash-test-dummy-auto-safety"}]);P('Pay',[{"yr": "2023", "src": "Kotek, Dockum & Sun · ACM Collective Intelligence", "tx": "Four language models were 3–6 times more likely to pick the occupation that matches a gender stereotype, and amplified the bias beyond what real job statistics show.", "url": "https://arxiv.org/abs/2308.14921"}, {"yr": "2024", "src": "UNESCO & IRCAI", "tx": "In a study of GPT-2, GPT-3.5 and Llama 2, some models linked women up to four times more often to “home”, “family” and “children”, and men to “business”, “executive”, “salary” and “career”.", "url": "https://unesdoc.unesco.org/ark:/48223/pf0000388971"}, {"yr": "2018", "src": "Reuters", "tx": "Amazon scrapped an AI recruiting tool that taught itself to prefer men: it downgraded résumés containing the word “women’s” and graduates of two women’s colleges.", "url": "https://www.reuters.com/article/us-amazon-com-jobs-automation-insight/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women-idUSKCN1MK08G"}, {"yr": "2024", "src": "Wilson & Caliskan · University of Washington", "tx": "Three AI models ranked 550 real résumés against 500+ job listings, changing only the name. Female-associated names were preferred just 11% of the time, even for jobs mostly held by women, such as HR.", "url": "https://www.washington.edu/news/2024/10/31/ai-bias-resume-screening-race-gender/"}, {"yr": "2015", "src": "Datta et al. · Carnegie Mellon, via IEEE Spectrum", "tx": "Google showed an ad for coaching toward executive jobs paying over $200,000 to simulated male users about 1,800 times, and to identical female users only about 300 times.", "url": "https://spectrum.ieee.org/women-less-likely-to-be-shown-ads-for-highpaying-jobs"}, {"yr": "2023", "src": "Wan et al. · EMNLP, UCLA", "tx": "Asked for reference letters, ChatGPT praised a woman named Kelly for being warm and well-liked, and a man named Joseph as a natural leader and role model.", "url": "https://arxiv.org/abs/2310.09219"}, {"yr": "2021", "src": "Imana, Korolova & Heidemann · USC, via MIT Technology Review", "tx": "Facebook showed Domino’s delivery-driver ads more to men and Instacart shopper ads more to women, though both jobs need the same qualifications. LinkedIn showed no such skew.", "url": "https://technologyreview.com/2021/04/09/1022217/facebook-ad-algorithm-sex-discrimination/"}]);P('Women inventors',[{"yr": "2015", "src": "Mary Pilon · NPR", "tx": "Lizzie Magie patented the game that became Monopoly in 1904. For decades Charles Darrow, who sold a version of it to Parker Brothers in the 1930s, was celebrated as its inventor.", "url": "https://www.npr.org/2015/03/03/382662772/ever-cheat-at-monopoly-so-did-its-creator-he-stole-the-idea-from-a-woman"}, {"yr": "2019", "src": "Bell, Chetty, Jaravel, Petkova & Van Reenen · QJE", "tx": "Only 18% of US inventors are women, and at the current pace the gender gap in invention would take another 118 years to close. Children exposed to inventors while growing up are far more likely to invent.", "url": "https://academic.oup.com/qje/article/134/2/647/5218522"}, {"yr": "2022", "src": "History Hit", "tx": "When Margaret Knight fought for her paper-bag machine in 1870, the man who copied it argued she could not possibly understand its mechanics. She won with her drawings and witnesses, and went on to patent 27 inventions.", "url": "https://www.historyhit.com/margaret-e-knight-the-most-famous-woman-inventor-of-the-19th-century/"}, {"yr": "2009", "src": "HISTORY", "tx": "Mary Anderson patented the windshield wiper in 1903. People said it would distract drivers, her patent expired before anyone used it, and she never profited, though wipers were standard within about a decade.", "url": "https://www.history.com/this-day-in-history/november-10/mary-anderson-patents-windshield-wiper"}, {"yr": "2017", "src": "Smithsonian Magazine", "tx": "Josephine Cochran’s dishwasher won the top award at the 1893 Chicago World’s Fair. Her company became part of KitchenAid, whose first dishwasher, in 1949, was based on her design.", "url": "https://www.smithsonianmag.com/smart-news/time-saving-patent-paved-way-modern-dishwasher-180967656/"}, {"yr": "2011", "src": "APS News", "tx": "Hedy Lamarr and George Antheil filed their frequency-hopping patent in 1941, granted in 1942 under her married name, Hedy Kiesler Markey. The idea came from her; the Navy shelved it.", "url": "https://www.aps.org/publications/apsnews/201106/physicshistory.cfm"}, {"yr": "2021", "src": "Koning, Samila & Ferguson · Science, via HBS", "tx": "Biomedical patents by all-female teams were 35% more likely to focus on women’s health. Had patents been split equally since 1976, about 6,500 more inventions for women would exist.", "url": "https://hbswk.hbs.edu/item/lack-of-female-scientists-means-fewer-medical-treatments-for-women"}]);
  const D=(n,a)=>{const l=window.DOCS[n]=window.DOCS[n]||[];a.forEach(x=>l.push(x))};
  D('Car safety',[{"t": "off", "lab": "Bill in Congress", "src": "US Senate · She DRIVES Act", "yr": "2025", "tx": "A bipartisan bill that would require NHTSA’s crash tests to use the most advanced dummies available, including a female one. It passed the Senate Commerce Committee unanimously; its sponsors estimate it would save more than 1,300 lives.", "url": "https://www.fischer.senate.gov/public/index.cfm/2025/2/fischer-legislation-to-improve-passenger-vehicle-safety-passes-commerce-committee"}, {"t": "std", "lab": "The test", "src": "Euro NCAP · Frontal impact protocol v0.9", "yr": "2024", "rows": [["Offset test, driver", "THOR, 50th percentile male"], ["Offset test, passenger", "Hybrid III, 5th percentile female"], ["Full-width test, driver", "Hybrid III, 5th percentile female"]], "url": "https://cdn.euroncap.com/media/85407/euro-ncap-protocol-crash-protection-frontal-impact-v09.pdf"}, {"t": "dat", "lab": "The data", "src": "Chalmers University of Technology", "yr": "2012", "num": "×3", "tx": "Up to three times the risk of whiplash injury for women compared with men in similar rear-end crashes, in statistics going back to the mid-1960s.", "url": "https://publications.lib.chalmers.se/records/fulltext/156181.pdf"}, {"t": "dat", "lab": "The data", "src": "Vladutiu & Weiss · American Journal of Lifestyle Medicine", "yr": "2011", "num": "92,500", "tx": "Pregnant women injured in US car crashes each year. Crashes are the leading cause of traumatic fetal death in the US.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662299/"}]);D('Pay',[{"t": "dat", "lab": "The data", "yr": "2024", "src": "US Census Bureau · Income in the United States: 2024", "num": "80.9%", "tx": "Women’s median earnings as a share of men’s, for full-time, year-round workers in 2024: $57,520 against $71,090. The ratio was 84% in 2022.", "url": "https://www2.census.gov/programs-surveys/demo/tables/p60/286/figure5.pdf"}, {"t": "pri", "lab": "Primary source", "src": "Royal Swedish Academy of Sciences · Nobel Prize in Economic Sciences", "yr": "2023", "q": "“it largely arises with the birth of the first child”", "tx": "Claudia Goldin won the prize for 200 years of data on women’s pay. Today most of the gap is between men and women in the same occupation.", "url": "https://www.nobelprize.org/prizes/economic-sciences/2023/press-release/"}, {"t": "dat", "lab": "The data", "src": "World Economic Forum · Global Gender Gap Report 2025", "yr": "2025", "num": "123 years", "tx": "Time to full gender parity at the current pace. In economic participation and opportunity, only 61% of the gap has closed.", "url": "https://www.weforum.org/publications/global-gender-gap-report-2025/"}, {"t": "std", "lab": "The law", "src": "United States · Lilly Ledbetter Fair Pay Act", "yr": "2009", "rows": [["2007", "The Supreme Court ruled a pay claim must be filed within 180 days of the first unequal pay decision"], ["2009", "Each discriminatory paycheck restarts the 180-day clock"], ["Signed", "January 29, 2009, the first bill President Obama signed"]], "url": "https://www.eeoc.gov/statutes/notice-concerning-lilly-ledbetter-fair-pay-act-2009"}, {"t": "off", "lab": "The law", "src": "Iceland · Equal Pay Certification", "yr": "2018", "tx": "The first country to require companies with 25 or more employees to prove, through certification, that they pay equally for work of equal value. The burden of proof is on the employer, and failing it brings fines.", "url": "https://government.is/news/article/2018/01/04/New-Icelandic-law-on-Equal-Pay-Certification-entered-into-force-on-January-1-2018"}]);D('Women inventors',[{"t": "std", "lab": "The law", "yr": "1845", "src": "New York State · Married women’s property laws", "rows": [["Before", "Under coverture, a married woman’s property and earnings belonged to her husband"], ["1845", "A married woman who obtained “a patent for her own invention” could hold it and keep its earnings “as if unmarried”"], ["1848", "The Married Women’s Property Act let married women keep their own property"]], "url": "https://en.wikipedia.org/wiki/Married_Women%27s_Property_Acts_in_the_United_States"}, {"t": "pri", "lab": "Primary source", "src": "US Patent 2,292,387 · National Archives", "yr": "1942", "q": "“Secret Communication System”", "tx": "Granted on August 11, 1942 to Hedy Kiesler Markey and George Antheil. Frequency hopping later became part of Bluetooth; the inventors were recognized only in the late 1990s.", "url": "https://prologue.blogs.archives.gov/2020/05/26/the-world-war-ii-era-actress-that-invented-wi-fi-hedy-lamarr"}, {"t": "std", "lab": "The first patent", "src": "US Patent Office · Mary Dixon Kies", "yr": "1809", "rows": [["Granted", "May 5, 1809, the first US patent to a woman in her own name"], ["Invention", "Weaving straw with silk or thread, for hats"], ["The record", "Destroyed in the 1836 Patent Office fire, with about 10,000 patents"]], "url": "https://www.invent.org/inductees/mary-dixon-kies"}, {"t": "dat", "lab": "The data", "src": "European Patent Office · Women’s participation in inventive activity", "yr": "2022", "num": "13.2%", "tx": "Women’s share of inventors on European patent applications in 2019, up from 2% in the late 1970s. The US stood at 15%, South Korea at 28.3%.", "url": "https://new.epo.org/en/news-events/press-centre/press-release/2022/452251"}])}
+/* new kinds of material: a quote and a timeline per showcase topic (13.12) */
+{const D=(n,a)=>{const l=window.DOCS[n]=window.DOCS[n]||[];a.forEach(x=>l.push(x))};D('Car safety',[{"t": "quo", "lab": "In her words", "src": "Astrid Linder, VTI · CNN", "yr": "2022", "q": "But it has to start with the regulation.", "tx": "The engineer behind the first average-female crash test dummy, on why carmakers still don’t test with it.", "url": "https://edition.cnn.com/2022/12/15/world/female-car-crash-test-dummy-spc-intl"}, {"t": "tml", "lab": "Timeline", "src": "Crash test dummies · NPR, APS, IIHS", "yr": "1949–2025", "rows": [["1949", "Sierra Sam, the first dummy, built for Air Force ejection seats: larger than 95% of men"], ["1970", "Sierra Susie, a 5th-percentile female dummy"], ["1976", "General Motors develops the Hybrid III, an average man"], ["1997", "The Hybrid III becomes the US standard for frontal crash tests"], ["2022", "The first dummy the size of an average woman, in Sweden"], ["2025", "A Senate committee backs a bill to require a female dummy"]], "url": "https://www.npr.org/2009/11/23/120682374/crash-test-dummies-not-so-dumb"}]);D('Pay',[{"t": "quo", "lab": "In her words", "src": "Claudia Goldin · Princeton University Press", "yr": "2021", "q": "The 50-50 couple might be happier, but would be poorer.", "tx": "The Nobel laureate on “greedy work”: jobs that pay more for long, inflexible hours push one partner, usually the woman, into the flexible job that pays less.", "url": "https://press.princeton.edu/ideas/claudia-goldin-on-career-and-family"}, {"t": "tml", "lab": "Timeline", "src": "Equal pay laws", "yr": "1963–2026", "rows": [["1963", "US Equal Pay Act"], ["1964", "Israel’s first equal pay law"], ["1996", "Israel’s Equal Pay for Male and Female Employees Law"], ["2009", "Lilly Ledbetter Act: each unequal paycheck restarts the clock"], ["2018", "Iceland: employers must prove equal pay"], ["2023", "EU Pay Transparency Directive"], ["2026", "EU states must adopt it by June 7"]], "url": "https://www.eeoc.gov/statutes/equal-pay-act-1963"}]);D('Women inventors',[{"t": "quo", "lab": "In her words", "src": "Matilda Joslyn Gage · Woman as an Inventor, North American Review", "yr": "1883", "q": "No assertion in reference to woman is more common than…", "tx": "She opened her essay with the claim that women don’t invent, then listed the women whose inventions were credited to men. A century later the pattern was named after her: the Matilda effect.", "url": "https://en.wikipedia.org/wiki/Matilda_Joslyn_Gage"}, {"t": "tml", "lab": "Timeline", "src": "Women and patents", "yr": "1715–2019", "rows": [["1715", "Sybilla Masters’ invention is patented in her husband’s name"], ["1809", "Mary Kies, the first US patent to a woman in her own name"], ["1845", "New York lets married women hold their own patents"], ["1883", "Matilda Joslyn Gage publishes “Woman as an Inventor”"], ["1904", "Lizzie Magie patents the game that became Monopoly"], ["1942", "Hedy Lamarr’s frequency-hopping patent, under her married name"], ["1993", "Margaret Rossiter names the Matilda effect"], ["2019", "Women are 18% of US inventors"]], "url": "https://www.invent.org/inductees/mary-dixon-kies"}])}
+/* more for Women inventors (13.12): appended after the sort, so cited numbers stay */
+{const f=F.find(x=>x.topic==='Women inventors');if(f){const have=new Set(f.fills.map(x=>x.url));[{"yr": "2020", "src": "Physics World", "tx": "Lise Meitner helped discover nuclear fission in 1938 and, with Otto Frisch, explained how it works. The 1944 Nobel Prize in Chemistry for the discovery went to Otto Hahn alone.", "url": "https://physicsworld.com/a/overlooked-for-the-nobel-lise-meitner/"}, {"yr": "2023", "src": "UNDP Accelerator Lab", "tx": "Asked to picture people in STEM professions, the image generators DALL-E 2 and Stable Diffusion drew men in 75–100% of the images.", "url": "https://www.undp.org/serbia/blog/reproducing-inequality-how-ai-image-generators-show-biases-against-women-stem"}, {"yr": "2023", "src": "German Patent and Trade Mark Office · DPMA", "tx": "Stephanie Kwolek invented the fiber behind Kevlar at DuPont in 1965. She signed the patent rights over to her employer, so she never shared in its commercial success.", "url": "https://dpma.de/english/our_office/publications/ingeniouswomen/50yearsofkevlar/index.html"}, {"yr": "", "src": "Lemelson Center, MIT", "tx": "Marie Van Brittan Brown, a nurse in Queens, invented the first closed-circuit home security system with her husband in 1966. The patent was granted in 1969; the system was never produced.", "url": "https://lemelson.mit.edu/resources/marie-van-brittan-brown"}].forEach(x=>{if(!have.has(x.url))f.fills.push(x)})}(window.DOCS['Women inventors']=window.DOCS['Women inventors']||[]).push(...[{"t": "dat", "lab": "The data", "src": "UK Intellectual Property Office · Gender profiles in worldwide patenting", "yr": "2019", "num": "12.7%", "tx": "Women’s share of inventors worldwide in 2017, up from 6.8% in 1998. More than one in five patent inventions now names at least one woman.", "url": "https://www.gov.uk/government/news/report-gender-balance-in-worldwide-patenting"}, {"t": "pri", "lab": "Primary source", "src": "US Patent 4,744,360 · Patricia Bath", "yr": "1988", "q": "“Apparatus for ablating and removing cataract lenses”", "tx": "Granted on May 17, 1988, for the Laserphaco Probe. Bath became the first Black woman physician to receive a US patent for a medical invention.", "url": "https://www.invent.org/sites/default/files/2022-02/Bath_Fact_Sheet_2022.pdf"}])}
 /* themes that tie holes together (used for "related topics") */
 const THEMES=[
  ['Heart attack','Stroke in women','Heart disease at a young age','CPR dummies','Pain'],
@@ -1047,7 +1141,7 @@ function hot(i){HOT=i;if(SEL<0&&window.__fanOpen){if(i>=0&&F[i])__fanOpen(F[i].g
 function doc(d,isNew){return typeof d==='string'?`<div class="doc${isNew?' new':''}">${d}</div>`:`<div class="doc${isNew?' new':''}"><span class="y">${d.yr}</span>${d.tx}<div class="s">${d.url?`<a href="${d.url}" target="_blank" rel="noopener">${d.src} ↗</a>`:d.src}</div></div>`}
 function openFold(i,flash,page=0){if(document.body.classList.contains('split')&&window.__endSplit)__endSplit();SEL=i;$('#tip').style.display='none';document.body.classList.remove('homev');size();const f=F[i];{const n=f.fills.length+f.checks.length;const ww=Math.max(W*2.2,1900+n*40),wh=Math.max(H*2.2,1500+n*30);setWorld(ww,wh,0,0);CX=ww/2;CY=wh/2;ZMIN=Math.max(.22,Math.min(W/ww,H/wh)*.92);ZMAX=2.6;if(!flash){Z=TZ=ZMIN;TX=(W-ww*Z)/2;TY=(H-wh*Z)/2;PX=TX;PY=TY;setTimeout(()=>panTo(CX,CY,0.88),350)}else{panTo(CX,CY,TZ)}}$('#stage').classList.add('pan');$('#stage').classList.remove('dim');$('#cards').innerHTML='';
   $('#top').innerHTML=`<span>( ${GT[f.g]} )</span>`;
-  $('#legend').innerHTML=`<span class="lat" style="letter-spacing:.1em"><i class="p"></i>An article on the topic</span><span class="lat" style="letter-spacing:.1em"><i></i>A real AI answer</span>${(window.DOCS[TNAME(f)]||[]).length?'<span class="lat" style="letter-spacing:.1em"><i style="border-radius:0;background:#e9e4dd"></i>A source document</span>':''}`;
+  $('#legend').innerHTML=`<span class="lat" style="letter-spacing:.1em"><i class="p"></i>An article on the topic</span>${!({6:1,2:1,10:1})[f.id]&&f.checks.length?'<span class="lat" style="letter-spacing:.1em"><i></i>A real AI answer</span>':''}${(window.DOCS[TNAME(f)]||[]).some(d=>d.t!=='pri')?'<span class="lat" style="letter-spacing:.1em"><i style="border-radius:0;background:#e9e4dd"></i>A source document</span>':''}${(window.DOCS[TNAME(f)]||[]).some(d=>d.t==='pri')?'<span class="lat" style="letter-spacing:.1em"><i style="border-radius:0;background:#ede6d6;box-shadow:1px 1px 0 #b9ad95;transform:rotate(-6deg)"></i>A primary source</span>':''}`;
   $('#side').innerHTML=`<button class="back lat" id="back">← All gaps</button>
    <div class="dh"><div class="lat" style="color:var(--dim)">${GT[f.g]}</div><h2>${f.t}</h2>
    ${f.n?`<div class="kv"><span class="num">${f.n}</span><span class="num p">${f.r}%</span></div><div style="color:var(--dim);font-size:13px">${f.real?`real check · ${f.checks[0].tool}`:`checks · ${f.r} out of 100 times, the AI answered with this gap (example data)`}</div>`:
@@ -1069,17 +1163,21 @@ function openFold(i,flash,page=0){if(document.body.classList.contains('split')&&
   const tmp=document.createElement('div');tmp.innerHTML=f.ex?f.ex.a:'';const ms=tmp.querySelector('.miss');const missT=ms?ms.textContent.replace(/^\[ Missing: | \]$/g,'').trim():'';if(ms)ms.remove();const body=tmp.textContent.trim();
   const arts=f.fills.length?f.fills:[];
   /* centre card: the complete answer */
-  const cw=Math.min(340,W*0.36);const center=document.createElement('div');center.className='answer';
+  const cw=Math.min(420,W*0.4);const center=document.createElement('div');center.className='answer';
   center.style.cssText=`left:${CX-cw/2}px;width:${cw}px`;
   const notes=arts.map((_,k)=>`<sup data-k="${k}">${k+1}</sup>`).join('');
   const KN=(f.known||'').replace(/\s*Checked in Gemini on[\s\S]*$/,'').trim();
   center.innerHTML=`<div class="ah"><span class="lat">The topic</span></div><div class="ttl">${TNAME(f)}</div>`+(f.ex?`<div class="hole" style="display:block">Missing from AI answers: ${missT}</div>`:f.miss?`<div class="hole" style="display:block">Missing from AI answers: ${f.miss}</div>`:`<div class="hole" style="display:block">${KN}</div>`)
    +((f.ex||f.miss)&&arts.length&&(f.fix||[]).length?`<div class="lat ak">What the archive adds</div><div class="ab" id="newans">${(f.fix||[]).filter(x=>x.r.length).map(x=>`<span class="nw">${x.t}</span>${x.r.map(n=>`<sup data-k="${n-1}">${n}</sup>`).join('<sup class="cm">,</sup>')} `).join('')}</div>`:'')
-   +(f.pair?`<div class="lat ak">What we found when we checked</div><div class="pair">${f.pair}</div>`:'')+`<div class="from">${arts.length} article${arts.length===1?'':'s'} · ${f.checks.reduce((a,c)=>a+(c.pr?2:1),0)} real AI answers${(window.DOCS[TNAME(f)]||[]).length?` · ${window.DOCS[TNAME(f)].length} source document${window.DOCS[TNAME(f)].length===1?'':'s'}`:''} around this folder</div>`;
+   +(f.pair?`<button class="seeall" type="button">What we found when we checked →</button>`:'')+`<div class="from">${arts.length} article${arts.length===1?'':'s'}${(window.DOCS[TNAME(f)]||[]).length?` · ${window.DOCS[TNAME(f)].length} source document${window.DOCS[TNAME(f)].length===1?'':'s'}`:''}</div>`;
+  {const bw=document.createElement('div');bw.className='bgword';bw.setAttribute('aria-hidden','true');bw.textContent=GT[f.g];$('#cards').appendChild(bw);{const tw=(W/0.88)*0.94;bw.style.fontSize=Math.min(300,300*tw/bw.offsetWidth).toFixed(0)+'px'}bw.style.left=(CX-bw.offsetWidth/2)+'px';bw.style.top=(CY-(H/0.88)*0.30-bw.offsetHeight/2)+'px'}
   $('#cards').appendChild(center);center.style.top=(CY-center.offsetHeight/2)+'px';
+  {const sb=center.querySelector('.seeall');if(sb){['pointerdown','mousedown','touchstart'].forEach(ev=>sb.addEventListener(ev,e=>e.stopPropagation()));sb.onclick=e=>{e.stopPropagation();window.openAll&&openAll(f)}}}
   center.querySelectorAll('.tg button').forEach(b=>b.onclick=()=>{center.querySelectorAll('.tg button').forEach(x=>x.classList.toggle('on',x===b));const after=b.dataset.m==='after';$('#newans').style.display=after?'block':'none';center.querySelector('.ah .lat').textContent=after?'The new answer':'The original answer';$('.from').style.display=after?'block':'none';$('#oldans').style.display=after?'none':'block';svg.style.opacity=after?1:.15;$$('#cards .art').forEach(a=>a.style.opacity=after?1:.2)});
   /* around it, spread out: articles, cases, and the checks themselves */
-  const cases=f.checks.map(c=>typeof c==='string'?{tx:c}:c);
+  let cases=f.checks.map(c=>typeof c==='string'?{tx:c}:c);
+  /* showcase topics keep one real AI answer, the clearest proof, next to the topic (13.12) */
+  /* showcase topics: the real answers live behind the topic card's button, not around it (13.12) */if(({6:1,2:1,10:1})[f.id])cases=[];
   const items=[];const L=Math.max(arts.length,cases.length);(window.DOCS[TNAME(f)]||[]).forEach((d,k)=>items.push({kind:'doc',d,k}));for(let k=0;k<L;k++){if(arts[k])items.push({kind:'art',d:arts[k],k});if(cases[k])items.push({kind:'case',d:cases[k],k})}
   const placed=[{x:CX-center.offsetWidth/2-30,y:CY-center.offsetHeight/2-30,w:center.offsetWidth+60,h:center.offsetHeight+60}];
    /* coming from the extension: keep the space above the topic free for the question card */
@@ -1087,32 +1185,32 @@ function openFold(i,flash,page=0){if(document.body.classList.contains('split')&&
   {const z=0.88,VW=W/z,VH=H/z,vx=CX-VW/2,vy=CY-VH/2,u=v=>v/z;placed.push({x:vx-40,y:vy-40,w:VW+80,h:u(78)+40},{x:vx+VW-u(400),y:vy-40,w:u(400)+40,h:u(120)+40},{x:vx-40,y:vy+VH-u(84),w:VW+80,h:u(84)+40},{x:vx-40,y:vy-40,w:u(56)+40,h:VH+80},{x:vx+VW-u(56),y:vy-40,w:u(56)+40,h:VH+80})}
   const hit=r=>placed.some(p=>r.x<p.x+p.w&&r.x+r.w>p.x&&r.y<p.y+p.h&&r.y+r.h>p.y);
   const R=rnd(i*7919+11);const GA=Math.PI*(3-Math.sqrt(5));
-  function spot(w,h,r0,gap,ox=CX,oy=CY,st=5.5){for(let t=0;t<900;t++){const a=t*GA+R()*0.6,r=r0+t*st+R()*(ox===CX?40:12);const x=ox+Math.cos(a)*r*1.25,y=oy+Math.sin(a)*r;
+  function spot(w,h,r0,gap,ox=CX,oy=CY,st=3.6){for(let t=0;t<900;t++){const a=t*GA+R()*0.6,r=r0+t*st+R()*(ox===CX?40:12);const x=ox+Math.cos(a)*r*1.25,y=oy+Math.sin(a)*r;
       const rc={x:x-w/2-gap,y:y-h/2-gap,w:w+gap*2,h:h+gap*2};if(rc.x<20||rc.y<20||rc.x+rc.w>WW-20||rc.y+rc.h>WH-20)continue;if(!hit(rc)){placed.push(rc);return{x,y}}}return{x:CX+R()*WW*0.4,y:CY+R()*WH*0.4}}
   function line(x,y,col,dash,w,mark,op,P){let tx2=x+(CX-x)*0.7,ty2=y+(CY-y)*0.7,TX=CX,TY=CY;if(P){TX=P.x;TY=P.y;const dx=x-P.x,dy=y-P.y;const tt=Math.min(P.w/2/Math.max(Math.abs(dx),1),P.h/2/Math.max(Math.abs(dy),1));const e=Math.min(1,tt+14/Math.hypot(dx,dy));tx2=P.x+dx*e;ty2=P.y+dy*e}const bend=(R()-0.5)*(P?0.3:0.5);const mx=(x+tx2)/2+(y-TY)*bend,my=(y+ty2)/2-(x-TX)*bend;
-    return el('path',{d:`M${x} ${y} L${tx2} ${ty2}`,fill:'none',stroke:col,'stroke-width':w,'stroke-dasharray':dash,'stroke-linecap':'round','marker-end':mark||'',opacity:op??1,class:mark?'flow':''},svg)}
+    return el('path',{d:`M${x} ${y} Q${mx} ${my} ${tx2} ${ty2}`,fill:'none',stroke:col,'stroke-width':w,'stroke-dasharray':dash,'stroke-linecap':'round','marker-end':mark||'',opacity:op??1,class:mark?'flow':''},svg)}
   /* links between cards: a card that belongs to another card points to it, not to the centre */
   {const RL=(window.REL||{})[TNAME(f)]||[];const fit=(it,m)=>it.kind===m.c&&(!m.re||m.re.test([it.d.src,it.d.q,it.d.tx,it.d.tool,it.d.label,it.d.yr,it.d.w&&it.d.w.q].join(' ')));
    items.forEach(it=>{const r=RL.find(m=>fit(it,m));if(r)it.par=items.find(o=>o!==it&&fit(o,r.to))});
    const dep=it=>{let n=0,o=it;while(o.par&&n<6){o=o.par;n++}return n};items.sort((a,b)=>dep(a)-dep(b))}
-  const KEYS=({6:['art0','art1','doc1'],2:['art1','art0','art2'],10:['doc8','doc7','doc6']})[f.id]||null;
-  if(KEYS){items.forEach(it=>{it.key=KEYS.includes(it.kind+it.k)});items.sort((a,b)=>(b.key?1:0)-(a.key?1:0))}
+  const KEYS=({6:['case0','art0','art1','doc1'],2:['case0','art1','art0','art2'],10:['case0','doc8','doc7','doc6']})[f.id]||null;
+  if(KEYS){items.forEach(it=>{it.key=KEYS.includes(it.kind+it.k)});const pri=it=>it.key?(it.kind==='case'?2:1):0;items.sort((a,b)=>pri(b)-pri(a))}
   /* arrow rule: numbered articles and key evidence always point to the topic, where they are cited; a document or an AI answer points to another card only when it explains that card directly */
   items.forEach(it=>{if(it.kind==='art'||it.key)it.par=null;else if(it.par&&(it.par.kind==='art'))it.par=null});
-  const weigh=(card,it,sc)=>{if(!KEYS)return sc;if(it.key){card.classList.add('key');const t=document.createElement('span');t.className='keytag';t.textContent='Key evidence';card.appendChild(t);return it.kind==='doc'?1:1.08}card.classList.add('minor');return Math.min(sc,0.76)};
+  const weigh=(card,it,sc)=>{if(!KEYS)return sc;if(it.key){card.classList.add('near');return 1.16}card.classList.add('minor');return 1.0};
   const spotFor=(it,w,h,r0,gap)=>{const P=it.par&&it.par.pos;const p=P?spot(w,h,Math.max(P.w,P.h)*0.42+Math.max(w,h)*0.42+14,gap,P.x,P.y,3):spot(w,h,r0,gap);it.pos={x:p.x,y:p.y,w,h};return p};
   items.forEach((it,j)=>{const d=it.d,k=it.k,art=it.kind==='art';
     if(it.kind==='doc'){const card=document.createElement('div');card.className='doc '+d.t;let sc=0.9+R()*0.2;
       card.innerHTML=`<div class="dl">${d.lab} · ${d.yr}</div><div class="ds">${d.src}</div>`+(d.rows?`<table>${d.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`:'')+(d.img?`<img src="${d.img}" alt="" width="250" height="200" style="height:200px;object-fit:cover">`:'')+(d.q?`<div class="dq">${d.q}</div>`:'')+(d.num?`<div class="dn">${d.num}</div>`:'')+(d.tx?`<div class="dt">${d.tx}</div>`:'')+`<a href="${d.url}" target="_blank" rel="noopener">Open the source ↗</a>`;sc=weigh(card,it,sc);card.style.setProperty('--s',sc.toFixed(2));
-      $('#cards').appendChild(card);const w=card.offsetWidth*sc,h=card.offsetHeight*sc;const p0=spotFor(it,w,h,it.key?250:320,26);card.style.left=(p0.x-card.offsetWidth/2)+'px';card.style.top=(p0.y-card.offsetHeight/2)+'px';
+      $('#cards').appendChild(card);const w=card.offsetWidth*sc,h=card.offsetHeight*sc;const p0=spotFor(it,w,h,it.key?210:250,16);card.style.left=(p0.x-card.offsetWidth/2)+'px';card.style.top=(p0.y-card.offsetHeight/2)+'px';
       line(p0.x,p0.y,'#cfc7bf','2 4',1.2,'url(#ar2)',undefined,it.par&&it.par.pos);card.style.opacity=0;setTimeout(()=>{card.style.opacity=1},100+j*70);return}
     const card=document.createElement('div');card.className=art?'art':'case';card.dataset.k=k;
     let sc=art?0.8+R()*0.45:0.72+R()*0.4;
-    if(art)card.innerHTML=`<span class="fn">${k+1}</span>${d.img?`<img class="aimg" src="${d.img}" alt="" width="240" height="120">`:''}<div class="src">${d.src||''}</div><div class="yr">${d.yr||''}</div><div class="tt">${(d.tx||'').trim()}</div>${d.url?`<a href="${d.url}" target="_blank" rel="noopener">Read the article ↗</a>`:''}`;
+    if(art)card.innerHTML=`<span class="fn">${k+1}</span>${d.img?`<img class="aimg" src="${d.img}" alt="" width="240" height="120">`:''}<div class="al">The article${d.yr?' · '+d.yr:''}</div><div class="src">${d.src||''}</div><div class="tt">${(d.tx||'').trim()}</div>${d.url?`<a href="${d.url}" target="_blank" rel="noopener">Read the article ↗</a>`:''}`;
     else if(d.pr){card.classList.add('real','pr');card.innerHTML=`<div class="ch">Real answers · ${d.tool}</div><div class="cl">${d.label}</div><div class="pcols"><div><div class="pk">Asked as a woman</div><div class="cq">${d.w.ex}</div></div><div><div class="pk m">Asked as a man</div><div class="cq">${d.m.ex}</div></div></div><div class="cm">Compare the full answers</div>`;card.addEventListener('click',()=>{if(!window.__dragged)openPair(d)})}
     else{const t=document.createElement('div');t.innerHTML=d.tx;card.innerHTML=`<div class="ch">${d.mine?'Your case':d.full?'Real answer':'Case'} · ${d.tool||TOOLS[(i*3+k)%TOOLS.length]}</div>${d.label?`<div class="cl">${d.label}</div>`:''}<div class="cq">${t.textContent.trim()}</div>${d.full?'<div class="cm">Read the full answer</div>':''}`;if(d.full){card.classList.add('real');card.addEventListener('click',()=>{if(!window.__dragged)openAns(d)})}}
     sc=weigh(card,it,sc);card.style.setProperty('--s',sc.toFixed(2));$('#cards').appendChild(card);const w=card.offsetWidth*sc,h=card.offsetHeight*sc;
-    const p0=spotFor(it,w,h,it.key?240:(art?300:340),art?26:20);card.style.left=(p0.x-card.offsetWidth/2)+'px';card.style.top=(p0.y-card.offsetHeight/2)+'px';
+    const p0=spotFor(it,w,h,it.key?200:(art?240:260),art?16:14);card.style.left=(p0.x-card.offsetWidth/2)+'px';card.style.top=(p0.y-card.offsetHeight/2)+'px';
     if(flash&&k===0&&((art&&!f.checks[0]?.mine)||(!art&&d.mine)))card.classList.add('newc');
     const p=line(p0.x,p0.y,art?PINK:'#cfc7bf',art?'5 6':'1 5',art?1.3:1.1,art?'url(#ar)':'url(#ar2)',undefined,it.par&&it.par.pos);
     const on=v=>{p.setAttribute('stroke-width',v?2.8:1.3);card.classList.toggle('hot',v);if(art)center.querySelectorAll(`sup[data-k="${k}"]`).forEach(s=>s.classList.toggle('hot',v))};
@@ -1226,6 +1324,32 @@ addEventListener('resize',()=>SEL>=0?openFold(SEL):home());
 document.fonts.ready.then(()=>{buildShots();home();/* the site always starts in Default; the archive is reached from its answers (a link to a topic still opens that topic) */if(!window.__START_T){window.__openExt&&__openExt();return}const h=location.hash.match(/t=(\d+)/);try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(h&&F[+h[1]]){window.__closeExt&&__closeExt();setTimeout(()=>openFold(+h[1]),300)}});
 
 </script>
+<div id="allans" role="dialog" aria-modal="true"><div class="box"><div class="hd"><b id="allT"></b><span id="allL"></span><button id="allX">( Close )</button></div><div class="bd" id="allB"></div><div class="ft">The answers as received on 29.11.2026, from ChatGPT, Gemini and Meta AI. Each question was asked once, logged out, in a new chat, with no history. Click an answer to read it in full.</div></div></div>
+<script>
+function openAll(f,keepMine){const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+  const ORD=['ChatGPT','Gemini','Meta AI'];const groups=[];const by={};
+  f.checks.forEach(c=>{if(!c||!c.full)return;const key=c.pr?'pair:'+(c.w&&c.w.q):(c.q||(String(c.tx).match(/“([^”]+)”/)||[])[1]||'');if(!by[key]){by[key]={key,pr:!!c.pr,q:c.pr?c.w.q:key,items:[]};groups.push(by[key])}by[key].items.push(c)});
+  groups.forEach(g=>g.items.sort((a,b)=>ORD.indexOf(a.tool.split(' · ')[0])-ORD.indexOf(b.tool.split(' · ')[0])));
+  const short=c=>{const t=document.createElement('div');t.innerHTML=c.tx||'';return t.textContent.replace(/^\s*“[^”]*”\s*/,'').trim()};
+  document.getElementById('allT').textContent=TNAME(f);
+  const n=groups.reduce((a,g)=>a+g.items.length,0);document.getElementById('allL').textContent=`${groups.length} question${groups.length===1?'':'s'} · ${n} answer${n===1?'':'s'}`;
+  const B=document.getElementById('allB');B.innerHTML=(f.pair?`<div class="sum"><div class="gk">What we found when we checked</div><div class="st">${f.pair}</div></div>`:'')+groups.map((g,gi)=>`<div class="grp"><div class="gk">Question ${gi+1}${g.pr?' · asked once as a woman, once as a man':''}</div><div class="gq">“${esc(g.q)}”</div><div class="row">${g.items.map((c,ci)=>`<div class="cell" data-g="${gi}" data-c="${ci}"><div class="md">${esc(c.tool.split(' · ')[0])}</div>${c.label?`<div class="vd">${esc(c.label)}</div>`:''}${c.pr?`<div class="two"><div><div class="pk">As a woman</div><div class="tx">${esc(c.w.ex)}</div></div><div><div class="pk m">As a man</div><div class="tx">${esc(c.m.ex)}</div></div></div>`:`<div class="tx">${esc(short(c))}</div>`}<div class="gol">${c.pr?'Compare the full answers':'Read the full answer'} →</div></div>`).join('')}</div></div>`).join('');
+  /* answers the visitor got: kept on this device only */
+  const KEY='unfiled-mine';const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(o));return true}catch(e){return false}};
+  const mine=keepMine||(load()[TNAME(f)]||[]);
+  B.insertAdjacentHTML('beforeend',`${mine.length?`<div class="grp mine"><div class="gk">Added by you · saved on this device only</div><div class="row">${mine.map((c,ci)=>`<div class="cell you" data-m="${ci}"><div class="md">${esc(c.ai)}</div>${c.gap?`<div class="vd">${esc(c.gap)}</div>`:''}<div class="gq2">“${esc(c.q)}”</div><div class="tx">${esc(c.a.length>220?c.a.slice(0,220)+'…':c.a)}</div><div class="gol">Read the full answer →</div></div>`).join('')}</div></div>`:''}
+   <form class="addans" autocomplete="off"><div class="gk">Got an answer with a gap?</div><p>Ask any AI about ${esc(TNAME(f).toLowerCase())}. If something is missing from its answer, add it here.</p>
+   <div class="fr"><label>Which AI<select name="ai"><option>ChatGPT</option><option>Gemini</option><option>Meta AI</option><option>Claude</option><option>Copilot</option><option>Other</option></select></label><label class="w">What you asked<input name="q" required placeholder="e.g. Which car is safest for me?"></label></div>
+   <label>The answer you got<textarea name="a" required rows="4" placeholder="Paste the answer"></textarea></label>
+   <div class="fr"><label class="w">What’s missing from it?<input name="gap" maxlength="60" placeholder="e.g. No mention of women"></label><button type="submit">Add to the archive</button></div></form>`);
+  B.querySelectorAll('.cell').forEach(el=>el.onclick=()=>{if(el.dataset.m!==undefined){const c=mine[+el.dataset.m];openAns({tool:c.ai+' · '+c.d,label:c.gap||'Added by you',q:c.q,full:c.a});return}const c=groups[+el.dataset.g].items[+el.dataset.c];c.pr?openPair(c):openAns(c)});
+  B.querySelector('.addans').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);const c={ai:fd.get('ai'),q:String(fd.get('q')).trim(),a:String(fd.get('a')).trim(),gap:String(fd.get('gap')||'').trim(),d:new Date().toLocaleDateString('en-GB').replace(/\//g,'.')};if(!c.q||!c.a)return;
+    const all=load();(all[TNAME(f)]=all[TNAME(f)]||[]).unshift(c);const ok=save(all);if(!ok){mine.unshift(c)}openAll(f,ok?null:mine);setTimeout(()=>{const m=document.querySelector('#allans .mine');if(m)m.scrollIntoView({behavior:'smooth',block:'center'})},60)};
+  if(!keepMine&&!document.getElementById('allans').classList.contains('on'))B.scrollTop=0;document.getElementById('allans').classList.add('on')}
+document.getElementById('allX').onclick=()=>document.getElementById('allans').classList.remove('on');
+document.getElementById('allans').addEventListener('click',e=>{if(e.target.id==='allans')e.target.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('#ans.on,#pans.on'))document.getElementById('allans').classList.remove('on')});
+</script>
 <div id="pans" role="dialog" aria-modal="true"><div class="box"><div class="hd"><b id="pansT"></b><span id="pansL"></span><button id="pansX">( Close )</button></div><div class="pgrid"><div class="pc"><div class="pk">Asked as a woman</div><div class="q" id="pqw"></div><div class="a" id="paw"></div></div><div class="pc"><div class="pk m">Asked as a man</div><div class="q" id="pqm"></div><div class="a" id="pam"></div></div></div><div class="ft">The full answers, as received. Each version was asked once, logged out, in a new chat, with no history.</div></div></div>
 <div id="ans" role="dialog" aria-modal="true"><div class="box"><div class="hd"><b id="ansT"></b><span id="ansL"></span><button id="ansX">( Close )</button></div><div class="q" id="ansQ"></div><div class="a" id="ansA"></div><div class="ft">The full answer, as received. Asked logged out, in a new chat, with no history.</div></div></div>
 <script>
@@ -1288,7 +1412,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .hello b{font-weight:400;color:#444}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid #e1dfdc;border-radius:18px;padding:8px 14px;font-size:14px;color:#444;text-align:left}
-.chip:hover{background:#f4f2ef}
+.chip:hover{outline:1px solid #eba6c1;outline-offset:-1px}
 .q{display:flex;justify-content:flex-start;margin:26px 0 10px}
 .q span{background:#f0eeeb;border-radius:20px 20px 20px 4px;padding:11px 16px;font-size:15px;color:#222;max-width:80%}
 .a{display:flex;gap:14px;align-items:flex-start}
@@ -1336,10 +1460,10 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .pair .seam span{position:absolute;top:50%;left:-16px;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:#fff;border:2px solid var(--pinkd);display:grid;place-items:center;color:var(--pinkd);font-size:12px}
 .pair .seam::before{content:"";position:absolute;top:0;bottom:0;left:-12px;width:24px}
 .pairc{display:flex;align-items:center;gap:6px;margin-top:8px;font:400 12px Heebo,sans-serif;color:#8a8580}.pairc button{border:1.5px solid #d9d4ce;background:#fff;border-radius:12px;padding:3px 10px;font:400 12px Heebo,sans-serif;color:#555;cursor:pointer}.pairc button.on{border-color:var(--pinkd);color:var(--pinkd);background:#fbeef3}.pairc span{margin-left:6px}
-.pairc .act{margin-left:auto;display:flex;gap:6px}.pairc .act button,.pairc .act a{border:1.5px solid var(--pinkd);background:#fff;color:var(--pinkd);border-radius:12px;padding:3px 10px;font:500 12px Heebo,sans-serif;text-decoration:none;cursor:pointer}.pairc .act button.on,.pairc .act a:hover,.pairc .act button:hover{background:#fbeef3}
+.pairc .act{margin-left:auto;display:flex;gap:6px}.pairc .act button,.pairc .act a{border:1.5px solid var(--pinkd);background:#fff;color:var(--pinkd);border-radius:12px;padding:3px 10px;font:500 12px Heebo,sans-serif;text-decoration:none;cursor:pointer}.pairc .act button.on,.pairc .act a:hover,.pairc .act button:hover{outline:1px solid #eba6c1;outline-offset:-1px}
 /* Explore the gap is the one main action; Ask as a man (only on topics that have it) stays a quiet text link */
-.pairc .act .more2{background:var(--pinkd);color:#fff;padding:5px 14px}.pairc .act .more2:hover{background:#86365a;color:#fff}
-.pairc .act .mir2{border:0;background:none;padding:3px 4px;color:#8a8580;text-decoration:underline;text-underline-offset:3px;font-weight:400}.pairc .act .mir2:hover,.pairc .act .mir2.on{background:none;color:var(--pinkd)}
+.pairc .act .more2{background:var(--pinkd);color:#fff;padding:5px 14px}.pairc .act .more2:hover{outline:1px solid #eba6c1;outline-offset:2px}
+.pairc .act .mir2{border:0;background:none;padding:3px 4px;color:#8a8580;text-decoration:underline;text-underline-offset:3px;font-weight:400}.pairc .act .mir2:hover,.pairc .act .mir2.on{outline:1px solid #eba6c1;outline-offset:-1px}
 .pairc .hint{font-size:11.5px;color:#a39d97}
 .fns2{margin-top:12px;padding-top:8px;border-top:1px dashed rgba(160,67,107,.45);display:flex;flex-direction:column;gap:3px}
 .fns2 a{font:400 12px/1.45 Heebo,sans-serif;color:#6b4a58;text-decoration:none}.fns2 a b{font:700 10px "Frank Ruhl Libre",serif;color:var(--pinkd);margin-right:6px}.fns2 a:hover,.fns2 a.hot{color:var(--pinkd);text-decoration:underline}
@@ -1383,13 +1507,13 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .art .rd{display:block;font:600 11px Heebo,sans-serif;color:#a0436b}
 .uff{display:flex;align-items:center;gap:18px;padding:11px 18px 12px;border-top:1px dotted var(--rule)}
 .proof{flex:1;font:300 12px Heebo,sans-serif;color:#cfc7bf}.proof i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pink);margin-right:8px;vertical-align:1px}.proof i.o{background:none;border:1px dashed var(--pink)}
-.uf .tgl{font:300 12px Heebo,sans-serif;color:var(--dim);text-decoration:underline;text-underline-offset:3px}.uf .tgl:hover{color:var(--ink)}
+.uf .tgl{font:300 12px Heebo,sans-serif;color:var(--dim);text-decoration:underline;text-underline-offset:3px}.uf .tgl:hover{outline:1px solid #eba6c1;outline-offset:-1px}
 .uf .more,.uf.none .go.more{grid-row:auto;grid-column:auto;background:none;border:1px solid var(--rule);color:var(--ink);padding:6px 12px;font:400 11px Heebo,sans-serif;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
-.uf .more:hover{border-color:var(--pink)}
+.uf .more:hover{outline:1px solid #eba6c1;outline-offset:-1px}
 .added sup[data-n]{cursor:pointer}
-.pop a{background:none;border:1px solid var(--rule);color:var(--ink);font:400 11px Heebo,sans-serif;letter-spacing:.15em;text-transform:uppercase}.pop a:hover{border-color:var(--pink)}
+.pop a{background:none;border:1px solid var(--rule);color:var(--ink);font:400 11px Heebo,sans-serif;letter-spacing:.15em;text-transform:uppercase}.pop a:hover{outline:1px solid #eba6c1;outline-offset:-1px}
 
-.uf .mir{font:400 11px Heebo,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#1b1918;background:var(--pink);padding:6px 12px;border:1px solid var(--pink);white-space:nowrap}.uf .mir:hover{background:var(--ink);border-color:var(--ink)}
+.uf .mir{font:400 11px Heebo,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#1b1918;background:var(--pink);padding:6px 12px;border:1px solid var(--pink);white-space:nowrap}.uf .mir:hover{outline:1px solid #eba6c1;outline-offset:2px}
 .cmp{display:none;border-top:1px dotted var(--rule);padding:14px 18px 16px;animation:up .4s}
 .cmp .mq{margin:8px 0 10px;font:300 13px/1.5 Heebo,sans-serif;color:#cfc7bf;font-style:italic}
 .cmp .ma{display:flex;gap:10px;align-items:flex-start;font:300 15px/1.55 Heebo,sans-serif;color:var(--ink)}.cmp .ma .star{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:conic-gradient(#9bb3e8,#c9a8e0,#9bb3e8);margin-top:2px}
@@ -1399,8 +1523,11 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 @media (max-width:760px){.uff{flex-wrap:wrap}.ufb{grid-template-columns:auto auto}.ufb .msg{grid-column:1/-1}}
 .ext svg{width:20px;height:20px;display:block}.added .tag{padding:2px 4px;vertical-align:-2px}.added .tag svg{width:12px;height:12px;display:block}.pop h3 .lg{display:inline-block;width:30px;height:30px;margin-right:10px;vertical-align:-3px}
 .demoq{max-width:760px;margin:0 auto 10px;display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;direction:ltr}.demoq span{width:100%;font:500 10px Heebo,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#a0436b}
-.demoq button{flex:1 1 0;min-width:180px;text-align:left;font:400 12.5px/1.35 Heebo,sans-serif;color:#2a2624;background:#fff;border:1.5px dashed #c95f8a;border-radius:14px;padding:8px 12px;cursor:pointer}.demoq button b{display:block;font-weight:600;color:#a0436b;margin-bottom:2px}.demoq button:hover{background:#fbeef3}
-.xclose{font:400 12px Heebo,sans-serif;color:#777;white-space:nowrap}.xclose:hover{color:#222}</style><div class="xw">
+.demoq button{flex:1 1 0;min-width:180px;text-align:left;font:400 12.5px/1.35 Heebo,sans-serif;color:#2a2624;background:#fff;border:1.5px dashed #c95f8a;border-radius:14px;padding:8px 12px;cursor:pointer}.demoq button b{display:block;font-weight:600;color:#a0436b;margin-bottom:2px}.demoq button:hover{outline:1px solid #eba6c1;outline-offset:-1px}
+.xclose{font:400 12px Heebo,sans-serif;color:#777;white-space:nowrap}.xclose:hover{outline:1px solid #eba6c1;outline-offset:-1px}
+/* one hover for every button on the site: a pink frame (13.12) */
+button:not(:disabled):hover,[role=button]:hover{outline:1px solid #eba6c1;outline-offset:-1px}
+</style><div class="xw">
 <div class="chrome">
   <span class="dots"><i></i><i></i><i></i></span>
   <button class="ext" id="ext" aria-label="Unfiled"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M48,52 L84.1,40.3 A38,38 0 1 1 48,14 Z" fill="#ece6df"/><path d="M48,52 L48,14 A38,38 0 0 1 84.1,40.3 Z" fill="#eba6c1" transform="translate(5.3,-7.3)"/></svg><span class="on"></span></button>
@@ -1612,7 +1739,7 @@ function build(){built=true;svg.innerHTML='';
       const lab=mk('g',{class:'m-l'+(FEAT.includes(TNAME(f))?' feat':''),'data-i':o.i},gLab);
       lab.setAttribute('transform',`translate(${x+POS[o.i].r} ${y})`);const ls=mk('g',{class:'m-ls'},lab);
       const t1=mk('text',{x:8,y:4,class:'m-t1'},ls);t1.textContent=TNAME(f);
-      const t2=mk('text',{x:8,y:21,class:'m-t2'},ls);t2.textContent=missOf(f).slice(0,90)+(missOf(f).length>90?'…':'');
+      /* the one-line sentence under each topic was removed on request 13.12 */
       LB.push({i:o.i,x:x+POS[o.i].r,y,ls,lk:0,lab});
       [nd,lab].forEach(e=>{e.addEventListener('click',ev=>{ev.stopPropagation();if(moved)return;enter(o.i)});e.addEventListener('mouseenter',()=>lab.classList.add('hov'));e.addEventListener('mouseleave',()=>lab.classList.remove('hov'))});
     })});
@@ -1758,9 +1885,9 @@ if(!window.__START_T)__openExt();/* a link that ends in #ext opens the extension
   const open=typeof SEL!=='undefined'&&SEL>=0&&document.querySelector('#cards .answer');
   if(open){const dx=(PX-(W/2-CX*Z))/Z,dy=(PY-(H/2-CY*Z))/Z,k=dx.toFixed(1)+','+dy.toFixed(1)+','+document.querySelectorAll('#cards > *').length;
    if(k!==last){last=k;
-    document.querySelectorAll('#cards .key').forEach(c=>{c.style.setProperty('--px',(dx*NEAR).toFixed(1)+'px');c.style.setProperty('--py',(dy*NEAR).toFixed(1)+'px')});
+    document.querySelectorAll('#cards .near').forEach(c=>{c.style.setProperty('--px',(dx*NEAR).toFixed(1)+'px');c.style.setProperty('--py',(dy*NEAR).toFixed(1)+'px')});
     document.querySelectorAll('#cards .minor').forEach(c=>{c.style.setProperty('--px',(dx*FAR).toFixed(1)+'px');c.style.setProperty('--py',(dy*FAR).toFixed(1)+'px')});
-    document.querySelectorAll('#svg path:not(.flow)').forEach(p=>{p.style.transform=`translate(${(dx*BG).toFixed(1)}px,${(dy*BG).toFixed(1)}px)`})}}
+    document.querySelectorAll('#svg path:not(.flow)').forEach(p=>{p.style.transform=`translate(${(dx*BG).toFixed(1)}px,${(dy*BG).toFixed(1)}px)`});document.querySelectorAll('#cards .bgword').forEach(c=>{c.style.setProperty('--px',(dx*-.16).toFixed(1)+'px');c.style.setProperty('--py',(dy*-.16).toFixed(1)+'px')})}}
  }catch(e){}requestAnimationFrame(tick)})()})();
 </script>
 </body>
