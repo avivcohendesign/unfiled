@@ -494,6 +494,7 @@ body:not(.homev):not(.mapon) #vsw{display:none}
 .pairc .act .mir2.on{background:none;color:var(--pinkd)}.pairc .act button.on{background:#fbeef3}
 /* one hover for every button on the site: a pink frame (13.12) */
 button:not(:disabled):hover,[role=button]:hover{outline:1px solid #eba6c1;outline-offset:-1px}
+.wmi{width:.92em;height:.92em;vertical-align:-.1em;margin-right:.3em;overflow:visible;flex:none}.brand h1.wm{font-weight:500;font-size:64px;letter-spacing:-.015em;display:flex;align-items:center}.brand h1.wm .wmi{width:.8em;height:.8em;margin-right:.22em}.m-brand{font-weight:500!important;display:inline-flex;align-items:center}.brand{font-weight:500!important}
 </style>
 </head>
 <body>
@@ -998,7 +999,7 @@ function panTo(x,y,z){if(z)TZ=z;TX=W/2-x*TZ;TY=H/2-y*TZ;clampT()}
 function size(){const r=$('#stage').getBoundingClientRect();W=r.width;H=r.height;CX=W/2;CY=H/2+22}
 /* ---------- sidebar ---------- */
 function sideList(){
-  $('#side').innerHTML=`<div class="brand"><h1><span>UNFI</span><span class="gh">LED</span></h1>
+  $('#side').innerHTML=`<div class="brand"><h1 class="wm"><svg class="wmi" viewBox="0 0 100 100" aria-hidden="true"><path d="M48,52 L84.1,40.3 A38,38 0 1 1 48,14 Z" fill="currentColor"/><path d="M48,52 L48,14 A38,38 0 0 1 84.1,40.3 Z" fill="#eba6c1" transform="translate(5.3,-7.3)"/></svg>Unfiled</h1>
    <p>An archive of the gaps in AI answers. Every dot is a check a woman filed. Pink marks what’s missing.</p></div>
    <div class="scroll"><div class="mlabel lat">checked</div>
    ${ORDER.filter(f=>f.n).map(f=>`<button class="it" data-i="${f.id}"><span class="t">${f.t}</span><span class="n">${f.n.toLocaleString('en-US')}</span></button>`).join('')}
@@ -1403,7 +1404,7 @@ document.getElementById('pans').addEventListener('click',e=>{if(e.target.id==='p
 <div id="vsw" data-on="index" role="group" aria-label="Archive view"><button data-to="index">Index</button><button data-to="map">Map</button></div>
 <button class="tomap" id="tomapF" data-openmap>( Zoom out to the map )</button>
 <div id="mapv" aria-label="The map of the archive"><svg id="mapsvg"></svg>
-  <div class="m-head"><span class="m-brand">UNFI<span>LED</span></span><span class="m-lat">The map</span><span class="m-lat m-lev" id="mlev"></span></div>
+  <div class="m-head"><span class="m-brand"><svg class="wmi" viewBox="0 0 100 100" aria-hidden="true"><path d="M48,52 L84.1,40.3 A38,38 0 1 1 48,14 Z" fill="currentColor"/><path d="M48,52 L48,14 A38,38 0 0 1 84.1,40.3 Z" fill="#eba6c1" transform="translate(5.3,-7.3)"/></svg>Unfiled</span><span class="m-lat">The map</span><span class="m-lat m-lev" id="mlev"></span></div>
   <button class="m-index" id="mindex">( Index of topics )</button>
   <div class="m-zoom"><button id="mzin" aria-label="Zoom in">+</button><button id="mzout" aria-label="Zoom out">−</button></div>
   <div class="m-hint">Scroll or pinch to zoom · drag to wander · zoom into a topic to open its folder</div>
@@ -1564,6 +1565,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 button:not(:disabled):hover,[role=button]:hover{outline:1px solid #eba6c1;outline-offset:-1px}
 .scan2{display:flex;align-items:center;gap:12px;margin:16px 0 4px 40px;font:500 10px Heebo,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8a8580;transition:opacity .35s}.scan2.out{opacity:0}.scan2 svg{width:34px;height:34px;overflow:visible}.scan2 .rot{transform-origin:48px 52px;animation:sc2rot 3.2s cubic-bezier(.6,0,.4,1) infinite}.scan2 .pk{animation:sc2pk 1.6s cubic-bezier(.5,0,.3,1) infinite}@keyframes sc2pk{0%,100%{transform:translate(0,0)}45%,60%{transform:translate(7px,-9.5px)}}@keyframes sc2rot{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}.scan2 .lat{animation:sc2fade 1.6s ease-in-out infinite}@keyframes sc2fade{0%,100%{opacity:.55}50%{opacity:1}}
 .pair .fil .pairc.infil{margin-top:18px;justify-content:flex-end}.pairc:empty{display:none}
+.wmi{width:.92em;height:.92em;vertical-align:-.1em;margin-right:.3em;overflow:visible;flex:none}.brand h1.wm{font-weight:500;font-size:64px;letter-spacing:-.015em;display:flex;align-items:center}.brand h1.wm .wmi{width:.8em;height:.8em;margin-right:.22em}.m-brand{font-weight:500!important;display:inline-flex;align-items:center}.brand{font-weight:500!important}
 </style><div class="xw">
 <div class="chrome">
   <span class="dots"><i></i><i></i><i></i></span>
@@ -1572,8 +1574,8 @@ button:not(:disabled):hover,[role=button]:hover{outline:1px solid #eba6c1;outlin
   <button class="xclose" data-close>( Open the archive )</button>
 </div>
 <div class="pop" id="pop">
-  <h3><span class="lg" style="-webkit-text-stroke:0"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M48,52 L84.1,40.3 A38,38 0 1 1 48,14 Z" fill="#ece6df"/><path d="M48,52 L48,14 A38,38 0 0 1 84.1,40.3 Z" fill="#eba6c1" transform="translate(5.3,-7.3)"/></svg></span>UNFI<span>LED</span></h3>
-  <p>The extension is on. Every answer is checked against the archive. When women are missing, you see what’s missing and what the archive already knows. When the answer already includes women, it says so.</p>
+  <h3><span class="lg" style="-webkit-text-stroke:0"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M48,52 L84.1,40.3 A38,38 0 1 1 48,14 Z" fill="#ece6df"/><path d="M48,52 L48,14 A38,38 0 0 1 84.1,40.3 Z" fill="#eba6c1" transform="translate(5.3,-7.3)"/></svg></span>Unfiled</h3>
+  <p>The extension is on. It checks every answer against the archive. When an answer leaves women out, a short warning appears beside it, and the full story is one click away in the archive. When the answer already includes women, it says so.</p>
   <div><span class="num" id="pn"></span> <span style="font-size:13px;color:#cfc7bf" id="pnl">topics in the archive</span></div>
   <a href="#" data-close>Open the archive</a>
 </div>
@@ -1679,14 +1681,14 @@ async function send(){const q=$('#inp').value.trim();if(!q||busy)return;busy=tru
     $('#ext').classList.remove('ping');void $('#ext').offsetWidth;$('#ext').classList.add('ping');
   }else if(t){
     uf.className='uf ok';const nog=/no result|no clear gap/.test(t.note);
-    uf.innerHTML=`<header class="ufh"><span class="brand">UNFI<span>LED</span></span><span class="lat">${GT[t.g]} · ${esc(t.name)}</span></header>
+    uf.innerHTML=`<header class="ufh"><span class="brand"><svg class="wmi" viewBox="0 0 100 100" aria-hidden="true"><path d="M48,52 L84.1,40.3 A38,38 0 1 1 48,14 Z" fill="currentColor"/><path d="M48,52 L48,14 A38,38 0 0 1 84.1,40.3 Z" fill="#eba6c1" transform="translate(5.3,-7.3)"/></svg>Unfiled</span><span class="lat">${GT[t.g]} · ${esc(t.name)}</span></header>
       <div class="ufb one"><p class="msg"><i class="dot ${nog?'o':''}"></i>${nog?'No gap found in this answer yet.':'This answer already includes women.'}</p>
         <p class="note">${esc(t.note||'')}${t.demo?' The answer above is a summary.':''}</p></div>
       <footer class="uff"><span class="proof">Nothing was added to the answer</span><a class="more" href="#t=${t.id}">Open the folder</a></footer>`;
     wrap.appendChild(uf);
   }else{
     uf.className='uf none';
-    uf.innerHTML=`<header class="ufh"><span class="brand">UNFI<span>LED</span></span><span class="lat">Not in the archive</span></header>
+    uf.innerHTML=`<header class="ufh"><span class="brand"><svg class="wmi" viewBox="0 0 100 100" aria-hidden="true"><path d="M48,52 L84.1,40.3 A38,38 0 1 1 48,14 Z" fill="currentColor"/><path d="M48,52 L48,14 A38,38 0 0 1 84.1,40.3 Z" fill="#eba6c1" transform="translate(5.3,-7.3)"/></svg>Unfiled</span><span class="lat">Not in the archive</span></header>
       <div class="ufb one"><p class="msg unk">This question isn’t in the archive yet.</p>
         <p class="note">If an AI answer left women out, file it. It becomes the first case of a new folder.</p></div>
       <footer class="uff"><span class="proof"><i class="o"></i>No folder for this topic</span><button class="go more">File a new case</button></footer>`;
