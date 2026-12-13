@@ -1633,10 +1633,12 @@ async function send(){const q=$('#inp').value.trim();if(!q||busy)return;busy=tru
   await wait(450);const bd=ad.querySelector('.body');const words=body.split(' ');
   for(let k=0;k<words.length;k++){bd.textContent=words.slice(0,k+1).join(' ');scroll();await wait(38)}
   ad.querySelector('.cursor').remove();
+  /* let the answer sit on its own for a moment before Unfiled steps in (13.12) */
+  await wait(t&&t.state==='gap'?2600:600);
   /* Unfiled scans the answer */
   const sc=document.createElement('div');sc.className='scan';sc.innerHTML=`<span class="brand">UNFI<span>LED</span></span><span id="st" class="lat">Checking against the archive</span><span class="bar">${'<i></i>'.repeat(40)}</span>`;wrap.appendChild(sc);scroll();
-  const dots=sc.querySelectorAll('.bar i');for(let k=0;k<dots.length;k++){dots[k].className=t&&t.state==='gap'&&k%5===3?'p':'f';await wait(24)}
-  await wait(200);sc.remove();
+  const dots=sc.querySelectorAll('.bar i');for(let k=0;k<dots.length;k++){dots[k].className=t&&t.state==='gap'&&k%5===3?'p':'f';await wait(t&&t.state==='gap'?65:24)}
+  await wait(t&&t.state==='gap'?600:200);sc.remove();
   const txt=ad.querySelector('.txt');const uf=document.createElement('div');
   const proof=t&&t.state==='gap'?'A fictional AI · the correction comes from the archive':'';
   if(t&&t.state==='gap'){
@@ -1646,7 +1648,7 @@ async function send(){const q=$('#inp').value.trim();if(!q||busy)return;busy=tru
     pr.innerHTML=`<div class="rs def"><div class="rl">Default · as answered</div><div class="rt"></div></div><div class="rs fil"><div class="rl">Filed · with the archive</div><div class="rt"></div></div><div class="seam" title="Drag the seam"><span>⇔</span></div>`;
     pr.querySelector('.def .rt').textContent=t.ans;const ft=pr.querySelector('.fil .rt');ft.textContent='';/* the archive's side doesn't repeat Default's answer: only what is missing and what the archive adds (13.12) */
     txt.innerHTML='';txt.appendChild(pr);
-    const pc=document.createElement('div');pc.className='pairc';pc.innerHTML='<span class="hint">Drag the seam to compare</span>';/* one clear action beside the answer; the seam itself does the comparing */txt.appendChild(pc);
+    const pc=document.createElement('div');pc.className='pairc';pc.innerHTML='';/* one clear action beside the answer; the seam itself does the comparing */txt.appendChild(pc);
     pc.querySelectorAll('button').forEach(b=>b.onclick=()=>setCut(+b.dataset.c,true));
     const fade=c=>{pr.querySelector('.def .rt').style.opacity=Math.min(1,c/28);pr.querySelector('.fil').style.opacity=Math.min(1,(100-c)/28)};
     const setCut=(c,anim)=>{pr.classList.toggle('anim',!!anim);c=Math.max(0,Math.min(100,c));pr.style.setProperty('--cut',c+'%');fade(c);pr.dataset.cut=c;txt.querySelectorAll('.pairc button').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.c-c)<3))};
