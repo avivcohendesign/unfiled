@@ -1644,7 +1644,7 @@ async function send(){const q=$('#inp').value.trim();if(!q||busy)return;busy=tru
        the archive's version sits beside it, and the seam decides how much of each you see */
     const pr=document.createElement('div');pr.className='pair';pr.style.setProperty('--cut','100%');
     pr.innerHTML=`<div class="rs def"><div class="rl">Default · as answered</div><div class="rt"></div></div><div class="rs fil"><div class="rl">Filed · with the archive</div><div class="rt"></div></div><div class="seam" title="Drag the seam"><span>⇔</span></div>`;
-    pr.querySelector('.def .rt').textContent=t.ans;const ft=pr.querySelector('.fil .rt');ft.textContent=t.ans;
+    pr.querySelector('.def .rt').textContent=t.ans;const ft=pr.querySelector('.fil .rt');ft.textContent='';/* the archive's side doesn't repeat Default's answer: only what is missing and what the archive adds (13.12) */
     txt.innerHTML='';txt.appendChild(pr);
     const pc=document.createElement('div');pc.className='pairc';pc.innerHTML='<span class="hint">Drag the seam to compare</span>';/* one clear action beside the answer; the seam itself does the comparing */txt.appendChild(pc);
     pc.querySelectorAll('button').forEach(b=>b.onclick=()=>setCut(+b.dataset.c,true));
@@ -1655,11 +1655,11 @@ async function send(){const q=$('#inp').value.trim();if(!q||busy)return;busy=tru
     fade(100);await wait(150);setCut(50,true);scroll();await wait(700);
     const txt2=ft;
     /* 1. say what is missing, in plain words */
-    const h=document.createElement('span');h.className='hole';h.textContent=t.warn||('Missing: '+t.hole);txt2.appendChild(document.createTextNode(' '));txt2.appendChild(h);
+    const h=document.createElement('span');h.className='hole';h.textContent=t.warn||('Missing: '+t.hole);txt2.appendChild(h);
     await wait(600);
     /* 2. add what the archive knows, with numbered sources */
     const order=[];t.adds.forEach(x=>x.refs.forEach(r=>{if(!order.find(o=>o.url===r.url))order.push(r)}));const num=r=>order.findIndex(o=>o.url===r.url)+1;
-    if(t.adds.length){const ab=document.createElement('span');ab.className='added';ab.innerHTML='<span class="tag"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M48,52 L84.1,40.3 A38,38 0 1 1 48,14 Z" fill="#ece6df"/><path d="M48,52 L48,14 A38,38 0 0 1 84.1,40.3 Z" fill="#eba6c1" transform="translate(5.3,-7.3)"/></svg></span>';txt2.appendChild(ab);
+    if(t.adds.length&&!t.warn){const ab=document.createElement('span');ab.className='added';ab.innerHTML='<span class="tag"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M48,52 L84.1,40.3 A38,38 0 1 1 48,14 Z" fill="#ece6df"/><path d="M48,52 L48,14 A38,38 0 0 1 84.1,40.3 Z" fill="#eba6c1" transform="translate(5.3,-7.3)"/></svg></span>';txt2.appendChild(ab);
       for(const x of t.adds){const w=document.createElement('span');w.className='w';w.innerHTML=`<span class="nw">${x.t}</span>${x.refs.map(r=>`<sup data-n="${num(r)}">${num(r)}</sup>`).join('<sup>,</sup>')} `;ab.appendChild(w);await wait(60);w.classList.add('in');scroll();await wait(380)}
       }
     /* no separate card: the sources sit at the foot of the archive's side, the actions under the two answers */
