@@ -1562,6 +1562,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .xclose{font:400 12px Heebo,sans-serif;color:#777;white-space:nowrap}.xclose:hover{outline:1px solid #eba6c1;outline-offset:-1px}
 /* one hover for every button on the site: a pink frame (13.12) */
 button:not(:disabled):hover,[role=button]:hover{outline:1px solid #eba6c1;outline-offset:-1px}
+.scan2{display:flex;align-items:center;gap:12px;margin:16px 0 4px 40px;font:500 10px Heebo,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8a8580;transition:opacity .35s}.scan2.out{opacity:0}.scan2 svg{width:34px;height:34px;overflow:visible}.scan2 .rot{transform-origin:48px 52px;animation:sc2rot 3.2s cubic-bezier(.6,0,.4,1) infinite}.scan2 .pk{animation:sc2pk 1.6s cubic-bezier(.5,0,.3,1) infinite}@keyframes sc2pk{0%,100%{transform:translate(0,0)}45%,60%{transform:translate(7px,-9.5px)}}@keyframes sc2rot{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}.scan2 .lat{animation:sc2fade 1.6s ease-in-out infinite}@keyframes sc2fade{0%,100%{opacity:.55}50%{opacity:1}}
 </style><div class="xw">
 <div class="chrome">
   <span class="dots"><i></i><i></i><i></i></span>
@@ -1636,9 +1637,7 @@ async function send(){const q=$('#inp').value.trim();if(!q||busy)return;busy=tru
   /* let the answer sit on its own for a moment before Unfiled steps in (13.12) */
   await wait(t&&t.state==='gap'?2600:600);
   /* Unfiled scans the answer */
-  const sc=document.createElement('div');sc.className='scan';sc.innerHTML=`<span class="brand">UNFI<span>LED</span></span><span id="st" class="lat">Checking against the archive</span><span class="bar">${'<i></i>'.repeat(40)}</span>`;wrap.appendChild(sc);scroll();
-  const dots=sc.querySelectorAll('.bar i');for(let k=0;k<dots.length;k++){dots[k].className=t&&t.state==='gap'&&k%5===3?'p':'f';await wait(t&&t.state==='gap'?65:24)}
-  await wait(t&&t.state==='gap'?600:200);sc.remove();
+  const sc=document.createElement('div');sc.className='scan2';sc.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><g class="rot"><path d="M48,52 L84.1,40.3 A38,38 0 1 1 48,14 Z" fill="#1b1918"/><path class="pk" d="M48,52 L48,14 A38,38 0 0 1 84.1,40.3 Z" fill="#eba6c1"/></g></svg><span class="lat">Checking the archive</span>`;wrap.appendChild(sc);scroll();await wait(t&&t.state==='gap'?3200:900);sc.classList.add('out');await wait(350);sc.remove();
   const txt=ad.querySelector('.txt');const uf=document.createElement('div');
   const proof=t&&t.state==='gap'?'A fictional AI · the correction comes from the archive':'';
   if(t&&t.state==='gap'){
@@ -1662,11 +1661,11 @@ async function send(){const q=$('#inp').value.trim();if(!q||busy)return;busy=tru
     /* 2. add what the archive knows, with numbered sources */
     const order=[];t.adds.forEach(x=>x.refs.forEach(r=>{if(!order.find(o=>o.url===r.url))order.push(r)}));const num=r=>order.findIndex(o=>o.url===r.url)+1;
     if(t.adds.length&&!t.warn){const ab=document.createElement('span');ab.className='added';ab.innerHTML='<span class="tag"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M48,52 L84.1,40.3 A38,38 0 1 1 48,14 Z" fill="#ece6df"/><path d="M48,52 L48,14 A38,38 0 0 1 84.1,40.3 Z" fill="#eba6c1" transform="translate(5.3,-7.3)"/></svg></span>';txt2.appendChild(ab);
-      for(const x of t.adds){const w=document.createElement('span');w.className='w';w.innerHTML=`<span class="nw">${x.t}</span>${x.refs.map(r=>`<sup data-n="${num(r)}">${num(r)}</sup>`).join('<sup>,</sup>')} `;ab.appendChild(w);await wait(60);w.classList.add('in');scroll();await wait(380)}
+      for(const x of t.adds){const w=document.createElement('span');w.className='w';w.innerHTML=`<span class="nw">${x.t}</span> `;ab.appendChild(w);await wait(60);w.classList.add('in');scroll();await wait(380)}
       }
     /* no separate card: the sources sit at the foot of the archive's side, the actions under the two answers */
     pr.querySelector('.fil .rl').textContent='Filed · '+GT[t.g];
-    const fn=document.createElement('div');fn.className='fns2';fn.innerHTML=order.map((r,k)=>`<a data-n="${k+1}" href="${r.url}" target="_blank" rel="noopener"><b>${k+1}</b>${esc(r.src)}${r.yr?', '+esc(String(r.yr)):''} ↗</a>`).join('');ft.parentNode.appendChild(fn);
+    const fn=document.createElement('div');fn.className='fns2';fn.innerHTML=order.map((r,k)=>`<a data-n="${k+1}" href="${r.url}" target="_blank" rel="noopener"><b>${k+1}</b>${esc(r.src)}${r.yr?', '+esc(String(r.yr)):''} ↗</a>`).join('');/* sources live in the archive, not under the answer (13.12) */
     ad.querySelectorAll('sup[data-n]').forEach(sp=>{const c=()=>fn.querySelector(`a[data-n="${sp.dataset.n}"]`);sp.onmouseenter=()=>c()?.classList.add('hot');sp.onmouseleave=()=>c()?.classList.remove('hot')});
     const pcx=txt.querySelector('.pairc');const act=document.createElement('span');act.className='act';
     act.innerHTML=`${t.mirror?'<button class="mir2">Ask as a man</button>':''}<a class="more2" href="#t=${t.id}">Explore the gap →</a>`;pcx.appendChild(act);
