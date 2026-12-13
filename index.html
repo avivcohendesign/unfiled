@@ -1030,7 +1030,7 @@ function home(){SEL=-1;{const v=document.getElementById('vsw');if(v)v.dataset.on
     /* rays start outside and are pulled inward, toward the hole; the more checks, the closer they get */
     const RS=ROUT-30,LEN=RS-RH-8,maxRows=Math.ceil(Math.ceil(Math.max(...F.map(x=>x.n))/PER)/ROW),sp=LEN/maxRows;
     /* no counting: every topic is the same dotted thread from the ring to its name; colour says its status */
-    end=RS-LEN*0.18;const FEAT=['Pay','Women inventors','Heart attack'].includes(TNAME(f));const col=FEAT?PINK:(f.n||1)?INK:(f.stub?'#6d6661':PINK);
+    end=RS-LEN*0.18;const FEAT=(window.HLT===TNAME(f));const col=FEAT?PINK:(f.n||1)?INK:(f.stub?'#6d6661':PINK);
     for(let r=0,rad=RS;rad>end;r++,rad-=7){const ci=el('circle',{class:'d',cx:(CX+ux*rad).toFixed(1),cy:(CY+uy*rad).toFixed(1),r:(f.n||1)?1.5:1.1,fill:col,opacity:0},g);ci.dataset.r=r;ci.dataset.o=(f.n||1)?1:.9}
     const tr=ROUT+6;
     el('circle',{cx:CX+ux*tr,cy:CY+uy*tr,r:f.stub?1.2:2,fill:FEAT?PINK:(f.n||1)?INK:(f.stub?'#5d5753':'none'),stroke:1?'none':PINK},g);
@@ -1137,7 +1137,7 @@ function home(){SEL=-1;{const v=document.getElementById('vsw');if(v)v.dataset.on
      const hub=el('circle',{class:'hub',r:2.5,fill:INK},fg);
      fg.addEventListener('mouseenter',()=>open(k));fg.addEventListener('mouseleave',close);
      const mine=rays.filter(g=>F[+g.dataset.i].g===k),n=mine.length,secA=(sc.a1-sc.a0)+STEP,spread=Math.min(150*DEG,Math.max(secA*1.05,n*5.4*DEG));
-     const items=mine.map((g,j)=>{g.style.setProperty('--i',j);const f=F[+g.dataset.i];fg.appendChild(g);const lab=g.querySelector('.rlab');const FEAT=['Pay','Women inventors','Heart attack'].includes(TNAME(f));
+     const items=mine.map((g,j)=>{g.style.setProperty('--i',j);const f=F[+g.dataset.i];fg.appendChild(g);const lab=g.querySelector('.rlab');const FEAT=(window.HLT===TNAME(f));
        lab.setAttribute('dominant-baseline','auto');lab.setAttribute('font-size',12.5);lab.removeAttribute('transform');
        const w=lab.getComputedTextLength()+8,col=FEAT?PINK:INK;g.querySelectorAll('circle').forEach(c=>c.style.display='none');
        const hl=el('line',{class:'hub',stroke:col,'stroke-width':.7,'stroke-opacity':.75},g),ul=el('line',{stroke:col,'stroke-width':1},g);
@@ -1712,6 +1712,7 @@ window.__openExt=openExt;window.__closeExt=closeExt;
   const centre=()=>document.querySelector('#cards .answer');
   window.__zoomOut=async(t,q)=>{if(busy)return;busy=true;
     const f=F.findIndex(x=>TNAME(x)===t.name);const id=f>=0?f:t.id;
+    window.HLT=TNAME(F[id])||t.name;window.__applyHL&&__applyHL();
     closeGap&&closeGap();document.body.classList.remove('abv');window.__reserveQ={w:300,h:150,g:40};openFold(id);
     await new Promise(r=>setTimeout(r,650));/* let the folder settle under the chat */
     const c=centre();if(!c){window.__closeExt();busy=false;return}
@@ -1749,6 +1750,7 @@ window.__openExt=openExt;window.__closeExt=closeExt;
 const NS='http://www.w3.org/2000/svg';
 const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
 const FEAT=['Pay','Women inventors','Heart attack'];
+/* only the topic you came from is pink (13.12) */window.HLT=window.HLT||null;window.__applyHL=()=>{document.querySelectorAll('#mapsvg .m-n,#mapsvg .m-l').forEach(e=>{const f=F[+e.dataset.i];e.classList.toggle('feat',!!f&&window.HLT===TNAME(f))})};
 const root=document.getElementById('mapv'),svg=document.getElementById('mapsvg');
 let built=false,K=1,TX=0,TY=0,tK=1,tX=0,tY=0,raf=0,HERE=-1,LOD='',LASTT=0;const POS={};const REG={};const LB=[];
 const missOf=f=>{if(f.ex){const d=document.createElement('div');d.innerHTML=f.ex.a;const m=d.querySelector('.miss');if(m)return m.textContent.replace(/^\[ Missing: | \]$/g,'').trim()}return (f.known||'').replace(/\s*Checked in Gemini on[\s\S]*$/,'').trim()};
@@ -1772,8 +1774,8 @@ function build(){built=true;svg.innerHTML='';
       /* buildings: one block per item in the folder */
       const f=o.f,n=(f.fills||[]).length+((window.DOCS||{})[TNAME(f)]||[]).length+(f.checks||[]).length;const bl=mk('g',{class:'m-b','data-i':o.i},gBlk);
       {const R0=Math.min(78,30+5*Math.sqrt(n));for(let b=0;b<Math.min(n,30);b++){const aa=b*2.399+o.i,rr=R0*0.78*Math.sqrt((b+.5)/Math.min(n,30));mk('rect',{x:x+Math.cos(aa)*rr-5,y:y+Math.sin(aa)*rr-3.5,width:10,height:7,class:b<(f.fills||[]).length?'p':''},bl)}}
-      const nd=mk('circle',{cx:x,cy:y,r:Math.min(78,30+5*Math.sqrt(n)),class:'m-n'+(FEAT.includes(TNAME(f))?' feat':''),'data-i':o.i},gNode);POS[o.i].r=+nd.getAttribute('r');
-      const lab=mk('g',{class:'m-l'+(FEAT.includes(TNAME(f))?' feat':''),'data-i':o.i},gLab);
+      const nd=mk('circle',{cx:x,cy:y,r:Math.min(78,30+5*Math.sqrt(n)),class:'m-n'+(window.HLT===TNAME(f)?' feat':''),'data-i':o.i},gNode);POS[o.i].r=+nd.getAttribute('r');
+      const lab=mk('g',{class:'m-l'+(window.HLT===TNAME(f)?' feat':''),'data-i':o.i},gLab);
       lab.setAttribute('transform',`translate(${x+POS[o.i].r} ${y})`);const ls=mk('g',{class:'m-ls'},lab);
       const t1=mk('text',{x:8,y:4,class:'m-t1'},ls);t1.textContent=TNAME(f);
       /* the one-line sentence under each topic was removed on request 13.12 */
@@ -1882,7 +1884,7 @@ function toFull(){if(swapping)return;swapping=true;const g=ctxG(),b=document.bod
 window.__toFull=toFull;
 function closeMap(){toFull()}
 /* the archive is the map with the index open beside it; every way back to the archive lands there (from a folder, the folder first shrinks into its point) */
-window.__toArchive=(from)=>{const b=document.body;if(root.classList.contains('on'))return;
+window.__toArchive=(from)=>{const b=document.body;if(!(from>=0)){window.HLT=null;window.__applyHL&&__applyHL()}if(root.classList.contains('on'))return;
   if(!root.classList.contains('on')){__openMap(from>=0?from:-1)}
   setTimeout(()=>{swapping=false;clearTimeout(window.__foldT);b.classList.remove('fold-out');const st=document.getElementById('stage');st.style.transform='';st.style.opacity=''},from>=0?860:60)};
 document.getElementById('vsw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const inMap=root.classList.contains('on');if(b.dataset.to==='map'){if(document.body.classList.contains('split'))closeSplit();else if(!inMap)toMap()}else if(b.dataset.to==='index'&&inMap)toFull()});
