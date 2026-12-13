@@ -1575,7 +1575,7 @@ button:not(:disabled):hover,[role=button]:hover{outline:1px solid #eba6c1;outlin
 </div>
 <div class="pop" id="pop">
   <h3><span class="lg" style="-webkit-text-stroke:0"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M48,52 L84.1,40.3 A38,38 0 1 1 48,14 Z" fill="#ece6df"/><path d="M48,52 L48,14 A38,38 0 0 1 84.1,40.3 Z" fill="#eba6c1" transform="translate(5.3,-7.3)"/></svg></span>Unfiled</h3>
-  <p>The extension is on. It checks every answer against the archive. When an answer leaves women out, or treats them differently, a short warning appears beside it, and the full story is one click away in the archive. When no gap is found, it says so.</p>
+  <p>The extension is on. It checks every answer against the archive. When an answer leaves women out, or treats them differently, a short warning appears beside it, and the full story is one click away in the archive.</p>
   <div><span class="num" id="pn"></span> <span style="font-size:13px;color:#cfc7bf" id="pnl">topics in the archive</span></div>
   <a href="#" data-close>Open the archive</a>
 </div>
@@ -1640,7 +1640,7 @@ async function send(){const q=$('#inp').value.trim();if(!q||busy)return;busy=tru
   /* let the answer sit on its own for a moment before Unfiled steps in (13.12) */
   await wait(t&&t.state==='gap'?2600:600);
   /* Unfiled scans the answer */
-  const sc=document.createElement('div');sc.className='scan2';sc.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><g class="rot"><path d="M48,52 L84.1,40.3 A38,38 0 1 1 48,14 Z" fill="#1b1918"/><path class="pk" d="M48,52 L48,14 A38,38 0 0 1 84.1,40.3 Z" fill="#eba6c1"/></g></svg><span class="lat">Checking the archive</span>`;wrap.appendChild(sc);scroll();await wait(t&&t.state==='gap'?3200:900);sc.classList.add('out');await wait(350);sc.remove();
+  if(!(t&&t.state!=='gap')){const sc=document.createElement('div');sc.className='scan2';sc.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><g class="rot"><path d="M48,52 L84.1,40.3 A38,38 0 1 1 48,14 Z" fill="#1b1918"/><path class="pk" d="M48,52 L48,14 A38,38 0 0 1 84.1,40.3 Z" fill="#eba6c1"/></g></svg><span class="lat">Checking the archive</span>`;wrap.appendChild(sc);scroll();await wait(t&&t.state==='gap'?3200:900);sc.classList.add('out');await wait(350);sc.remove();}
   const txt=ad.querySelector('.txt');const uf=document.createElement('div');
   const proof=t&&t.state==='gap'?'A fictional AI · the correction comes from the archive':'';
   if(t&&t.state==='gap'){
@@ -1680,12 +1680,7 @@ async function send(){const q=$('#inp').value.trim();if(!q||busy)return;busy=tru
         else{cp.style.display='none';mb.textContent='Ask as a man';mb.classList.remove('on')}}}
     $('#ext').classList.remove('ping');void $('#ext').offsetWidth;$('#ext').classList.add('ping');
   }else if(t){
-    uf.className='uf ok';const nog=/no result|no clear gap/.test(t.note);
-    uf.innerHTML=`<header class="ufh"><span class="brand"><svg class="wmi" viewBox="0 0 100 100" aria-hidden="true"><path d="M48,52 L84.1,40.3 A38,38 0 1 1 48,14 Z" fill="currentColor"/><path d="M48,52 L48,14 A38,38 0 0 1 84.1,40.3 Z" fill="#eba6c1" transform="translate(5.3,-7.3)"/></svg>Unfiled</span><span class="lat">${GT[t.g]} · ${esc(t.name)}</span></header>
-      <div class="ufb one"><p class="msg"><i class="dot ${nog?'o':''}"></i>${nog?'No gap found in this answer yet.':'This answer already includes women.'}</p>
-        <p class="note">${esc(t.note||'')}${t.demo?' The answer above is a summary.':''}</p></div>
-      <footer class="uff"><span class="proof">Nothing was added to the answer</span><a class="more" href="#t=${t.id}">Open the folder</a></footer>`;
-    wrap.appendChild(uf);
+    /* no gap: Unfiled stays out of the way (13.12) */
   }else{
     uf.className='uf none';
     uf.innerHTML=`<header class="ufh"><span class="brand"><svg class="wmi" viewBox="0 0 100 100" aria-hidden="true"><path d="M48,52 L84.1,40.3 A38,38 0 1 1 48,14 Z" fill="currentColor"/><path d="M48,52 L48,14 A38,38 0 0 1 84.1,40.3 Z" fill="#eba6c1" transform="translate(5.3,-7.3)"/></svg>Unfiled</span><span class="lat">Not in the archive</span></header>
@@ -1861,24 +1856,24 @@ function ctxG(){if(LOD==='far')return -1;const cx=(innerWidth/2-tX)/tK,cy=(inner
   if(bg>=0&&bd*tK<300)return bg;let rg=-1,rd=1e9;for(const g in REG){const d=Math.hypot(REG[g].cx-cx,REG[g].cy-cy);if(d<rd){rd=d;rg=+g}}return rg}
 let swapping=false;
 /* index -> map: index and map sit side by side: the view slides between them, and the map arrives already on the region of the quarter you had open */
-function toMap(){if(swapping)return;swapping=true;const g=window.__ctxK>=0?window.__ctxK:-1,st=document.getElementById('stage'),pt=(g>=0&&window.__secPt&&__secPt(g))||[innerWidth*.35,innerHeight/2];
+function toMap(){if(swapping)return;swapping=true;const g=-1;/* the map opens on its own overview, not on the kind open in the index (13.12) */const _g0=window.__ctxK>=0?window.__ctxK:-1,st=document.getElementById('stage'),pt=(g>=0&&window.__secPt&&__secPt(g))||[innerWidth*.35,innerHeight/2];
   document.body.classList.add('swap');st.style.transformOrigin=pt[0]+'px '+pt[1]+'px';st.style.transition='transform .8s cubic-bezier(.6,0,.2,1)';st.style.transformOrigin='';
   __openMap(-1,g,true);requestAnimationFrame(()=>{st.style.transform='translateX(-100vw)'});
   setTimeout(()=>{st.style.transition='';st.style.transform='';st.style.transformOrigin='';document.body.classList.remove('swap');swapping=false},900)}
 /* map -> index: the index is a drawer. It comes in from the left over the map, which stays where it is and only slides over to make room, landing on the kind of gap in the middle of the screen */
 function toIndex(){if(swapping)return;swapping=true;const g=ctxG(),st=document.getElementById('stage'),W=innerWidth;
-  document.body.classList.add('split');home();if(g>=0&&window.__fanOpen)__fanOpen(g);document.getElementById('vsw').dataset.on='split';
+  document.body.classList.add('split');home();if(window.__fanClose)__fanClose();document.getElementById('vsw').dataset.on='split';
   st.style.transition='none';st.style.transform='translateX(-55vw)';st.getBoundingClientRect();
   st.style.transition='transform .7s cubic-bezier(.6,0,.2,1)';st.style.transform='translateX(0)';
   window.MAPOFF=W*.275;
-  if(g>=0&&REG[g])center(REG[g].cx,REG[g].cy,regK()*.65);else{center((W/2-tX)/tK,(innerHeight/2-tY)/tK,tK)}
+  center((W/2-tX)/tK,(innerHeight/2-tY)/tK,tK);
   setTimeout(()=>{st.style.transition='';st.style.transform='';swapping=false},800)}
 function closeSplit(){if(swapping)return;swapping=true;const st=document.getElementById('stage'),W=innerWidth,wx=(W/2+(window.MAPOFF||0)-tX)/tK,wy=(innerHeight/2-tY)/tK;
   document.getElementById('vsw').dataset.on='map';st.style.transition='transform .7s cubic-bezier(.6,0,.2,1)';st.style.transform='translateX(-55vw)';
   window.MAPOFF=0;center(wx,wy,tK);
   setTimeout(()=>{document.body.classList.remove('split');st.style.transition='';st.style.transform='';swapping=false},760)}
 window.__endSplit=()=>{if(!document.body.classList.contains('split'))return;const st=document.getElementById('stage');root.classList.remove('on');document.body.classList.remove('mapon','split','swap');window.MAPOFF=0;st.style.transition='';st.style.transform='';swapping=false;document.getElementById('vsw').dataset.on='index'};
-function toFull(){if(swapping)return;swapping=true;const g=ctxG(),b=document.body;b.classList.add('swap');b.classList.remove('split');window.MAPOFF=0;home();if(g>=0&&window.__fanOpen)__fanOpen(g);document.getElementById('vsw').dataset.on='index';
+function toFull(){if(swapping)return;swapping=true;const g=ctxG(),b=document.body;b.classList.add('swap');b.classList.remove('split');window.MAPOFF=0;home();/* the index opens closed, not on the kind in view on the map (13.12) */if(window.__fanClose)__fanClose();document.getElementById('vsw').dataset.on='index';
   root.style.transition='transform .8s cubic-bezier(.6,0,.2,1)';root.style.transform='translateX(100vw)';
   setTimeout(()=>{root.classList.remove('on');b.classList.remove('mapon','swap');root.style.transition='';root.style.transform='';swapping=false},860)}
 window.__toFull=toFull;
