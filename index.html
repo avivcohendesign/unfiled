@@ -37,7 +37,7 @@ g.depth.far{filter:blur(1.2px)}g.depth.near image{filter:drop-shadow(3px 5px 0 r
 .zoom button{width:30px;height:30px;font:300 20px/1 Heebo,sans-serif;color:var(--ink)}.zoom button:hover{outline:1px solid #eba6c1;outline-offset:-1px}.zoom .fit{font-size:15px;border-top:1px solid var(--rule)}
 .zoom span{font:400 10px "Frank Ruhl Libre",serif;color:var(--dim);padding:2px 0}
 #world.far .art .tt,#world.far .art a,#world.far .art .yr,#world.far .case .cq{opacity:0;transition:opacity .3s}#world .art .tt,#world .case .cq{transition:opacity .3s}
-#world.far .art .src{font-size:22px}#cards .near,#cards .bgword{will-change:translate}#cards .doc.off img{display:block;width:100%!important;height:140px!important;object-fit:cover;margin:10px 0 2px;filter:grayscale(1) contrast(1.05);border-radius:6px}#world.far .art:has(.aimg)>:not(.aimg):not(.fn){display:none}#world.far #cards .art:has(.aimg) .aimg{margin:0;height:auto;max-height:280px}#world.far .case .ch{font-size:20px}
+#world.far .art .src{font-size:22px}.seclens{opacity:0;pointer-events:none;transition:opacity .25s ease}.seclens.on{opacity:1}.seclens .lin{transform-box:view-box;transform:scale(.86);transition:transform .38s cubic-bezier(.2,.8,.2,1)}.seclens.on .lin{transform:scale(1)}#cards .near,#cards .bgword{will-change:translate}#cards .doc.off img{display:block;width:100%!important;height:140px!important;object-fit:cover;margin:10px 0 2px;filter:grayscale(1) contrast(1.05);border-radius:6px}#world.far .art:has(.aimg)>:not(.aimg):not(.fn){display:none}#world.far #cards .art:has(.aimg) .aimg{margin:0;height:auto;max-height:280px}#world.far .case .ch{font-size:20px}
 .stage.flying #cards .qcard,.stage.flying .howto{opacity:0;transition:opacity .3s}
 .stage:not(.pan){cursor:default}body.homev .stage{cursor:zoom-in}
 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -1042,7 +1042,7 @@ function home(){SEL=-1;{const v=document.getElementById('vsw');if(v)v.dataset.on
     g.onmouseenter=()=>hot(f.id);g.onmouseleave=()=>hot(-1);g.onclick=()=>{if(window.__dragged)return;const ex=CX+ux*(tr*0.8),ey=CY+uy*(tr*0.8);panTo(ex,ey,3.2);$('#stage').classList.add('flying');setTimeout(()=>{$('#stage').classList.remove('flying');openFold(f.id)},480)};
     return g});
   /* each sector is filled with an image, like the ring in the Prado reference (images stay upright) */
-  {const RSx=ROUT-30,grp=el('g',{class:'secimgs'});svg.insertBefore(grp,rays[0]);
+  {const RSx=ROUT-30,grp=el('g',{class:'secimgs'});svg.insertBefore(grp,rays[0]);const lensG=el('g',{class:'seclenses'});svg.insertBefore(lensG,rays[0]);
    GT.forEach((name,k)=>{const sc=sect[k];if(!sc)return;const a0=sc.a0-STEP*0.5,a1=sc.a1+STEP*0.5,mid=(a0+a1)/2;
      const rin=Math.max(14,RH*0.25),rout=RSx+4,large=(a1-a0)>Math.PI?1:0;const p=(r,a)=>[(CX+Math.cos(a)*r).toFixed(1),(CY+Math.sin(a)*r).toFixed(1)];
      const d=`M${p(rout,a0)} A${rout} ${rout} 0 ${large} 1 ${p(rout,a1)} L${p(rin,a1)} A${rin} ${rin} 0 ${large} 0 ${p(rin,a0)}Z`;
@@ -1052,6 +1052,14 @@ function home(){SEL=-1;{const v=document.getElementById('vsw');if(v)v.dataset.on
      const rm=(rin+rout)/2+8,sz=(rout-rin)*1.18,cx=CX+Math.cos(mid)*rm,cy=CY+Math.sin(mid)*rm;
      /* ring pictures come pre-greyed and pre-dimmed (img/ring-*), so the browser draws them with no filter or transparency: the live filter made them drop out while the ring moved */
      if(SECIMG[k])el('image',{href:SECIMG[k].replace('img/','img/ring-'),x:cx-sz/2,y:cy-sz/2,width:sz,height:sz,preserveAspectRatio:'xMidYMid slice',class:'simg',decoding:'sync'},g);
+     /* on hover the slice opens up into a quarter circle that shows the whole picture (13.12) */
+     {const half=Math.max(Math.PI/4,(a1-a0)/2),b0=mid-half,b1=mid+half,lr=rout*1.06,lin=Math.max(10,rin*0.6);
+      const ld=`M${p(lr,b0)} A${lr} ${lr} 0 0 1 ${p(lr,b1)} L${p(lin,b1)} A${lin} ${lin} 0 0 0 ${p(lin,b0)}Z`;
+      const lg=el('g',{class:'seclens','data-g':k},lensG),li=el('g',{class:'lin'},lg);li.style.transformOrigin=`${CX}px ${CY}px`;
+      const lcp=el('clipPath',{id:'lc'+k},defs);el('path',{d:ld},lcp);
+      const lc=el('g',{'clip-path':`url(#lc${k})`},li);el('path',{d:ld,fill:'#1d1b1a'},lc);
+      if(SECIMG[k]){const lsz=lr*1.08,lm=(lin+lr)/2,lx=CX+Math.cos(mid)*lm,ly=CY+Math.sin(mid)*lm;el('image',{href:SECIMG[k].replace('img/','img/ring-'),x:lx-lsz/2,y:ly-lsz/2,width:lsz,height:lsz,preserveAspectRatio:'xMidYMid slice',decoding:'sync'},lc)}
+      el('path',{d:ld,fill:'none',stroke:'#262322','stroke-width':3},li);}
      const ov=el('path',{d,fill:'rgba(20,18,17,.22)',stroke:'#262322','stroke-width':2,class:'secov','data-g':k},grp);
      /* hover: the image darkens and the kind of gap appears on it */
      const lab=el('text',{x:cx,y:cy,class:'seclab','text-anchor':'middle','dominant-baseline':'middle'},grp);lab.textContent=name;
@@ -1096,7 +1104,7 @@ function home(){SEL=-1;{const v=document.getElementById('vsw');if(v)v.dataset.on
        if(it.hit){it.hit.setAttribute('x1',px);it.hit.setAttribute('y1',py);it.hit.setAttribute('x2',px+ux*w);it.hit.setAttribute('y2',py+uy*w)}})};
    /* the chosen quarter steps out of the ring, like the slice in the logo, and its topics come out of it */
    const POPD=ROUT*0.14;const off=k=>{const d=data[k];return [Math.cos(d.mid)*POPD,Math.sin(d.mid)*POPD]};
-   const pop=k=>{spin.querySelectorAll('[data-g]').forEach(e=>{const kk=+e.dataset.g,d=data[kk];if(!d)return;const on=kk===k;e.style.transform=on?`translate(${off(kk)[0].toFixed(1)}px,${off(kk)[1].toFixed(1)}px)`:''});
+   const pop=k=>{spin.querySelectorAll('.seclens').forEach(e=>e.classList.toggle('on',+e.dataset.g===k));spin.querySelectorAll('[data-g]').forEach(e=>{const kk=+e.dataset.g,d=data[kk];if(!d)return;const on=kk===k;e.style.transform=on?`translate(${off(kk)[0].toFixed(1)}px,${off(kk)[1].toFixed(1)}px)`:''});
      clearTimeout(window.__fanT);Object.entries(FANS).forEach(([kk,g])=>{kk=+kk;if(kk!==k){g.classList.remove('on');return}
        g.style.transform=`translate(${off(k)[0].toFixed(1)}px,${off(k)[1].toFixed(1)}px)`;if(!g.classList.contains('on'))window.__fanT=setTimeout(()=>{if(OPEN===k)g.classList.add('on')},300);
        /* move the view just enough that the whole fan is on screen */
@@ -1116,7 +1124,7 @@ function home(){SEL=-1;{const v=document.getElementById('vsw');if(v)v.dataset.on
    const open=k=>{if(OPEN>=0&&k!==OPEN&&(performance.now()<LOCK||MV<LOCK))return;/* after the ring turns, only a real move of the mouse can change the open quarter */clearTimeout(tmo);window.__ctxK=k;if(OPEN!==k){OPEN=k;layout(k);/* opens where it is: the ring does not turn to make room */}pop(k)};
    let MX=-1,MY=-1,MV=0;addEventListener('mousemove',e=>{MX=e.clientX;MY=e.clientY;MV=performance.now()});
    const overOpen=()=>{if(OPEN<0||!data[OPEN])return false;const d=data[OPEN],r=$('#stage').getBoundingClientRect(),x=(MX-r.left-PX)/Z,y=(MY-r.top-PY)/Z;
-     let a=Math.atan2(y-CY,x-CX)-ROT*DEG;const a0=d.a0,a1=d.a1;while(a<a0)a+=2*Math.PI;while(a>a0+2*Math.PI)a-=2*Math.PI;return a<=a1&&Math.hypot(x-CX,y-CY)<ROUT+POPD};
+     let a=Math.atan2(y-CY,x-CX)-ROT*DEG;const hf=Math.max(Math.PI/4,(d.a1-d.a0)/2),a0=d.mid-hf,a1=d.mid+hf;while(a<a0)a+=2*Math.PI;while(a>a0+2*Math.PI)a-=2*Math.PI;return a<=a1&&Math.hypot(x-CX,y-CY)<ROUT+POPD};
    const close=()=>{clearTimeout(tmo);tmo=setTimeout(()=>{if(performance.now()<LOCK||MV<LOCK){close();return}if(HOT<0&&!overOpen()){const u=document.elementFromPoint(MX,MY),h=u&&u.closest('.sechit');if(h&&+h.dataset.k!==OPEN){open(+h.dataset.k);return}OPEN=-1;pop(-1)}else if(overOpen())close()},220)};
    window.__fanOpen=open;window.__fanClose=close;window.__secPt=k=>{const d=data[k];if(!d)return null;const m=d.mid+ROT*DEG,r=ROUT*.7,b=$('#stage').getBoundingClientRect();return [b.left+PX+(CX+Math.cos(m)*r)*Z,b.top+PY+(CY+Math.sin(m)*r)*Z]};
    GT.forEach((name,k)=>{const sc=sect[k];if(!sc)return;const mid=(sc.a0+sc.a1)/2;
@@ -1786,7 +1794,7 @@ function build(){built=true;svg.innerHTML='';
 }
 /* level of detail, by how many screen pixels one map unit takes */
 function lod(force,light){const k=K;
-  const TF=Math.max(0.2,(window.__FITK?__FITK():0)*1.6),TN=0.55;
+  const TF=Math.min(0.45,Math.max(0.34,(window.__FITK?__FITK():0)*2.9)),TN=0.55;/* names come in only past the starting zoom (13.12) */
   /* a little margin on each side, so hovering around a threshold does not make labels flicker on and off */
   let st=LOD||(k<TF?'far':k<TN?'mid':'near');
   if(st==='far'){if(k>=TF*1.1)st=k<TN?'mid':'near'}else if(st==='mid'){if(k<TF*0.92)st='far';else if(k>=TN*1.08)st='near'}else{if(k<TN*0.92)st=k<TF*0.92?'far':'mid'}
@@ -1839,8 +1847,8 @@ window.__openMap=(from,g,anim)=>{if(!built)build();HERE=from>=0?from:-1;const fr
   if(anim){root.style.transition='none';root.style.transform='translateX(100vw)';root.getBoundingClientRect();root.style.transition='transform .8s cubic-bezier(.6,0,.2,1)';root.style.transform='translateX(0)';setTimeout(()=>{root.style.transition='';root.style.transform=''},900)}
   const RK=regK(),p=HERE>=0?POS[HERE]:(g>=0&&REG[g]?{x:REG[g].cx,y:REG[g].cy}:{x:0,y:0});
   /* start close on the topic you were in, then pull back: the folder becomes one point among its neighbours */
-  const FK=__FITK();K=tK=HERE>=0?(fromFold?1.7:1.25):(g>=0&&REG[g]?(anim?RK:RK*1.9):(anim?FK*1.04:FK*1.15));TX=tX=innerWidth/2-p.x*K;TY=tY=innerHeight/2-p.y*K;paint();
-  requestAnimationFrame(()=>center(p.x,p.y,HERE>=0?0.42:(g>=0&&REG[g]?RK:FK*1.04)))};
+  const FK=__FITK();K=tK=HERE>=0?(fromFold?1.7:1.25):(g>=0&&REG[g]?(anim?RK:RK*1.9):(anim?FK*2.4:FK*2.4));TX=tX=innerWidth/2-p.x*K;TY=tY=innerHeight/2-p.y*K;paint();
+  requestAnimationFrame(()=>center(p.x,p.y,HERE>=0?0.42:(g>=0&&REG[g]?RK:FK*2.4)))};
 const regK=()=>Math.max(__FITK()*1.8,Math.min(innerWidth/3600,innerHeight/2700));
 /* which kind of gap the middle of the screen is on; -1 when you are looking at the whole map */
 function ctxG(){if(LOD==='far')return -1;const cx=(innerWidth/2-tX)/tK,cy=(innerHeight/2-tY)/tK;let bg=-1,bd=1e9;
