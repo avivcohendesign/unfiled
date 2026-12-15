@@ -379,7 +379,7 @@ body.gtvon .gtv .gpic .q{transform:none}
 .doc.dat{background:#1d1b1a;color:var(--ink);border:1px solid var(--pink);padding:14px}.doc.dat .dl{color:var(--pink)}.doc.dat .dn{font:900 52px/1 'Frank Ruhl Libre',serif;color:var(--pink);margin:6px 0}.doc.dat .dt{font:400 12px/1.4 Heebo,sans-serif}.doc.dat .ds{color:#8d857d}
 /* one switch at the top: the archive has two views, Map and Index; arriving from an answer always lands on the map */
 #vsw{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:45;display:flex;border:1px solid #4a4542;background:rgba(29,27,26,.9)}
-body:not(.homev):not(.mapon) #vsw{display:none}
+body.extopen #vsw{display:none}
 #vsw button{height:32px;padding:0 18px;background:none;border:0;color:#8d857d;font:400 11px Heebo,sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:color .25s,background .25s}
 #vsw button+button{border-left:1px solid #4a4542}
 #vsw button:hover{outline:1px solid #eba6c1;outline-offset:-1px}
@@ -1699,8 +1699,8 @@ function scroll(){const c=$('#chat');c.scrollTop=c.scrollHeight}
 root.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();closeExt();window.__toArchive&&__toArchive()}));
 root.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#pop').classList.contains('on'))$('#pop').classList.remove('on');else closeExt()});
 }
-function openExt(){if(!root)init();host.style.display='block';document.body.style.overflow='hidden';setTimeout(()=>root.querySelector('#inp').focus(),50)}
-function closeExt(){host.style.display='none';document.body.style.overflow='';if(location.hash==='#ext')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function openExt(){if(!root)init();host.style.display='block';document.body.classList.add('extopen');document.body.style.overflow='hidden';setTimeout(()=>root.querySelector('#inp').focus(),50)}
+function closeExt(){host.style.display='none';document.body.classList.remove('extopen');document.body.style.overflow='';if(location.hash==='#ext')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 window.__openExt=openExt;window.__closeExt=closeExt;
 })();
 
