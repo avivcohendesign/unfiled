@@ -123,6 +123,9 @@ body.homev #svg{pointer-events:none}:where(body.homev #svg > *){pointer-events:v
 .case.hot{transform:translateY(-3px);border-color:var(--pink)}
 .newc{animation:pop 1.4s}@keyframes pop{0%{transform:scale(1.15);box-shadow:0 0 0 6px var(--pink)}100%{transform:none}}
 .kind{display:flex;border:1px solid var(--rule);margin-top:6px}.kind button{flex:1;padding:8px 6px;font:400 13px Heebo,sans-serif;color:var(--dim)}.kind button.on{background:var(--ink);color:#1b1918}
+.addtoggle{background:none;border:0;padding:0;margin-top:4px;color:var(--dim);font:400 11px Heebo,sans-serif;letter-spacing:.28em;text-transform:uppercase;cursor:pointer}.addtoggle:hover{color:var(--pink)}
+.addcard{position:absolute;width:230px;background:#1d1b1a;color:var(--ink);border:1px solid var(--rule);border-radius:16px 16px 16px 3px;padding:13px 15px 15px;z-index:2;transition:opacity .5s,transform .2s}
+.addcard>.lat{color:var(--dim);display:block;margin-bottom:8px}
 .side{display:none}.stage{right:0}
 .back2{position:absolute;top:18px;right:28px;z-index:6;border:1px solid var(--rule);padding:6px 12px;color:var(--ink);letter-spacing:.15em;background:#262322;display:none}.back2:hover{outline:1px solid #eba6c1;outline-offset:-1px}.stage.pan .back2{display:block}
 .ftitle{position:absolute;top:60px;right:28px;z-index:6;font:500 22px/1.25 'Frank Ruhl Libre',serif;color:var(--ink);max-width:340px;display:none;background:rgba(38,35,34,.92);padding:4px 8px 6px}.stage.pan .ftitle{display:block}
@@ -384,6 +387,9 @@ body.extopen #vsw{display:none}
 #vsw button+button{border-left:1px solid #4a4542}
 #vsw button:hover{outline:1px solid #eba6c1;outline-offset:-1px}
 #vsw[data-on=map] [data-to=map],#vsw[data-on=split] [data-to=map],#vsw[data-on=index] [data-to=index]{color:#ece6df;background:#3a3533}
+#rtc{position:fixed;top:16px;left:16px;z-index:45;height:34px;padding:0 16px;border:1px solid var(--pink);background:rgba(29,27,26,.9);color:var(--pink);font:400 11px Heebo,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s}
+#rtc:hover{background:var(--pink);color:#1b1918}
+#rtc:disabled{opacity:.5;cursor:default}
 /* reading order in a folder: the key evidence is larger and marked; the rest is smaller and quieter */
 #cards .key{z-index:4;outline:2px solid var(--pink,#eba6c1);outline-offset:4px}
 #cards .keytag{position:absolute;left:0;top:-26px;font:500 10px Heebo,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#eba6c1;white-space:nowrap;pointer-events:none}
@@ -1012,7 +1018,18 @@ function sideList(){
 }
 /* ---------- home: the radial archive ---------- */
 let rays=[];
-function home(){SEL=-1;{const v=document.getElementById('vsw');if(v)v.dataset.on='index'}$$('#views button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===(document.body.classList.contains('tlv')?'tl':'topics')));$('#tip').style.display='none';document.body.classList.add('homev');size();setWorld(W,H,0,0);window.__homeT=null;Z=TZ=1;ZMIN=1;ZMAX=4;$('#stage').classList.remove('pan');sideList();document.getElementById('svgspin')?.remove();const svg=$('#svg');svg.innerHTML='';$('#cards').innerHTML='';
+window.__PATH=[];window.__replaying=false;
+function __pushPath(e){if(window.__replaying)return;const L=window.__PATH,last=L[L.length-1];if(last&&last.type===e.type&&last.id===e.id)return;L.push(e);__updateRTC()}
+function __updateRTC(){const b=document.getElementById('rtc');if(!b)return;b.style.display=(!document.body.classList.contains('extopen')&&window.__PATH.length>1)?'block':'none'}
+window.__retraceToChat=async function(){const b=document.getElementById('rtc');if(b)b.disabled=true;window.__replaying=true;
+  const path=window.__PATH.slice();
+  for(let k=path.length-2;k>=0;k--){await new Promise(r=>setTimeout(r,520));const st=path[k];
+    if(st.type==='fold'){document.body.classList.remove('mapon','split','swap');document.getElementById('mapv')?.classList.remove('on');openFold(st.id,true)}
+    else if(st.type==='map')window.__openMap&&window.__openMap(-1);else home()}
+  window.__replaying=false;window.__PATH=path.slice(0,1);__updateRTC();
+  await new Promise(r=>setTimeout(r,380));window.__zoomIn?window.__zoomIn():(window.__openExt&&window.__openExt());
+  if(b)b.disabled=false};
+function home(){__pushPath({type:'index'});SEL=-1;{const v=document.getElementById('vsw');if(v)v.dataset.on='index'}$$('#views button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===(document.body.classList.contains('tlv')?'tl':'topics')));$('#tip').style.display='none';document.body.classList.add('homev');size();setWorld(W,H,0,0);window.__homeT=null;Z=TZ=1;ZMIN=1;ZMAX=4;$('#stage').classList.remove('pan');sideList();document.getElementById('svgspin')?.remove();const svg=$('#svg');svg.innerHTML='';$('#cards').innerHTML='';
   $('#top').innerHTML='';
   $('#legend').innerHTML='';
   const defs=el('defs',{},svg);
@@ -1169,7 +1186,7 @@ function hot(i){HOT=i;if(SEL<0&&window.__fanOpen){if(i>=0&&F[i])__fanOpen(F[i].g
 }
 /* ---------- folder: the network of checks ---------- */
 function doc(d,isNew){return typeof d==='string'?`<div class="doc${isNew?' new':''}">${d}</div>`:`<div class="doc${isNew?' new':''}"><span class="y">${d.yr}</span>${d.tx}<div class="s">${d.url?`<a href="${d.url}" target="_blank" rel="noopener">${d.src} ↗</a>`:d.src}</div></div>`}
-function openFold(i,flash,page=0){if(document.body.classList.contains('split')&&window.__endSplit)__endSplit();SEL=i;$('#tip').style.display='none';document.body.classList.remove('homev');size();const f=F[i];{const n=f.fills.length+f.checks.length;const ww=Math.max(W*2.2,1900+n*40),wh=Math.max(H*2.2,1500+n*30);setWorld(ww,wh,0,0);CX=ww/2;CY=wh/2;ZMIN=Math.max(.22,Math.min(W/ww,H/wh)*.92);ZMAX=2.6;if(!flash){Z=TZ=ZMIN;TX=(W-ww*Z)/2;TY=(H-wh*Z)/2;PX=TX;PY=TY;setTimeout(()=>panTo(CX,CY,0.88),350)}else{panTo(CX,CY,TZ)}}$('#stage').classList.add('pan');$('#stage').classList.remove('dim');$('#cards').innerHTML='';
+function openFold(i,flash,page=0){__pushPath({type:'fold',id:i});if(document.body.classList.contains('split')&&window.__endSplit)__endSplit();SEL=i;$('#tip').style.display='none';document.body.classList.remove('homev');size();const f=F[i];{const n=f.fills.length+f.checks.length;const ww=Math.max(W*2.2,1900+n*40),wh=Math.max(H*2.2,1500+n*30);setWorld(ww,wh,0,0);CX=ww/2;CY=wh/2;ZMIN=Math.max(.22,Math.min(W/ww,H/wh)*.92);ZMAX=2.6;if(!flash){Z=TZ=ZMIN;TX=(W-ww*Z)/2;TY=(H-wh*Z)/2;PX=TX;PY=TY;setTimeout(()=>panTo(CX,CY,0.88),350)}else{panTo(CX,CY,TZ)}}$('#stage').classList.add('pan');$('#stage').classList.remove('dim');$('#cards').innerHTML='';
   $('#top').innerHTML=`<span>( ${GT[f.g]} )</span>`;
   $('#legend').innerHTML=`<span class="lat" style="letter-spacing:.1em"><i class="p"></i>An article on the topic</span>${!({0:1,2:1,10:1})[f.id]&&f.checks.length?'<span class="lat" style="letter-spacing:.1em"><i></i>A real AI answer</span>':''}${(window.DOCS[TNAME(f)]||[]).some(d=>d.t!=='pri')?'<span class="lat" style="letter-spacing:.1em"><i style="border-radius:0;background:#e9e4dd"></i>A source document</span>':''}${(window.DOCS[TNAME(f)]||[]).some(d=>d.t==='pri')?'<span class="lat" style="letter-spacing:.1em"><i style="border-radius:0;background:#ede6d6;box-shadow:1px 1px 0 #b9ad95;transform:rotate(-6deg)"></i>A primary source</span>':''}`;
   $('#side').innerHTML=`<button class="back lat" id="back">← All gaps</button>
@@ -1178,13 +1195,16 @@ function openFold(i,flash,page=0){if(document.body.classList.contains('split')&&
    `<div class="known">Known from research, and not yet checked against AI.<br>${f.known}<q>${f.ask}</q></div>`}</div>
    <div class="scroll">
    <div class="sec"><h4 class="lat">Add to the folder</h4>
+    <button class="addtoggle" id="addToggle" type="button">+ Add a comment</button>
+    <div id="addform" style="display:none">
     <div class="kind" id="kind"><button class="on" data-k="art">An article on the topic</button><button data-k="case">Something that happened to me with AI</button></div>
-    <div class="add"><textarea id="addT"></textarea><input id="addS"><button class="go" id="addB"></button></div></div></div>`;
+    <div class="add"><textarea id="addT"></textarea><input id="addS"><button class="go" id="addB"></button></div></div></div></div>`;
   $('#back').onclick=home;$('#ftitle').textContent=TNAME(F[i]);
   let KIND='art';const setKind=k=>{KIND=k;$$('#kind button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
     $('#addT').placeholder=k==='art'?'What does the article say? A fact or study that fills the gap':'What did you ask, and what did the AI answer?';
     $('#addS').placeholder=k==='art'?'Source or link':'On which platform did it happen? ChatGPT, Gemini, Claude…';$('#addB').textContent=k==='art'?'Add an article':'Add a case'};
   setKind('art');$$('#kind button').forEach(b=>b.onclick=()=>setKind(b.dataset.k));
+  $('#addToggle').onclick=()=>{$('#addToggle').style.display='none';$('#addform').style.display='block';$('#addT').focus()};
   $('#addB').onclick=()=>{const t=$('#addT').value.trim();if(!t){$('#addT').focus();return}const src=$('#addS').value.trim();
     if(KIND==='art')f.fills.unshift({yr:'Now',tx:t,src:src||'Added by you'});else f.checks.unshift({mine:1,tx:t,tool:src||'AI'});openFold(i,true)};
   /* articles flow into the answer */
@@ -1258,6 +1278,25 @@ function openFold(i,flash,page=0){if(document.body.classList.contains('split')&&
     card.onmouseenter=()=>p.setAttribute('opacity',1);card.onmouseleave=()=>p.setAttribute('opacity',.55);
     card.onclick=e=>{if(window.__dragged)return;openFold(o.id)};
     card.style.opacity=0;setTimeout(()=>{card.style.opacity=1},300+(items.length+j)*70)});
+  /* add your own article or case to the folder: a closed card that opens into the form on click */
+  {const card=document.createElement('div');card.className='addcard';
+    card.innerHTML=`<span class="lat">Add to the folder</span><button class="addtoggle" id="addToggle2" type="button">+ Add a comment</button>
+     <div id="addform2" style="display:none">
+      <div class="kind" id="kind2"><button class="on" data-k="art">An article on the topic</button><button data-k="case">Something that happened to me with AI</button></div>
+      <div class="add"><textarea id="addT2"></textarea><input id="addS2"><button class="go" id="addB2"></button></div></div>`;
+    $('#cards').appendChild(card);const w=card.offsetWidth,h=card.offsetHeight;const p0=spot(w,h,470,30);
+    card.style.left=(p0.x-w/2)+'px';card.style.top=(p0.y-h/2)+'px';
+    const pl=line(p0.x,p0.y,'#8d857d','',0.9,'',.55);
+    card.onmouseenter=()=>pl.setAttribute('opacity',1);card.onmouseleave=()=>pl.setAttribute('opacity',.55);
+    ['pointerdown','mousedown','touchstart'].forEach(ev=>card.addEventListener(ev,e=>e.stopPropagation()));
+    let KIND2='art';const setKind2=k=>{KIND2=k;card.querySelectorAll('#kind2 button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+      card.querySelector('#addT2').placeholder=k==='art'?'What does the article say? A fact or study that fills the gap':'What did you ask, and what did the AI answer?';
+      card.querySelector('#addS2').placeholder=k==='art'?'Source or link':'On which platform did it happen? ChatGPT, Gemini, Claude…';card.querySelector('#addB2').textContent=k==='art'?'Add an article':'Add a case'};
+    setKind2('art');card.querySelectorAll('#kind2 button').forEach(b=>b.onclick=()=>setKind2(b.dataset.k));
+    card.querySelector('#addToggle2').onclick=()=>{card.querySelector('#addToggle2').style.display='none';card.querySelector('#addform2').style.display='block';card.querySelector('#addT2').focus()};
+    card.querySelector('#addB2').onclick=()=>{const t=card.querySelector('#addT2').value.trim();if(!t){card.querySelector('#addT2').focus();return}
+      const src=card.querySelector('#addS2').value.trim();if(KIND2==='art')f.fills.unshift({yr:'Now',tx:t,src:src||'Added by you'});else f.checks.unshift({mine:1,tx:t,tool:src||'AI'});openFold(i,true)};
+    card.style.opacity=0;setTimeout(()=>{card.style.opacity=1},420)}
   /* the checks: one dot per check, in three depth layers, with parallax */
   if(false&&f.n){/* the scattered check dots are turned off */const layers=[{f:-.35,cls:'far'},{f:-.12,cls:'mid'},{f:.18,cls:'near'}].map(o=>{const g=el('g',{class:'depth '+o.cls,'data-f':o.f});svg.insertBefore(g,svg.firstChild.nextSibling);return g});
     /* keep order: far at the bottom */
@@ -1405,6 +1444,7 @@ document.getElementById('pans').addEventListener('click',e=>{if(e.target.id==='p
 <!-- ======== The map ======== -->
 <button class="tomap" id="tomapH" data-openmap>( Explore the map )</button>
 <div id="vsw" data-on="index" role="group" aria-label="Archive view"><button data-to="index">Index</button><button data-to="map">Map</button></div>
+<button id="rtc" type="button" style="display:none" title="Return to Default, retracing your path step by step">↺ Return to chat</button>
 <button class="tomap" id="tomapF" data-openmap>( Zoom out to the map )</button>
 <div id="mapv" aria-label="The map of the archive"><svg id="mapsvg"></svg>
   <div class="m-head"><span class="m-brand"><svg class="wmi" viewBox="0 0 100 100" aria-hidden="true"><path d="M48,52 L84.1,40.3 A38,38 0 1 1 48,14 Z" fill="currentColor"/><path d="M48,52 L48,14 A38,38 0 0 1 84.1,40.3 Z" fill="#eba6c1" transform="translate(5.3,-7.3)"/></svg>Unfiled</span><span class="m-lat">The map</span><span class="m-lat m-lev" id="mlev"></span></div>
@@ -1699,8 +1739,8 @@ function scroll(){const c=$('#chat');c.scrollTop=c.scrollHeight}
 root.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();closeExt();window.__toArchive&&__toArchive()}));
 root.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#pop').classList.contains('on'))$('#pop').classList.remove('on');else closeExt()});
 }
-function openExt(){if(!root)init();host.style.display='block';document.body.classList.add('extopen');document.body.style.overflow='hidden';setTimeout(()=>root.querySelector('#inp').focus(),50)}
-function closeExt(){host.style.display='none';document.body.classList.remove('extopen');document.body.style.overflow='';if(location.hash==='#ext')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function openExt(){if(!root)init();host.style.display='block';document.body.classList.add('extopen');document.body.style.overflow='hidden';window.__updateRTC&&window.__updateRTC();setTimeout(()=>root.querySelector('#inp').focus(),50)}
+function closeExt(){host.style.display='none';document.body.classList.remove('extopen');document.body.style.overflow='';window.__updateRTC&&window.__updateRTC();if(location.hash==='#ext')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 window.__openExt=openExt;window.__closeExt=closeExt;
 })();
 
@@ -1713,7 +1753,7 @@ window.__openExt=openExt;window.__closeExt=closeExt;
   window.__zoomOut=async(t,q)=>{if(busy)return;busy=true;
     const f=F.findIndex(x=>TNAME(x)===t.name);const id=f>=0?f:t.id;
     window.HLT=TNAME(F[id])||t.name;window.__applyHL&&__applyHL();
-    closeGap&&closeGap();document.body.classList.remove('abv');window.__reserveQ={w:300,h:150,g:40};openFold(id);
+    closeGap&&closeGap();document.body.classList.remove('abv');window.__reserveQ={w:300,h:150,g:40};openFold(id);window.__PATH=[{type:'fold',id,q}];window.__replaying=false;
     await new Promise(r=>setTimeout(r,650));/* let the folder settle under the chat */
     const c=centre();if(!c){window.__closeExt();busy=false;return}
     /* your question is its own card on the map, above the topic, joined to it by a seam */
@@ -1846,7 +1886,7 @@ function enter(i){entering=true;center(POS[i].x,POS[i].y,2.4);
   /* the topic's folder is laid out under the map first; the map keeps zooming and then dissolves into it */
   openFold(i);const st=document.getElementById('stage');document.body.classList.add('fold-in');st.style.transition='none';st.style.transform='scale(.035)';st.style.opacity='0';st.getBoundingClientRect();st.style.transition='';st.style.transform='scale(1)';st.style.opacity='1';
   setTimeout(()=>{cancelAnimationFrame(raf);raf=0;root.classList.remove('on','leaving');document.body.classList.remove('mapon','fold-in');st.style.transform='';st.style.opacity='';entering=false},880)}
-window.__openMap=(from,g,anim)=>{if(!built)build();HERE=from>=0?from:-1;const fromFold=HERE>=0&&!document.body.classList.contains('homev')&&!document.body.classList.contains('mapon');
+window.__openMap=(from,g,anim)=>{__pushPath({type:'map'});if(!built)build();HERE=from>=0?from:-1;const fromFold=HERE>=0&&!document.body.classList.contains('homev')&&!document.body.classList.contains('mapon');
   if(fromFold){const st=document.getElementById('stage');document.body.classList.add('fold-out');st.style.transform='scale(1)';st.style.opacity='1';st.getBoundingClientRect();st.style.transform='scale(.035)';st.style.opacity='0';clearTimeout(window.__foldT);window.__foldT=setTimeout(()=>{document.body.classList.remove('fold-out');st.style.transform='';st.style.opacity=''},850)}
   root.classList.add('on');document.body.classList.add('mapon');document.getElementById('vsw').dataset.on='map';
   if(anim){root.style.transition='none';root.style.transform='translateX(100vw)';root.getBoundingClientRect();root.style.transition='transform .8s cubic-bezier(.6,0,.2,1)';root.style.transform='translateX(0)';setTimeout(()=>{root.style.transition='';root.style.transform=''},900)}
@@ -1888,6 +1928,7 @@ window.__toArchive=(from)=>{const b=document.body;if(!(from>=0)){window.HLT=null
   if(!root.classList.contains('on')){__openMap(from>=0?from:-1)}
   setTimeout(()=>{swapping=false;clearTimeout(window.__foldT);b.classList.remove('fold-out');const st=document.getElementById('stage');st.style.transform='';st.style.opacity=''},from>=0?860:60)};
 document.getElementById('vsw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const inMap=root.classList.contains('on');if(b.dataset.to==='map'){if(document.body.classList.contains('split'))closeSplit();else if(!inMap)toMap()}else if(b.dataset.to==='index'&&inMap)toFull()});
+document.getElementById('rtc')?.addEventListener('click',()=>window.__retraceToChat&&window.__retraceToChat());
 /* input */
 let drag=null,moved=false;
 root.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,tx:tX,ty:tY};moved=false});
