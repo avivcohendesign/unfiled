@@ -1089,22 +1089,26 @@ function home(){__pushPath({type:'index'});SEL=-1;{const v=document.getElementBy
      const ov=el('path',{d,fill:'rgba(20,18,17,.22)',stroke:'#262322','stroke-width':2,class:'secov','data-g':k},grp);
      /* hover: the image darkens and the kind of gap appears on it */
      const lab=el('text',{x:cx,y:cy,class:'seclab','text-anchor':'middle','dominant-baseline':'middle'},grp);lab.textContent=name;
-     {const maxW=(rout-rin)*0.62;let fs=20;lab.style.fontSize=fs+'px';const w=lab.getComputedTextLength();if(w>maxW)lab.style.fontSize=Math.max(12,fs*maxW/w).toFixed(1)+'px'}
+     
      ov.addEventListener('mouseenter',()=>{ov.classList.add('on');window.__fanHov&&__fanHov(k);window.__fanOpen&&__fanOpen(k)});
      ov.addEventListener('mouseleave',()=>{ov.classList.remove('on');lab.classList.remove('on');window.__fanHov&&__fanHov(-1);window.__fanClose&&__fanClose()});
      ov.addEventListener('click',()=>{if(window.__dragged)return;openGap(k)});
      /* a still copy of the quarter catches the mouse, so the quarter can step out without slipping away from under it */
      ov.style.pointerEvents='none';const hit=el('path',{d,fill:'transparent',class:'sechit','data-k':k},grp);['mouseenter','mouseleave','click'].forEach(t=>hit.addEventListener(t,()=>ov.dispatchEvent(new MouseEvent(t))));SECS[k]={k,a0,a1,c0:a0,c1:a1,rin,rout,cpP,bgP,ov,hit,im,lab}});}
   /* sector arcs with the kind of gap */
-  const ARCL=[];
+  const ARCL=[],ARCQ=[];
   GT.forEach((name,k)=>{const sc=sect[k];if(!sc)return;const r=ROUT-15,a0=sc.a0-STEP*0.4,a1=sc.a1+STEP*0.4;const large=(a1-a0)>Math.PI?1:0;
     const mid=(a0+a1)/2,low=Math.sin(mid)>0.15;const P0=[CX+Math.cos(a0)*r,CY+Math.sin(a0)*r],P1=[CX+Math.cos(a1)*r,CY+Math.sin(a1)*r];
     const p=el('path',{id:'arc'+k,d:low?`M${P1[0]} ${P1[1]} A${r} ${r} 0 ${large} 0 ${P0[0]} ${P0[1]}`:`M${P0[0]} ${P0[1]} A${r} ${r} 0 ${large} 1 ${P1[0]} ${P1[1]}`,fill:'none',stroke:'none'},svg);
     const tx=el('text',{class:'arclab','dominant-baseline':'middle','data-g':k},svg);const tp=el('textPath',{href:'#arc'+k,startOffset:'50%','text-anchor':'middle'},tx);tp.textContent=name.toUpperCase();
     /* fit long names inside their own sector, then remember where each letter sits */
-    try{const want=r*(sc.a1-sc.a0)*0.97;let ls=.32,fs=12.5;while(tx.getComputedTextLength()>want&&ls>.06){ls-=.04;tx.style.letterSpacing=ls+'em'}while(tx.getComputedTextLength()>want&&fs>9.5){fs-=.5;tx.style.fontSize=fs+'px'}
-      const n=tx.getNumberOfChars(),ch=[];for(let c=0;c<n;c++){const pt=tx.getStartPositionOfChar(c);ch.push([name.toUpperCase()[c],pt.x,pt.y,tx.getRotationOfChar(c)])}ARCL.push({tx,fs,ch})}catch(e){}
+    ARCQ.push({tx,name:name.toUpperCase(),want:r*(sc.a1-sc.a0)*0.97});
     });
+  /* measured in one go: reading a text's length after every change forced the whole page to lay out again, which froze the ring for about 1.5s each time it was drawn (26.12) */
+  try{ARCQ.forEach(q=>{q.len=q.tx.getComputedTextLength();q.n=q.name.length});
+    ARCQ.forEach(q=>{let ls=.32,fs=12.5;const base=q.len-q.n*.32*12.5,L=(ls,fs)=>base*fs/12.5+q.n*ls*fs;
+      if(L(ls,fs)>q.want){while(L(ls,fs)>q.want&&ls>.06)ls-=.04;while(L(ls,fs)>q.want&&fs>9.5)fs-=.5;q.tx.style.letterSpacing=ls+'em';if(fs!==12.5)q.tx.style.fontSize=fs+'px'}q.fs=fs});
+    ARCQ.forEach(q=>{const n=q.tx.getNumberOfChars(),ch=[];for(let c=0;c<n;c++){const pt=q.tx.getStartPositionOfChar(c);ch.push([q.name[c],pt.x,pt.y,q.tx.getRotationOfChar(c)])}ARCL.push({tx:q.tx,fs:q.fs,ch})})}catch(e){}
   /* the names are painted once into a picture: Chrome redraws SVG text on every frame the ring turns, and that redraw is what made the ring flicker */
   if(ARCL.length&&document.fonts&&document.fonts.check('400 12.5px Heebo')){try{const S=3;
     ARCL.forEach(L=>{const xs=L.ch.map(c=>c[1]),ys=L.ch.map(c=>c[2]),pad=L.fs*1.4,x0=Math.min(...xs)-pad,y0=Math.min(...ys)-pad,w=Math.max(...xs)-x0+pad,h=Math.max(...ys)-y0+pad;
@@ -1167,18 +1171,19 @@ function home(){__pushPath({type:'index'});SEL=-1;{const v=document.getElementBy
      let a=Math.atan2(y-CY,x-CX)-ROT*DEG;const hf=Math.max(Math.PI/4,(d.a1-d.a0)/2),a0=d.mid-hf,a1=d.mid+hf;while(a<a0)a+=2*Math.PI;while(a>a0+2*Math.PI)a-=2*Math.PI;return a<=a1&&Math.hypot(x-CX,y-CY)<ROUT+POPD};
    const close=()=>{clearTimeout(tmo);tmo=setTimeout(()=>{if(performance.now()<LOCK||MV<LOCK){close();return}if(HOT<0&&!overOpen()){const u=document.elementFromPoint(MX,MY),h=u&&u.closest('.sechit');if(h&&+h.dataset.k!==OPEN){open(+h.dataset.k);return}OPEN=-1;pop(-1)}else if(overOpen())close()},220)};
    window.__fanOpen=open;window.__fanClose=close;window.__secPt=k=>{const d=data[k];if(!d)return null;const m=d.mid+ROT*DEG,r=ROUT*.7,b=$('#stage').getBoundingClientRect();return [b.left+PX+(CX+Math.cos(m)*r)*Z,b.top+PY+(CY+Math.sin(m)*r)*Z]};
-   GT.forEach((name,k)=>{const sc=sect[k];if(!sc)return;const mid=(sc.a0+sc.a1)/2;
+   const FANQ=[];GT.forEach((name,k)=>{const sc=sect[k];if(!sc)return;const mid=(sc.a0+sc.a1)/2;
      const fg=el('g',{class:'fan','data-k':k},svg);FANS[k]=fg;
      const hub=el('circle',{class:'hub',r:2.5,fill:INK},fg);
      fg.addEventListener('mouseenter',()=>open(k));fg.addEventListener('mouseleave',close);
      const mine=rays.filter(g=>F[+g.dataset.i].g===k),n=mine.length,secA=(sc.a1-sc.a0)+STEP,spread=Math.min(150*DEG,Math.max(secA*1.05,n*5.4*DEG));
      const items=mine.map((g,j)=>{g.style.setProperty('--i',j);const f=F[+g.dataset.i];fg.appendChild(g);const lab=g.querySelector('.rlab');const FEAT=(window.HLT===TNAME(f));
-       lab.setAttribute('dominant-baseline','auto');lab.setAttribute('font-size',12.5);lab.removeAttribute('transform');
-       const w=lab.getComputedTextLength()+8,col=FEAT?PINK:INK;g.querySelectorAll('circle').forEach(c=>c.style.display='none');
-       const hl=el('line',{class:'hub',stroke:col,'stroke-width':.7,'stroke-opacity':.75},g),ul=el('line',{stroke:col,'stroke-width':1},g);
-       const hit=g.querySelector('line[stroke="transparent"]');if(hit)hit.setAttribute('stroke-width',16);
-       return {lab,w,hl,ul,hit}});
-     data[k]={mid,spread,hub,items,a0:sc.a0-STEP*0.5,a1:sc.a1+STEP*0.5};layout(k);});
+       lab.setAttribute('dominant-baseline','auto');lab.setAttribute('font-size',12.5);lab.removeAttribute('transform');g.querySelectorAll('circle').forEach(c=>c.style.display='none');
+       return {g,lab,col:FEAT?PINK:INK}});
+     FANQ.push({k,mid,spread,hub,items,a0:sc.a0-STEP*0.5,a1:sc.a1+STEP*0.5});});
+   FANQ.forEach(q=>q.items.forEach(it=>{it.w=it.lab.getComputedTextLength()+8}));/* all reads together: one layout instead of one per topic */
+   FANQ.forEach(q=>{q.items.forEach(it=>{it.hl=el('line',{class:'hub',stroke:it.col,'stroke-width':.7,'stroke-opacity':.75},it.g);it.ul=el('line',{stroke:it.col,'stroke-width':1},it.g);
+       it.hit=it.g.querySelector('line[stroke="transparent"]');if(it.hit)it.hit.setAttribute('stroke-width',16)});
+     data[q.k]={mid:q.mid,spread:q.spread,hub:q.hub,items:q.items,a0:q.a0,a1:q.a1};layout(q.k)});
    /* mark the parts of each sector so it can step out */
    spin.querySelectorAll('.sec').forEach(g=>{});
    [...spin.querySelectorAll('.secov')].forEach((ov,i)=>{const g=ov.previousElementSibling&&ov.previousElementSibling.classList.contains('sec')?ov.previousElementSibling:null;});
