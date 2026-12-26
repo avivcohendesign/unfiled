@@ -1023,11 +1023,11 @@ function __pushPath(e){if(window.__replaying)return;const L=window.__PATH,last=L
 function __updateRTC(){const b=document.getElementById('rtc');if(!b)return;b.style.display=(!document.body.classList.contains('extopen')&&window.__PATH.length>1)?'block':'none'}
 window.__retraceToChat=async function(){const b=document.getElementById('rtc');if(b)b.disabled=true;window.__replaying=true;
   const path=window.__PATH.slice();
-  for(let k=path.length-2;k>=0;k--){await new Promise(r=>setTimeout(r,520));const st=path[k];
+  for(let k=path.length-2;k>=0;k--){await new Promise(r=>setTimeout(r,1300));const st=path[k];
     if(st.type==='fold'){document.body.classList.remove('mapon','split','swap');document.getElementById('mapv')?.classList.remove('on');openFold(st.id,true)}
     else if(st.type==='map')window.__openMap&&window.__openMap(-1);else home()}
   window.__replaying=false;window.__PATH=path.slice(0,1);__updateRTC();
-  await new Promise(r=>setTimeout(r,380));window.__zoomIn?window.__zoomIn():(window.__openExt&&window.__openExt());
+  await new Promise(r=>setTimeout(r,900));window.__zoomIn?window.__zoomIn():(window.__openExt&&window.__openExt());
   if(b)b.disabled=false};
 function home(){__pushPath({type:'index'});SEL=-1;{const v=document.getElementById('vsw');if(v)v.dataset.on='index'}$$('#views button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===(document.body.classList.contains('tlv')?'tl':'topics')));$('#tip').style.display='none';document.body.classList.add('homev');size();setWorld(W,H,0,0);window.__homeT=null;Z=TZ=1;ZMIN=1;ZMAX=4;$('#stage').classList.remove('pan');sideList();document.getElementById('svgspin')?.remove();const svg=$('#svg');svg.innerHTML='';$('#cards').innerHTML='';
   $('#top').innerHTML='';
