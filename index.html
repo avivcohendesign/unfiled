@@ -89,7 +89,7 @@ body.homev #svg{pointer-events:none}:where(body.homev #svg > *){pointer-events:v
 .add{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .add textarea,.add input{background:transparent;border:1px solid var(--rule);color:var(--ink);font:300 14px "Heebo";padding:10px}
 .add textarea{min-height:76px}.add textarea:focus,.add input:focus{outline:none;border-color:var(--pink)}
-.go{align-self:flex-start;background:var(--pink);color:#1b1918;padding:9px 16px;font-weight:600}
+.go{align-self:flex-start;background:transparent;border:1px solid var(--pink);border-radius:0;color:var(--pink);padding:9px 16px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}.go:hover{background:var(--pink);color:#1b1918}
 .legend{position:absolute;bottom:24px;left:28px;display:flex;gap:22px;color:var(--dim);direction:ltr;z-index:3;align-items:center}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);margin-right:7px;vertical-align:0}
 .legend i.p{background:var(--pink)}.legend i.o{background:none;border:1px dashed var(--pink)}
@@ -123,7 +123,7 @@ body.homev #svg{pointer-events:none}:where(body.homev #svg > *){pointer-events:v
 .case.hot{transform:translateY(-3px);border-color:var(--pink)}
 .newc{animation:pop 1.4s}@keyframes pop{0%{transform:scale(1.15);box-shadow:0 0 0 6px var(--pink)}100%{transform:none}}
 .kind{display:flex;border:1px solid var(--rule);margin-top:6px}.kind button{flex:1;padding:8px 6px;font:400 13px Heebo,sans-serif;color:var(--dim)}.kind button.on{background:var(--ink);color:#1b1918}
-.addtoggle{background:none;border:0;padding:0;margin-top:4px;color:var(--dim);font:400 11px Heebo,sans-serif;letter-spacing:.28em;text-transform:uppercase;cursor:pointer}.addtoggle:hover{color:var(--pink)}
+.addtoggle{background:transparent;border:1px solid var(--pink);border-radius:0;padding:6px 12px;margin-top:4px;color:var(--pink);font:400 11px Heebo,sans-serif;letter-spacing:.28em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}.addtoggle:hover{background:var(--pink);color:#1b1918}
 .addcard{position:absolute;width:230px;background:#1d1b1a;color:var(--ink);border:1px solid var(--rule);border-radius:16px 16px 16px 3px;padding:13px 15px 15px;z-index:2;transition:opacity .5s,transform .2s}
 .addcard>.lat{color:var(--dim);display:block;margin-bottom:8px}
 .side{display:none}.stage{right:0}
@@ -387,7 +387,7 @@ body.extopen #vsw{display:none}
 #vsw button+button{border-left:1px solid #4a4542}
 #vsw button:hover{outline:1px solid #eba6c1;outline-offset:-1px}
 #vsw[data-on=map] [data-to=map],#vsw[data-on=split] [data-to=map],#vsw[data-on=index] [data-to=index]{color:#ece6df;background:#3a3533}
-#rtc{position:fixed;top:16px;left:16px;z-index:45;height:34px;padding:0 16px;border:1px solid var(--pink);background:rgba(29,27,26,.9);color:var(--pink);font:400 11px Heebo,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s}
+#rtc{position:fixed;top:16px;left:16px;z-index:45;height:34px;padding:0 16px;border:1px solid var(--pink);border-radius:0;background:transparent;color:var(--pink);font:400 11px Heebo,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s}
 #rtc:hover{background:var(--pink);color:#1b1918}
 #rtc:disabled{opacity:.5;cursor:default}
 /* reading order in a folder: the key evidence is larger and marked; the rest is smaller and quieter */
@@ -449,12 +449,12 @@ body.extopen #vsw{display:none}
 #allans .addans .fr .w{flex:1}
 #allans .addans input,#allans .addans select,#allans .addans textarea{font:400 14px Heebo,sans-serif;letter-spacing:0;text-transform:none;color:#1b1918;background:#f6f2ee;border:1px solid #b5aca4;border-radius:8px;padding:9px 11px;outline:none}
 #allans .gapbar{padding:12px 26px;border-top:1px dotted #8d857d;background:#f3ede7;flex:none}
-#allans .gapbar button{width:100%;text-align:left;font:500 12.5px Heebo,sans-serif;letter-spacing:.04em;color:#a0436b;background:#fff;border:1px dashed #a0436b;border-radius:10px;padding:11px 15px;cursor:pointer}
-#allans .gapbar button:hover{background:rgba(160,67,107,.08)}
+#allans .gapbar button{width:100%;text-align:left;font:500 12.5px Heebo,sans-serif;letter-spacing:.04em;color:var(--pink);background:transparent;border:1px solid var(--pink);border-radius:0;padding:11px 15px;cursor:pointer;transition:background .2s,color .2s}
+#allans .gapbar button:hover{background:var(--pink);color:#1b1918}
 #allans #addpage{padding:4px 0 2px}
 #allans .addans textarea{resize:vertical;line-height:1.5}
 #allans .addans input:focus,#allans .addans select:focus,#allans .addans textarea:focus{border-color:#a0436b}
-#allans .addans button{padding:10px 18px;border:0;border-radius:999px;background:#a0436b;color:#ece6df;font:500 13px Heebo,sans-serif;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+#allans .addans button{padding:10px 18px;border:1px solid var(--pink);border-radius:0;background:transparent;color:#a0436b;font:500 13px Heebo,sans-serif;letter-spacing:.04em;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}#allans .addans button:hover{background:var(--pink);color:#1b1918}
 #allans .addans button:hover{outline:1px solid #eba6c1;outline-offset:2px}
 #allans .ft{padding:10px 26px 12px;border-top:1px dotted #8d857d;font:400 11px Heebo,sans-serif;color:#6f6862}
 @media (max-width:800px){#allans .row{grid-template-columns:1fr}}
