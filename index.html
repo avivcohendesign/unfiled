@@ -124,7 +124,7 @@ body.homev #svg{pointer-events:none}:where(body.homev #svg > *){pointer-events:v
 .newc{animation:pop 1.4s}@keyframes pop{0%{transform:scale(1.15);box-shadow:0 0 0 6px var(--pink)}100%{transform:none}}
 .kind{display:flex;border:1px solid var(--rule);margin-top:6px}.kind button{flex:1;padding:8px 6px;font:400 13px Heebo,sans-serif;color:var(--dim)}.kind button.on{background:var(--ink);color:#1b1918}
 .addtoggle{background:transparent;border:1px solid var(--pink);border-radius:0;padding:6px 12px;margin-top:4px;color:var(--pink);font:400 11px Heebo,sans-serif;letter-spacing:.28em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}.addtoggle:hover{background:var(--pink);color:#1b1918}
-.addcard{position:absolute;width:230px;background:#1d1b1a;color:var(--ink);border:1px solid var(--rule);border-radius:16px 16px 16px 3px;padding:13px 15px 15px;z-index:2;transition:opacity .5s,transform .2s}
+/*removed*/.addcard{position:absolute;width:230px;background:#1d1b1a;color:var(--ink);border:1px solid var(--rule);border-radius:16px 16px 16px 3px;padding:13px 15px 15px;z-index:2;transition:opacity .5s,transform .2s}
 .addcard>.lat{color:var(--dim);display:block;margin-bottom:8px}
 .side{display:none}.stage{right:0}
 .back2{position:absolute;top:18px;right:28px;z-index:6;border:1px solid var(--pink);border-radius:0;padding:6px 12px;color:var(--pink);letter-spacing:.15em;background:transparent;display:none}.back2:hover{background:var(--pink);color:#1b1918}.stage.pan .back2{display:block}
@@ -1303,25 +1303,6 @@ function openFold(i,flash,page=0){__pushPath({type:'fold',id:i});if(document.bod
     card.onmouseenter=()=>p.setAttribute('opacity',1);card.onmouseleave=()=>p.setAttribute('opacity',.55);
     card.onclick=e=>{if(window.__dragged)return;openFold(o.id)};
     card.style.opacity=0;setTimeout(()=>{card.style.opacity=1},300+(items.length+j)*70)});
-  /* add your own article or case to the folder: a closed card that opens into the form on click */
-  {const card=document.createElement('div');card.className='addcard';
-    card.innerHTML=`<span class="lat">Add to the folder</span><button class="addtoggle" id="addToggle2" type="button">+ Add a comment</button>
-     <div id="addform2" style="display:none">
-      <div class="kind" id="kind2"><button class="on" data-k="art">An article on the topic</button><button data-k="case">Something that happened to me with AI</button></div>
-      <div class="add"><textarea id="addT2"></textarea><input id="addS2"><button class="go" id="addB2"></button></div></div>`;
-    $('#cards').appendChild(card);const w=card.offsetWidth,h=card.offsetHeight;const p0=spot(w,h,470,30);
-    card.style.left=(p0.x-w/2)+'px';card.style.top=(p0.y-h/2)+'px';
-    const pl=line(p0.x,p0.y,'#8d857d','',0.9,'',.55);
-    card.onmouseenter=()=>pl.setAttribute('opacity',1);card.onmouseleave=()=>pl.setAttribute('opacity',.55);
-    ['pointerdown','mousedown','touchstart'].forEach(ev=>card.addEventListener(ev,e=>e.stopPropagation()));
-    let KIND2='art';const setKind2=k=>{KIND2=k;card.querySelectorAll('#kind2 button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
-      card.querySelector('#addT2').placeholder=k==='art'?'What does the article say? A fact or study that fills the gap':'What did you ask, and what did the AI answer?';
-      card.querySelector('#addS2').placeholder=k==='art'?'Source or link':'On which platform did it happen? ChatGPT, Gemini, Claude…';card.querySelector('#addB2').textContent=k==='art'?'Add an article':'Add a case'};
-    setKind2('art');card.querySelectorAll('#kind2 button').forEach(b=>b.onclick=()=>setKind2(b.dataset.k));
-    card.querySelector('#addToggle2').onclick=()=>{card.querySelector('#addToggle2').style.display='none';card.querySelector('#addform2').style.display='block';card.querySelector('#addT2').focus()};
-    card.querySelector('#addB2').onclick=()=>{const t=card.querySelector('#addT2').value.trim();if(!t){card.querySelector('#addT2').focus();return}
-      const src=card.querySelector('#addS2').value.trim();if(KIND2==='art')f.fills.unshift({yr:'Now',tx:t,src:src||'Added by you'});else f.checks.unshift({mine:1,tx:t,tool:src||'AI'});openFold(i,true)};
-    card.style.opacity=0;setTimeout(()=>{card.style.opacity=1},420)}
   /* the checks: one dot per check, in three depth layers, with parallax */
   if(false&&f.n){/* the scattered check dots are turned off */const layers=[{f:-.35,cls:'far'},{f:-.12,cls:'mid'},{f:.18,cls:'near'}].map(o=>{const g=el('g',{class:'depth '+o.cls,'data-f':o.f});svg.insertBefore(g,svg.firstChild.nextSibling);return g});
     /* keep order: far at the bottom */
