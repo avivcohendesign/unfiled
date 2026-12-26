@@ -296,7 +296,7 @@ body.abv .ab-ov{transform:none;visibility:visible}
 
 /* sector image hover */
 .secov{transition:fill .35s ease}
-.secov.on{fill:rgba(20,18,17,.62)}
+.secov.on{fill:rgba(20,18,17,0)}
 .seclab{font:500 20px "Frank Ruhl Libre",serif;fill:#ece6df;opacity:0;pointer-events:none;transition:opacity .35s ease}
 .seclab.on{opacity:1}
 .seclab{display:none}
@@ -1068,16 +1068,16 @@ function home(){__pushPath({type:'index'});SEL=-1;{const v=document.getElementBy
     g.onmouseenter=()=>hot(f.id);g.onmouseleave=()=>hot(-1);g.onclick=()=>{if(window.__dragged)return;const ex=CX+ux*(tr*0.8),ey=CY+uy*(tr*0.8);panTo(ex,ey,3.2);$('#stage').classList.add('flying');setTimeout(()=>{$('#stage').classList.remove('flying');openFold(f.id)},480)};
     return g});
   /* each sector is filled with an image, like the ring in the Prado reference (images stay upright) */
-  {const RSx=ROUT-30,grp=el('g',{class:'secimgs'});svg.insertBefore(grp,rays[0]);const lensG=el('g',{class:'seclenses'});svg.insertBefore(lensG,rays[0]);
+  {const RSx=ROUT-30,grp=el('g',{class:'secimgs'});svg.insertBefore(grp,rays[0]);const lensG=el('g',{class:'seclenses'});svg.insertBefore(lensG,rays[0]);const SECS={};window.__SECS=SECS;
    GT.forEach((name,k)=>{const sc=sect[k];if(!sc)return;const a0=sc.a0-STEP*0.5,a1=sc.a1+STEP*0.5,mid=(a0+a1)/2;
      const rin=Math.max(14,RH*0.25),rout=RSx+4,large=(a1-a0)>Math.PI?1:0;const p=(r,a)=>[(CX+Math.cos(a)*r).toFixed(1),(CY+Math.sin(a)*r).toFixed(1)];
      const d=`M${p(rout,a0)} A${rout} ${rout} 0 ${large} 1 ${p(rout,a1)} L${p(rin,a1)} A${rin} ${rin} 0 ${large} 0 ${p(rin,a0)}Z`;
-     const cp=el('clipPath',{id:'sc'+k},defs);el('path',{d},cp);
+     const cp=el('clipPath',{id:'sc'+k},defs);const cpP=el('path',{d},cp);
      const g=el('g',{'clip-path':`url(#sc${k})`,class:'sec','data-g':k},grp);
-     el('path',{d,fill:'#1d1b1a'},g);
+     const bgP=el('path',{d,fill:'#1d1b1a'},g);
      const rm=(rin+rout)/2+8,sz=(rout-rin)*1.18,cx=CX+Math.cos(mid)*rm,cy=CY+Math.sin(mid)*rm;
      /* ring pictures come pre-greyed and pre-dimmed (img/ring-*), so the browser draws them with no filter or transparency: the live filter made them drop out while the ring moved */
-     if(SECIMG[k])el('image',{href:SECIMG[k].replace('img/','img/ring-'),x:cx-sz/2,y:cy-sz/2,width:sz,height:sz,preserveAspectRatio:'xMidYMid slice',class:'simg',decoding:'sync'},g);
+     let im=null;if(SECIMG[k])im=el('image',{href:SECIMG[k].replace('img/','img/ring-'),x:cx-sz/2,y:cy-sz/2,width:sz,height:sz,preserveAspectRatio:'xMidYMid slice',class:'simg',decoding:'sync'},g);
      /* on hover the slice opens up into a quarter circle that shows the whole picture (13.12) */
      {const half=Math.max(Math.PI/4,(a1-a0)/2),b0=mid-half,b1=mid+half,lr=rout*1.06,lin=Math.max(10,rin*0.6);
       const ld=`M${p(lr,b0)} A${lr} ${lr} 0 0 1 ${p(lr,b1)} L${p(lin,b1)} A${lin} ${lin} 0 0 0 ${p(lin,b0)}Z`;
@@ -1090,11 +1090,11 @@ function home(){__pushPath({type:'index'});SEL=-1;{const v=document.getElementBy
      /* hover: the image darkens and the kind of gap appears on it */
      const lab=el('text',{x:cx,y:cy,class:'seclab','text-anchor':'middle','dominant-baseline':'middle'},grp);lab.textContent=name;
      {const maxW=(rout-rin)*0.62;let fs=20;lab.style.fontSize=fs+'px';const w=lab.getComputedTextLength();if(w>maxW)lab.style.fontSize=Math.max(12,fs*maxW/w).toFixed(1)+'px'}
-     ov.addEventListener('mouseenter',()=>{ov.classList.add('on');lab.classList.add('on');window.__fanHov&&__fanHov(k);window.__fanOpen&&__fanOpen(k)});
+     ov.addEventListener('mouseenter',()=>{ov.classList.add('on');window.__fanHov&&__fanHov(k);window.__fanOpen&&__fanOpen(k)});
      ov.addEventListener('mouseleave',()=>{ov.classList.remove('on');lab.classList.remove('on');window.__fanHov&&__fanHov(-1);window.__fanClose&&__fanClose()});
      ov.addEventListener('click',()=>{if(window.__dragged)return;openGap(k)});
      /* a still copy of the quarter catches the mouse, so the quarter can step out without slipping away from under it */
-     ov.style.pointerEvents='none';const hit=el('path',{d,fill:'transparent',class:'sechit','data-k':k},grp);['mouseenter','mouseleave','click'].forEach(t=>hit.addEventListener(t,()=>ov.dispatchEvent(new MouseEvent(t))))});}
+     ov.style.pointerEvents='none';const hit=el('path',{d,fill:'transparent',class:'sechit','data-k':k},grp);['mouseenter','mouseleave','click'].forEach(t=>hit.addEventListener(t,()=>ov.dispatchEvent(new MouseEvent(t))));SECS[k]={k,a0,a1,c0:a0,c1:a1,rin,rout,cpP,bgP,ov,hit,im,lab}});}
   /* sector arcs with the kind of gap */
   const ARCL=[];
   GT.forEach((name,k)=>{const sc=sect[k];if(!sc)return;const r=ROUT-15,a0=sc.a0-STEP*0.4,a1=sc.a1+STEP*0.4;const large=(a1-a0)>Math.PI?1:0;
@@ -1129,8 +1129,22 @@ function home(){__pushPath({type:'index'});SEL=-1;{const v=document.getElementBy
        it.ul.setAttribute('x1',px);it.ul.setAttribute('y1',py);it.ul.setAttribute('x2',px+ux*w);it.ul.setAttribute('y2',py+uy*w);
        if(it.hit){it.hit.setAttribute('x1',px);it.hit.setAttribute('y1',py);it.hit.setAttribute('x2',px+ux*w);it.hit.setAttribute('y2',py+uy*w)}})};
    /* the chosen quarter steps out of the ring, like the slice in the logo, and its topics come out of it */
-   const POPD=ROUT*0.14;const off=k=>{const d=data[k];return [Math.cos(d.mid)*POPD,Math.sin(d.mid)*POPD]};
-   const pop=k=>{spin.querySelectorAll('.seclens').forEach(e=>e.classList.toggle('on',+e.dataset.g===k));spin.querySelectorAll('[data-g]').forEach(e=>{const kk=+e.dataset.g,d=data[kk];if(!d)return;const on=kk===k;e.style.transform=on?`translate(${off(kk)[0].toFixed(1)}px,${off(kk)[1].toFixed(1)}px)`:''});
+   const POPD=0;/* the open slice no longer steps out or lies over the others: it widens and the rest make room (26.12) */const off=k=>{const d=data[k];return [Math.cos(d.mid)*POPD,Math.sin(d.mid)*POPD]};
+   const SECS=window.__SECS||{},KS=Object.keys(SECS).map(Number).sort((a,b)=>SECS[a].a0-SECS[b].a0);let RSA=null;
+   const target=k=>{const T={};if(k<0||!SECS[k]){KS.forEach(q=>T[q]=[SECS[q].a0,SECS[q].a1]);return T}
+     const o=SECS[k],os=o.a1-o.a0,S=Math.max(Math.PI/2,os),md=(o.a0+o.a1)/2,fr=(2*Math.PI-S)/(2*Math.PI-os);T[k]=[md-S/2,md+S/2];
+     const i=KS.indexOf(k);let cur=md+S/2;for(let n=1;n<KS.length;n++){const q=KS[(i+n)%KS.length],w=(SECS[q].a1-SECS[q].a0)*fr;T[q]=[cur,cur+w];cur+=w}
+     KS.forEach(q=>{while(T[q][0]-SECS[q].a0>Math.PI){T[q][0]-=2*Math.PI;T[q][1]-=2*Math.PI}while(T[q][0]-SECS[q].a0<-Math.PI){T[q][0]+=2*Math.PI;T[q][1]+=2*Math.PI}});return T};
+   const PT=(r,a)=>(CX+Math.cos(a)*r).toFixed(1)+','+(CY+Math.sin(a)*r).toFixed(1);
+   const drawSec=(s,a0,a1)=>{s.c0=a0;s.c1=a1;const lg=(a1-a0)>Math.PI?1:0,d=`M${PT(s.rout,a0)} A${s.rout} ${s.rout} 0 ${lg} 1 ${PT(s.rout,a1)} L${PT(s.rin,a1)} A${s.rin} ${s.rin} 0 ${lg} 0 ${PT(s.rin,a0)}Z`;
+     [s.cpP,s.bgP,s.ov,s.hit].forEach(e=>e&&e.setAttribute('d',d));
+     const md=(a0+a1)/2,rm=(s.rin+s.rout)/2+8,sz=Math.max((s.rout-s.rin)*1.18,2*s.rout*Math.sin(Math.min(a1-a0,Math.PI)/2)*1.05),cx=CX+Math.cos(md)*rm,cy=CY+Math.sin(md)*rm;
+     if(s.im){s.im.setAttribute('x',(cx-sz/2).toFixed(1));s.im.setAttribute('y',(cy-sz/2).toFixed(1));s.im.setAttribute('width',sz.toFixed(1));s.im.setAttribute('height',sz.toFixed(1))}
+     s.lab.setAttribute('x',cx);s.lab.setAttribute('y',cy);
+     const dg=(md-(s.a0+s.a1)/2)*180/Math.PI;spin.querySelectorAll(`.arcimg[data-g="${s.k}"]`).forEach(e=>e.setAttribute('transform',`rotate(${dg.toFixed(2)} ${CX} ${CY})`))};
+   const reshape=k=>{const T=target(k),F0={};KS.forEach(q=>F0[q]=[SECS[q].c0,SECS[q].c1]);cancelAnimationFrame(RSA);const t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?1:420;
+     (function st(now){const u=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-u,3);KS.forEach(q=>drawSec(SECS[q],F0[q][0]+(T[q][0]-F0[q][0])*e,F0[q][1]+(T[q][1]-F0[q][1])*e));if(u<1)RSA=requestAnimationFrame(st)})(t0)};
+   const pop=k=>{reshape(k);spin.querySelectorAll('.seclens').forEach(e=>e.classList.remove('on'));spin.querySelectorAll('[data-g]').forEach(e=>{const kk=+e.dataset.g,d=data[kk];if(!d)return;const on=kk===k;e.style.transform=on?`translate(${off(kk)[0].toFixed(1)}px,${off(kk)[1].toFixed(1)}px)`:''});
      clearTimeout(window.__fanT);Object.entries(FANS).forEach(([kk,g])=>{kk=+kk;if(kk!==k){g.classList.remove('on');return}
        g.style.transform=`translate(${off(k)[0].toFixed(1)}px,${off(k)[1].toFixed(1)}px)`;if(!g.classList.contains('on'))window.__fanT=setTimeout(()=>{if(OPEN===k)g.classList.add('on')},300);
        /* move the view just enough that the whole fan is on screen */
