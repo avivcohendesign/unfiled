@@ -157,7 +157,7 @@ body.homev:not(.gtvon):not(.tlv)
 
 
 
-.m-zoom{top:auto!important;bottom:24px;transform:none!important}
+
 /* the About panel is off for now: window.ABOUT_ON=true brings it back */
 .ab-ov,#abtn{display:none!important}
 .m-index{display:none}body.homev #tomapH{display:none!important}
@@ -300,7 +300,7 @@ body.abv .ab-ov{transform:none;visibility:visible}
 .seclab{font:500 20px "Frank Ruhl Libre",serif;fill:#ece6df;opacity:0;pointer-events:none;transition:opacity .35s ease}
 .seclab.on{opacity:1}
 .seclab{display:none}
-.arclab{font:400 12.5px Heebo,sans-serif;letter-spacing:.32em;fill:#ece6df;fill-opacity:.85;pointer-events:none}.arclab.flat{letter-spacing:0}
+.arclab{font:400 13px "Frank Ruhl Libre",serif;letter-spacing:.24em;fill:#ece6df;fill-opacity:.85;pointer-events:none}.arclab.flat{letter-spacing:0}
 @media (prefers-reduced-motion:reduce){.secov,.seclab{transition:none}}
 
 /* ---- gap-type screen: opens from a sector of the wheel ---- */
@@ -525,6 +525,15 @@ button:not(:disabled):hover,[role=button]:hover{background:var(--pink);color:#1b
 #allans #allX,#pans #pansX,#ans #ansX,#abclose,.fromq button{padding:7px 12px;border:1px solid #a0436b;color:#a0436b;font:400 11px/1.2 Heebo,sans-serif;letter-spacing:.2em;text-transform:uppercase}
 #allans #allX:hover,#pans #pansX:hover,#ans #ansX:hover{background:#a0436b;color:#f4efe9}
 #allX:hover,#pansX:hover,#ansX:hover,#abclose:hover,.fromq button:hover,.answer .seeall:hover,#allans .gapbar button:hover,#allans .addans button:hover{background:#a0436b;color:#f4efe9;outline:0}
+
+/* (27.12) zoom controls: one look in every view; buttons on dark ground get a quiet dark backing so they read over the map */
+.zoom,.m-zoom{position:absolute;left:28px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(29,27,26,.85);border:1px solid var(--pink);border-radius:0;padding:4px}
+.zoom button,.m-zoom button{width:30px;height:30px;background:none;border:0;border-radius:0;font:300 20px/1 Heebo,sans-serif;color:var(--pink);cursor:pointer;transition:background .2s,color .2s}
+.zoom button:hover,.m-zoom button:hover{background:var(--pink);color:#1b1918;outline:0}
+.zoom .fit,.m-zoom .fit{font-size:15px;border-top:1px solid rgba(235,166,193,.45)}
+.zoom span,.m-zoom span{font:400 10px "Frank Ruhl Libre",serif;color:var(--dim);padding:2px 0}
+#rtc,.back2,.tomap,.gtv .gback,#vsw{background:rgba(29,27,26,.85)}
+#vsw button:hover{background:rgba(235,166,193,.2);color:var(--pink)}
 </style>
 </head>
 <body>
@@ -1126,13 +1135,13 @@ function home(){__pushPath({type:'index'});SEL=-1;{const v=document.getElementBy
     });
   /* measured in one go: reading a text's length after every change forced the whole page to lay out again, which froze the ring for about 1.5s each time it was drawn (26.12) */
   try{ARCQ.forEach(q=>{q.len=q.tx.getComputedTextLength();q.n=q.name.length});
-    ARCQ.forEach(q=>{let ls=.32,fs=12.5;const base=q.len-q.n*.32*12.5,L=(ls,fs)=>base*fs/12.5+q.n*ls*fs;
-      if(L(ls,fs)>q.want){while(L(ls,fs)>q.want&&ls>.06)ls-=.04;while(L(ls,fs)>q.want&&fs>9.5)fs-=.5;q.tx.style.letterSpacing=ls+'em';if(fs!==12.5)q.tx.style.fontSize=fs+'px'}q.fs=fs});
+    ARCQ.forEach(q=>{let ls=.24,fs=13;const base=q.len-q.n*.24*13,L=(ls,fs)=>base*fs/13+q.n*ls*fs;
+      if(L(ls,fs)>q.want){while(L(ls,fs)>q.want&&ls>.06)ls-=.04;while(L(ls,fs)>q.want&&fs>9.5)fs-=.5;q.tx.style.letterSpacing=ls+'em';if(fs!==13)q.tx.style.fontSize=fs+'px'}q.fs=fs});
     ARCQ.forEach(q=>{const n=q.tx.getNumberOfChars(),ch=[];for(let c=0;c<n;c++){const pt=q.tx.getStartPositionOfChar(c);ch.push([q.name[c],pt.x,pt.y,q.tx.getRotationOfChar(c)])}ARCL.push({tx:q.tx,fs:q.fs,ch})})}catch(e){}
   /* the names are painted once into a picture: Chrome redraws SVG text on every frame the ring turns, and that redraw is what made the ring flicker */
   if(ARCL.length&&document.fonts&&document.fonts.check('400 12.5px Heebo')){try{const S=3;
     ARCL.forEach(L=>{const xs=L.ch.map(c=>c[1]),ys=L.ch.map(c=>c[2]),pad=L.fs*1.4,x0=Math.min(...xs)-pad,y0=Math.min(...ys)-pad,w=Math.max(...xs)-x0+pad,h=Math.max(...ys)-y0+pad;
-      const cv=document.createElement('canvas');cv.width=Math.ceil(w*S);cv.height=Math.ceil(h*S);const cx=cv.getContext('2d');cx.fillStyle='rgba(236,230,223,.85)';cx.textBaseline='middle';cx.font=`400 ${L.fs*S}px Heebo, sans-serif`;
+      const cv=document.createElement('canvas');cv.width=Math.ceil(w*S);cv.height=Math.ceil(h*S);const cx=cv.getContext('2d');cx.fillStyle='rgba(236,230,223,.85)';cx.textBaseline='middle';cx.font=`400 ${L.fs*S}px "Frank Ruhl Libre", serif`;
       L.ch.forEach(([c,x,y,rt])=>{cx.save();cx.translate((x-x0)*S,(y-y0)*S);cx.rotate(rt*Math.PI/180);cx.fillText(c,0,0);cx.restore()});
       /* each name stays tied to its sector (data-g), so it still steps out with it */
       const im=el('image',{href:cv.toDataURL('image/png'),x:x0,y:y0,width:w,height:h,class:'arcimg','data-g':L.tx.dataset.g,'pointer-events':'none',decoding:'sync'},svg);L.tx.replaceWith(im)})}catch(e){}}
@@ -1478,7 +1487,7 @@ document.getElementById('pans').addEventListener('click',e=>{if(e.target.id==='p
 <div id="mapv" aria-label="The map of the archive"><svg id="mapsvg"></svg>
   <div class="m-head"><span class="m-brand"><svg class="wmi" viewBox="0 0 100 100" aria-hidden="true"><path d="M48,52 L84.1,40.3 A38,38 0 1 1 48,14 Z" fill="currentColor"/><path d="M48,52 L48,14 A38,38 0 0 1 84.1,40.3 Z" fill="#eba6c1" transform="translate(5.3,-7.3)"/></svg>Unfiled</span><span class="m-lat">The map</span><span class="m-lat m-lev" id="mlev"></span></div>
   <button class="m-index" id="mindex">Index of topics</button>
-  <div class="m-zoom"><button id="mzin" aria-label="Zoom in">+</button><button id="mzout" aria-label="Zoom out">−</button></div>
+  <div class="m-zoom"><button id="mzin" aria-label="Zoom in">+</button><span id="mzlev">100%</span><button id="mzout" aria-label="Zoom out">−</button><button id="mzfit" class="fit" aria-label="Overview">⤢</button></div>
   <div class="m-hint">Scroll or pinch to zoom · drag to wander · zoom into a topic to open its folder</div>
 </div>
 <!-- ======== The extension (lives inside the archive, opened with #ext) ======== -->
@@ -1910,7 +1919,7 @@ function frame(now){const dt=Math.min(50,LASTT?now-LASTT:16.7);LASTT=now;const a
   if(tK>=1.6&&!entering&&root.classList.contains('on')&&!document.body.classList.contains('fold-in')){const c=nearest();if(c>=0)enter(c)}}
 /* while the map moves, nothing under the pointer reacts: nodes sliding past the cursor used to dim and light all the threads, which read as flicker */
 let mvT=0;const mv=()=>{if(!root.classList.contains('mv')){root.classList.add('mv');if(window.__hot)__hot(-1);svg.querySelectorAll('.m-l.hov').forEach(l=>l.classList.remove('hov'))}clearTimeout(mvT);mvT=setTimeout(()=>root.classList.remove('mv'),160)};
-const go=()=>{mv();clearTimeout(settleT);if(!raf)raf=requestAnimationFrame(frame)};
+const go=()=>{mv();clearTimeout(settleT);if(!raf)raf=requestAnimationFrame(frame);const zl=document.getElementById('mzlev');if(zl&&window.__FITK)zl.textContent=Math.round(tK/(__FITK()*1.6)*100)+'%'};
 let KMIN=0.11;const _km=setInterval(()=>{if(window.__FITK){KMIN=Math.min(0.11,__FITK()*0.9);clearInterval(_km)}},200);const KMAX=1.7;
 let ZF=null;function zoomAt(cx,cy,f){ZF=[cx,cy];const nk=Math.max(KMIN,Math.min(KMAX,tK*f));const wx=(cx-tX)/tK,wy=(cy-tY)/tK;tK=nk;tX=cx-wx*tK;tY=cy-wy*tK;if(tK<R.k*.95)prepaint();go()}
 function center(x,y,k){ZF=null;tK=k;tX=innerWidth/2+(window.MAPOFF||0)-x*k;tY=innerHeight/2-y*k;if(tK<R.k*.95)prepaint();go()}
@@ -1972,7 +1981,7 @@ addEventListener('pointerup',()=>{drag=null;setTimeout(()=>moved=false,0)});
 root.addEventListener('wheel',e=>{e.preventDefault();const mouseWheel=e.deltaMode===1||(Math.abs(e.deltaY)>=50&&e.deltaX===0&&Number.isInteger(e.deltaY));
   if(e.ctrlKey||e.metaKey||mouseWheel)zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*(e.ctrlKey?0.012:0.0022)));else{tX-=e.deltaX;tY-=e.deltaY;TX=tX;TY=tY;go()}},{passive:false});
 document.getElementById('mzin').onclick=()=>zoomAt(innerWidth/2,innerHeight/2,1.5);
-document.getElementById('mzout').onclick=()=>zoomAt(innerWidth/2,innerHeight/2,1/1.5);
+document.getElementById('mzout').onclick=()=>zoomAt(innerWidth/2,innerHeight/2,1/1.5);document.getElementById('mzfit').onclick=()=>center(0,0,__FITK()*1.6);
 document.getElementById('mindex').onclick=closeMap;
 addEventListener('keydown',e=>{if(!root.classList.contains('on'))return;if(e.key==='Escape')closeMap();if(e.key==='+'||e.key==='=')zoomAt(innerWidth/2,innerHeight/2,1.4);if(e.key==='-')zoomAt(innerWidth/2,innerHeight/2,1/1.4)},true);
 addEventListener('resize',()=>{if(root.classList.contains('on'))paint()});
