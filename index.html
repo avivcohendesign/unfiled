@@ -1127,7 +1127,7 @@ function home(){__pushPath({type:'index'});SEL=-1;{const v=document.getElementBy
   /* sector arcs with the kind of gap */
   const ARCL=[],ARCQ=[];
   GT.forEach((name,k)=>{const sc=sect[k];if(!sc)return;const r=ROUT-15,a0=sc.a0-STEP*0.4,a1=sc.a1+STEP*0.4;const large=(a1-a0)>Math.PI?1:0;
-    const mid=(a0+a1)/2,low=Math.sin(mid)>0.15;const P0=[CX+Math.cos(a0)*r,CY+Math.sin(a0)*r],P1=[CX+Math.cos(a1)*r,CY+Math.sin(a1)*r];
+    const mid=(a0+a1)/2,low=false;/* every name runs the same way round the ring (28.12) */const P0=[CX+Math.cos(a0)*r,CY+Math.sin(a0)*r],P1=[CX+Math.cos(a1)*r,CY+Math.sin(a1)*r];
     const p=el('path',{id:'arc'+k,d:low?`M${P1[0]} ${P1[1]} A${r} ${r} 0 ${large} 0 ${P0[0]} ${P0[1]}`:`M${P0[0]} ${P0[1]} A${r} ${r} 0 ${large} 1 ${P1[0]} ${P1[1]}`,fill:'none',stroke:'none'},svg);
     const tx=el('text',{class:'arclab','dominant-baseline':'middle','data-g':k},svg);const tp=el('textPath',{href:'#arc'+k,startOffset:'50%','text-anchor':'middle'},tx);tp.textContent=name.toUpperCase();
     /* fit long names inside their own sector, then remember where each letter sits */
